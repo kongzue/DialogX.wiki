@@ -6,7 +6,7 @@
 
 输入对话框 InputDialog 是基础对话框的扩展组件，除了包含基础的功能外还提供了输入框，可自定义输入提示文本、输入文字样式和点击按钮后的输入内容回调等。
 
-## 显示一个最简单的消息对话框
+## 显示一个简单消息对话框
 
 使用以下代码显示一个对话框：
 
@@ -186,5 +186,33 @@ MessageDialog.show("这里是标题", "此对话框演示的是自定义对话�
     
 //InputDialog 是否自动弹出键盘
 .setAutoShowInputKeyboard(boolean)
+
+//InputDialog 设置默认输入文本样式
+.setInputInfo(InputInfo)
 ```
+
+## 额外组件
+
+### TextInfo
+
+TextInfo 用于存储基础文本样式设置，其包含一系列属性和响应的 get/set 方法，例如方法解释如下：
+
+| 属性      | 解释                                                         | 默认值 |
+| --------- | ------------------------------------------------------------ | ------ |
+| fontSize  | 字号大小，值为-1时使用默认样式，单位：dp                     | -1     |
+| gravity   | 对齐方式，值为-1时使用默认样式，取值可使用`Gravity.CENTER`等对齐方式 | -1     |
+| fontColor | 文字颜色，值为1时使用默认样式，取值可以用Color.rgb(r,g,b)等方式获取 | 1      |
+| bold      | 是否粗体                                                     | false  |
+
+### InputInfo
+
+InputInfo 用于提供输入内容的自定义设置，其包含一系列属性和响应的 get/set 方法，例如方法解释如下：
+
+| 属性          | 解释                                            | 默认值     |
+| ------------- | ----------------------------------------------- | ---------- |
+| MAX_LENGTH    | 最大长度,-1不生效                               | -1         |
+| inputType     | 自定义输入类型，类型详见 android.text.InputType |            |
+| textInfo      | 默认字体样式                                    | (TextInfo) |
+| multipleLines | 是否支持多行                                    | false      |
+| selectAllText | 默认选中所有文字（便于修改）                    | false      |
 
