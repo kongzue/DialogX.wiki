@@ -54,8 +54,12 @@ DialogX.onlyOnePopTip = true;
 
 要使用开启组件的实时模糊效果（例如IOS主题），还需在 app 的 build.gradle 文件中找到`android{defaultConfig{...}}`代码块，在其中配置：
 ```
-renderscriptTargetApi 21
-renderscriptSupportModeEnabled true   
+defaultConfig{
+    ...
+
+    renderscriptTargetApi 21
+    renderscriptSupportModeEnabled true   
+}
 ```
 
 配置完毕后就可以显示对话框了。
