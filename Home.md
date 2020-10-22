@@ -53,9 +53,21 @@ DialogX.onlyOnePopTip = true;
 ```
 
 要使用开启组件的实时模糊效果（例如IOS主题），还需在 app 的 build.gradle 文件中找到`android{defaultConfig{...}}`代码块，在其中添加配置：
+
 ```
 renderscriptTargetApi 21
 renderscriptSupportModeEnabled true   
+```
+
+另外，因 DialogX 的实现方式限制，建议将 Activity 所使用的 theme 引用改为非自带 ActionBar 的主题，例如`Theme.AppCompat.Light.NoActionBar`，具体请修改默认项目资源`res/values/style.xml`或者新版本的 Android Studio 项目资源`res/values/themes/themes.xml`中的默认 Activity 主题的继承`parent`：
+
+```
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Theme.Test" parent="Theme.AppCompat.Light.NoActionBar">
+        ...
+    </style>
+</resources>
 ```
 
 配置完毕后就可以显示对话框了。
