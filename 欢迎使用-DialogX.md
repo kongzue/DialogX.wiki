@@ -53,3 +53,7 @@ DialogX.onlyOnePopTip = true;
 ```
 
 配置完毕后就可以显示对话框了。
+
+# 使用对话框
+
+[基础对话框 MessageDialog 和 输入对话框 InputDialog](https://github.com/kongzue/DialogX/wiki/%E5%9F%BA%E7%A1%80%E5%AF%B9%E8%AF%9D%E6%A1%86-MessageDialog%E5%92%8C-%E8%BE%93%E5%85%A5%E5%AF%B9%E8%AF%9D%E6%A1%86-InputDialog)
