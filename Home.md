@@ -30,12 +30,6 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.2'
 DialogX.init(this);
 ```
 
-要使用开启组件的实时模糊效果（例如IOS主题），还需在 app 的 build.gradle 文件中找到`android{defaultConfig{...}}`代码块，在其中配置：
-```
-renderscriptTargetApi 21
-renderscriptSupportModeEnabled true   
-```
-
 要进行额外设置，可参考如下代码：
 
 ```java
@@ -56,6 +50,12 @@ DialogX.autoShowInputKeyboard = true;
 
 //限制 PopTip 一次只显示一个实例（关闭后可以同时弹出多个 PopTip）
 DialogX.onlyOnePopTip = true;
+```
+
+要使用开启组件的实时模糊效果（例如IOS主题），还需在 app 的 build.gradle 文件中找到`android{defaultConfig{...}}`代码块，在其中配置：
+```
+renderscriptTargetApi 21
+renderscriptSupportModeEnabled true   
 ```
 
 配置完毕后就可以显示对话框了。
