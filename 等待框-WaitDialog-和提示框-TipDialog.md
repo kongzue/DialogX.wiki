@@ -1,0 +1,145 @@
+
+
+![等待框 WaitDialog 和提示框 TipDialog](https://github.com/kongzue/DialogX/raw/master/readme/waitdialog.png)
+
+阻断式等待提示框，会显示基础的环形等待动画以及进度展示动画，它是单例的，这就意味着从等待状态 WaitDialog 切换到提示状态 TipDialog 是无缝的，你可以自由的选择在等待结束后显示成功/警告/错误三种状态的消息提示，动画的切换也会无缝衔接。
+
+使用前请注意，等待框 WaitDialog 和提示框 TipDialog的背景是与亮/暗色模式相反的，这是为了突出显示。
+
+## 显示一个最简单的等待框
+
+使用以下代码显示一个等待框：
+
+```java
+WaitDialog.show("Please Wait!");
+```
+
+WaitDialog 在显示后会持续运行，直到弹出一个提示框 TipDialog 或者使用`.dismiss()`方法关闭它。
+
+以下是一个最简单的例子，程序会在运行 2 秒后自动关闭 WaitDialog：
+
+```java
+WaitDialog.show("Please Wait!");
+runDelayed(new Runnable() {
+    @Override
+    public void run() {
+        WaitDialog.dismiss();
+    }
+}, 2000);
+```
+
+若要修改已经显示的 WaitDialog 的文字，可以直接重新执行 `WaitDialog.show("其他文字");` 即可。
+
+## 显示一个最简单的提示框
+
+提示框 TipDialog 分为三种样式，完成（SUCCESS）、警告（WARNING）和错误（ERROR）
+
+![提示框 TipDialog](https://github.com/kongzue/DialogX/raw/master/readme/tipdialog.png)
+
+TipDialog 实际上是 WaitDialog 的代理类，WaitDialog 在启动后至关闭前都只会有一个实例，因此在 WaitDialog 显示过程中执行 TipDialog 就会中断等待框的显示，转而衔接显示一个提示框，除此之外，TipDialog 也可以单独执行显示。
+
+提示框的衔接是有线条动画效果的，若 WaitDialog 正在显示时，在执行 TipDialog 的显示指令后不一定会立即显示提示框，可能会等待动画可以衔接时才会转而显示 TipDialog。
+
+使用以下代码显示一个完成等待框：
+
+```java
+TipDialog.show("Success!", WaitDialog.TYPE.SUCCESS);
+```
+
+另有警告框和错误框状态可选：
+
+```java
+//警告
+TipDialog.show("Warning!", WaitDialog.TYPE.WARNING);
+//错误
+TipDialog.show("Error!", WaitDialog.TYPE.ERROR);
+```
+
+提示框默认在显示 1.5 秒后会自动消失，你可以通过以下方法来自定义显示时间（毫秒）：
+
+```java
+TipDialog.show("Success!", WaitDialog.TYPE.SUCCESS, 3500);
+```
+
+## 显示一个进度提示框
+
+进度提示可以以一个圆环为表现可视化展示当前的流程进度。
+
+因为准确度要求，进度提示开始时不会有过渡动画。
+
+使用以下代码显示一个进度框：
+
+```java
+WaitDialog.show("正在加载...", 0.1f);
+```
+
+第二个浮点型的参数即进度，取值范围为0f ~ 1f，会由上一个进度平滑过渡到下一个设定的进度，也可以反向进行进行减少。
+
+## 生命周期回调
+
+等待框 WaitDialog 和提示框 TipDialog 可以通过设置 `.setDialogLifecycleCallback(...)` 设置生命周期事件回调：
+
+```java
+TipDialog.show("Success!", WaitDialog.TYPE.SUCCESS)
+        .setDialogLifecycleCallback(new DialogLifecycleCallback<WaitDialog>() {
+    @Override
+    public void onShow(WaitDialog dialog) {
+        //对话框启动时回调
+    }
+    @Override
+    public void onDismiss(WaitDialog dialog) {
+        //对话框关闭时回调
+    }
+});
+```
+
+## 返回按键监听
+
+等待框 WaitDialog 和提示框 TipDialog 可以通过设置 `.setDialogLifecycleCallback(...)` 设置当用户按下系统返回键时的事件处理：
+
+```java
+WaitDialog.show("Please Wait!").setOnBackPressedListener(new OnBackPressedListener() {
+    @Override
+    public boolean onBackPressed() {
+        toast("按下返回");
+        return false;
+    }
+});
+```
+
+从上述代码可以看到`onBackPressed()`方法是有一个回调值，当`return true`时可以自动关闭等待/提示对话框。
+
+## 自定义布局
+
+WaitDialog 和 TipDialog 也支持自定义布局样式，使用方式与基本消息对话框相同：
+
+```java
+WaitDialog.show("Please Wait!").setCustomView(new OnBindView<WaitDialog>(R.layout.layout_custom_view) {
+            @Override
+            public void onBind(WaitDialog dialog, View v) {
+            
+            }
+        });
+```
+
+在启用自定义布局后，WaitDialog 和 TipDialog 自身的动画布局将会隐藏。
+
+## 其他额外方法
+
+```java
+//强制重新刷新界面
+.refreshUI();
+
+//关闭对话框
+.dismiss();
+
+//获取对话框实例化对象，您可以通过此方法更深度的定制Dialog的功能
+.getDialogImpl()
+
+//获取自定义布局实例
+.getCustomView()
+    
+//设置背景颜色，强行对对话框背景进行染色，请注意参数为int类型的颜色值而非R.color的索引
+.setBackgroundColor(ColorInt);
+```
+
