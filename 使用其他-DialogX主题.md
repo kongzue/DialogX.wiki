@@ -59,7 +59,7 @@ DialogX.globalStyle = MIUIStyle.style();
 
 启动对话框，就可以看到对应样式了。
 
-## 问题说明
+## 常见问题
 
 - Q：iOS 主题样式无模糊效果
 
