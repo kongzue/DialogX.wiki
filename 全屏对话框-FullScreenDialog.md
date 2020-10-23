@@ -1,1 +1,67 @@
-🚧挖坑待填...
+# 全屏对话框 FullScreenDialog
+
+![全屏对话框 FullScreenDialog](https://github.com/kongzue/DialogX/raw/master/readme/fullscreendialog.png)
+
+全屏对话框 FullScreenDialog 提供从底部弹出的对话框效果，类似 BottomDialog 但相比 BottomDialog 的定制化自由度更高。全屏对话框 FullScreenDialog 将不提供任何基础实现，开发者可以自定义实现布局。默认只提供一个默认的下划关闭逻辑和 Activity 背景下沉的显示效果。
+
+## 显示一个全屏对话框
+
+先准备好一个布局文件，然后使用以下代码显示一个全屏对话框：
+
+```java
+FullScreenDialog.show(new OnBindView<FullScreenDialog>(R.layout.layout_full_screen) {
+    @Override
+    public void onBind(FullScreenDialog dialog, View v) {
+        //...
+    }
+});
+```
+
+请注意，DialogX 的全屏对话框不自带标题、正文内容和按钮布局，如果需要请在自己的布局中进行实现。
+
+全屏对话框默认支持下滑关闭手势，当对话框的 `cancelable` 被设置为 false 时下滑无法关闭。
+
+## 生命周期回调
+
+想要监控对话框的生命周期，可以实现其 接口，建议使用`build()`方法构建对话框：
+
+```java
+FullScreenDialog.build()
+        .setDialogLifecycleCallback(new DialogLifecycleCallback<FullScreenDialog>() {
+            @Override
+            public void onShow(FullScreenDialog dialog) {
+                //对话框启动时回调
+            }
+            @Override
+            public void onDismiss(FullScreenDialog dialog) {
+                //对话框关闭时回调
+            }
+        })
+        .show();
+```
+
+## 其他额外方法
+
+```java
+//强制重新刷新界面
+.refreshUI();
+
+//关闭对话框
+.dismiss();
+
+//是否允许点击外部区域或返回键关闭
+.setCancelable(boolean);
+    
+//设置返回按键回调
+.setOnBackPressedListener(OnBackPressedListener);
+
+//获取对话框实例化对象，您可以通过此方法更深度的定制Dialog的功能
+.getDialogImpl()
+
+//获取自定义布局实例
+.getCustomView()
+    
+//设置背景颜色，强行对对话框背景进行染色，请注意参数为int类型的颜色值而非R.color的索引
+.setBackgroundColor(ColorInt);
+```
+
