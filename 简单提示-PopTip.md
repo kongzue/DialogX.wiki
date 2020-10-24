@@ -162,6 +162,9 @@ PopTip.build()
 ## 其他额外方法
 
 ```java
+//允许同时弹出多个 PopTip
+DialogX.onlyOnePopTip = false;
+
 //强制重新刷新界面
 .refreshUI();
 
