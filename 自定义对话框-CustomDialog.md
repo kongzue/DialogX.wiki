@@ -1,1 +1,135 @@
-🚧挖坑待填...
+# 自定义对话框 CustomDialog
+
+![自定义对话框 CustomDialog](https://github.com/kongzue/DialogX/raw/master/readme/customdialog.png)
+
+根据定制化自由度的对话框组件，完全由用户自行实现布局内容。CustomDialog 提供了 ALIGN 选项可以轻松定制对话框弹出的方式，默认支持屏幕中央、屏幕底部和屏幕顶部三种弹出模式，也会提供相应的弹出动画效果，当然用户也可以自定义动画效果。
+
+## 显示一个简单自定义对话框
+
+首先准备一个自定义布局，然后使用以下代码显示一个自定义对话框：
+
+```java
+CustomDialog.show(new OnBindView<CustomDialog>(R.layout.layout_custom_dialog) {
+    @Override
+    public void onBind(final CustomDialog dialog, View v) {
+        ImageView btnOk;
+        btnOk = v.findViewById(R.id.btn_ok);
+        btnOk.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
+    }
+});
+```
+
+上述代码演示了 `onBind` 回调方法中如何绑定实例化组件和设置事件的过程。
+
+你也可以使用 `build()` 方法构建 CustomDialog：
+
+```
+CustomDialog.build()
+    .setCustomView(new OnBindView<CustomDialog>(R.layout.layout_custom_dialog) {
+        @Override
+        public void onBind(final CustomDialog dialog, View v) {
+            ImageView btnOk;
+            btnOk = v.findViewById(R.id.btn_ok);
+            btnOk.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    dialog.dismiss();
+                }
+            });
+        }
+    })
+    .show();
+```
+
+## CustomDialog 的自定义选项
+
+CustomDialog 默认支持对话框从屏幕顶部/底部/中央进行显示的设置 Align，且不同的 Align设置附带有不同的默认启动动画，例如从屏幕中央启动的对话框是采用默认消息对话框的动画显示的，而从屏幕顶部/底部显示和关闭的对话框，则默认采用下滑/上滑的平移+渐变动画显示效果，当然，如果有需要也可以自定义动画效果。
+
+设置 Align 来修改 CustomDialog 的启动方式：
+
+```java
+CustomDialog.show(...)
+    .setAlign(ALIGN.TOP);
+```
+
+ALIGN 是一个枚举，其值定义如下：
+
+```
+CENTER 中央显示（默认）
+TOP    顶部显示
+BOTTOM 底部显示
+```
+
+您也可以自定义启动/关闭动画，支持使用自定义的 anim 资源文件进行设置：
+
+```java
+CustomDialog.build()
+    .setCustomView(...)
+    .setEnterAnimResId(R.anim.enter_anim)
+    .setExitAnimResId(R.anim.exit_anim)
+    .show();
+```
+
+或：
+
+```java
+CustomDialog.build()
+    .setCustomView(...)
+    .setAnimResId(R.anim.enter_anim, R.anim.exit_anim)
+    .show();
+```
+
+请注意，启动动画必须在对话框启动前设置，即使用`build()`方法构建对话框进行设置。
+
+## 沉浸式
+
+CustomDialog 默认会开启沉浸式非安全区隔离模式，也就是说，会在根布局设置一个 padding，将顶部状态栏和底部导航栏的无法触控的非安全区位置分离开，保证自定义布局位置一定处于安全区内，但这可能与您使用的沉浸式框架，或者未配置任何沉浸式（即顶部导航栏和底部状态栏都不沉浸式）时产生冲突，导致 CustomDialog 在使用顶部显示/底部显示时额外空出一部分区域，此时您可以使用以下设置关闭沉浸式 padding：
+
+```
+CustomDialog.build()
+    .setCustomView(...)
+    .setAutoUnsafePlacePadding(false)
+    .show();
+```
+
+请注意，`setAutoUnsafePlacePadding(Boolean)` 必须在对话框启动前设置，即使用`build()`方法构建对话框进行设置。
+
+## 生命周期回调
+
+想要监控对话框的生命周期，可以实现其 接口，建议使用`build()`方法构建对话框：
+
+```java
+CustomDialog.build()
+        .setDialogLifecycleCallback(new DialogLifecycleCallback<CustomDialog>() {
+            @Override
+            public void onShow(CustomDialog dialog) {
+                //CustomDialog 启动时回调
+            }
+            @Override
+            public void onDismiss(CustomDialog dialog) {
+                //CustomDialog 关闭时回调
+            }
+        })
+        .show();
+```
+
+## 其他额外方法
+
+```java
+//强制重新刷新界面
+.refreshUI();
+
+//关闭对话框
+.dismiss();
+
+//获取对话框实例化对象，您可以通过此方法更深度的定制Dialog的功能
+.getDialogImpl()
+
+//获取自定义布局实例
+.getCustomView()
+```
