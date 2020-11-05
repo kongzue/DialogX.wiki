@@ -50,7 +50,72 @@ DialogX.autoShowInputKeyboard = true;
 
 //限制 PopTip 一次只显示一个实例（关闭后可以同时弹出多个 PopTip）
 DialogX.onlyOnePopTip = true;
+
+//设置对话框默认按钮文本字体样式
+DialogX.buttonTextInfo = (TextInfo);
+
+//设置对话框默认确定按钮文字样式
+DialogX.okButtonTextInfo = (TextInfo);
+
+//设置对话框默认标题文字样式
+DialogX.titleTextInfo = (TextInfo);
+
+//设置对话框默认内容文字样式
+DialogX.messageTextInfo = (TextInfo);
+
+//设置默认 WaitDialog 和 TipDialog 文字样式
+DialogX.tipTextInfo = (TextInfo);
+
+//设置默认输入框文字样式
+DialogX.inputInfo = (InputInfo);
+
+//设置默认底部菜单、对话框的标题文字样式
+DialogX.menuTitleInfo = (TextInfo);
+
+//设置默认底部菜单文本样式
+DialogX.menuTextInfo = (TextInfo);
+
+//设置默认对话框背景颜色（值为ColorInt，为-1不生效）
+DialogX.backgroundColor = Color.WHITE;
+
+//设置默认对话框默认是否可以点击外围遮罩区域或返回键关闭，此开关不影响提示框（TipDialog）以及等待框（TipDialog）
+DialogX.cancelable = true;
+
+//设置默认提示框及等待框（WaitDialog、TipDialog）默认是否可以关闭
+DialogX.cancelableTipDialog = false;
+
+//设置默认取消按钮文本文字，影响 BottomDialog
+DialogX.cancelButtonText = (String);
+
+//设置默认 PopTip 文本样式
+DialogX.popTextInfo = (TextInfo);
+
+//设置全局 Dialog 生命周期监听器
+DialogX.dialogLifeCycleListener = (DialogLifecycleCallback);
 ```
+
+### 备注
+
+TextInfo 用于存储基础文本样式设置，其包含一系列属性和响应的 get/set 方法，例如方法解释如下：
+
+| 属性      | 解释                                                         | 默认值 |
+| --------- | ------------------------------------------------------------ | ------ |
+| fontSize  | 字号大小，值为-1时使用默认样式，单位：dp                     | -1     |
+| gravity   | 对齐方式，值为-1时使用默认样式，取值可使用`Gravity.CENTER`等对齐方式 | -1     |
+| fontColor | 文字颜色，值为1时使用默认样式，取值可以用Color.rgb(r,g,b)等方式获取 | 1      |
+| bold      | 是否粗体                                                     | false  |
+
+InputInfo 用于提供输入内容的自定义设置，其包含一系列属性和响应的 get/set 方法，例如方法解释如下：
+
+| 属性          | 解释                                            | 默认值     |
+| ------------- | ----------------------------------------------- | ---------- |
+| MAX_LENGTH    | 最大长度,-1不生效                               | -1         |
+| inputType     | 自定义输入类型，类型详见 android.text.InputType |            |
+| textInfo      | 默认字体样式                                    | (TextInfo) |
+| multipleLines | 是否支持多行                                    | false      |
+| selectAllText | 默认选中所有文字（便于修改）                    | false      |
+
+### 模糊效果
 
 要使用开启组件的实时模糊效果（例如IOS主题），还需在 app 的 build.gradle 文件中找到`android{defaultConfig{...}}`代码块，在其中添加配置：
 
