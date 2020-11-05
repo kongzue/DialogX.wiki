@@ -138,5 +138,3 @@ InputInfo 用于提供输入内容的自定义设置，其包含一系列属性�
 | textInfo      | 默认字体样式                                    | (TextInfo) |
 | multipleLines | 是否支持多行                                    | false      |
 | selectAllText | 默认选中所有文字（便于修改）                    | false      |
-
-### 
