@@ -3,7 +3,7 @@
 要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-implementation 'com.kongzue.dialogx:DialogX:0.0.10'
+implementation 'com.kongzue.dialogx:DialogX:0.0.11'
 ```
 
 然后 Sync 项目即可。
@@ -14,7 +14,7 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.10'
 <dependency>
   <groupId>com.kongzue.dialogx</groupId>
   <artifactId>DialogX</artifactId>
-  <version>0.0.10</version>
+  <version>0.0.11</version>
   <type>pom</type>
 </dependency>
 ```
@@ -116,6 +116,19 @@ DialogX.popTextInfo = (TextInfo);
 
 //设置全局 Dialog 生命周期监听器
 DialogX.dialogLifeCycleListener = (DialogLifecycleCallback);
+
+//设置 TipDialog 和 WaitDialog 明暗风格，不设置则默认根据 globalTheme 定义
+DialogX.tipTheme = (THEME);
+
+//默认 TipDialog 和 WaitDialog 背景颜色（值为 ColorInt，为-1不生效）
+DialogX.tipBackgroundColor = (ColorInt)
+
+/**
+ * 重写 TipDialog 和 WaitDialog 进度动画颜色，
+ * 注意此属性为覆盖性质，即设置此值将替换提示框原本的进度动画的颜色，包括亮暗色切换的颜色变化也将被替代
+ * （值为 ColorInt，为-1不生效）
+ */
+DialogX.tipBackgroundColor = (ColorInt)
 ```
 
 ### 备注
