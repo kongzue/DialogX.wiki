@@ -28,7 +28,7 @@
 buildscript {
     repositories {
     	jcenter()
-		google()
+	google()
         maven{
             url 'https://dl.bintray.com/myzchh/maven'
         }
@@ -40,7 +40,7 @@ buildscript {
 
 ```
 dependencies {
-	//添加对应的包文件，可根据需要选择
+    //添加对应的包文件，可根据需要选择
     implementation 'com.kongzue.dialogx.style.ios:DialogXIOSStyle:0.0.14'
     implementation 'com.kongzue.dialogx.style.kongzue:DialogXKongzueStyle:0.0.14'
     implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:0.0.14'
