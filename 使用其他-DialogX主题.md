@@ -20,26 +20,30 @@
 
 ## 使用方法
 
-请前往 [Release页面](https://github.com/kongzue/DialogX/releases/)  下载需要的主题对应的 aar 包，例如 IOS 主题扩展包 DialogXIOSStyle-release.aar
+请您的项目根目录的 build.gradle(Project)，注意并非 app 目录下的。
 
-进入项目的 `app/libs` 目录，将下载好的主题包 aar 文件拷贝进去，如下图所示：
-
-![引入主题包](https://github.com/kongzue/DialogX/raw/master/readme/addstyle.png)
-
-进入项目 app 的 `build.gradle`文件，并加入如下语句：
+在 `buildscript`下的`repositories`中配置 maven 仓库，例如：
 
 ```
-repositories{
-    flatDir {
-        dirs 'libs'
+buildscript {
+    repositories {
+    	jcenter()
+		google()
+        maven{
+            url 'https://dl.bintray.com/myzchh/maven'
+        }
     }
 }
+```
+
+进入项目 app 的 `build.gradle`文件，找到`dependencies `代码块，并加入如下语句：
+
+```
 dependencies {
 	//添加对应的包文件，可根据需要选择
-    implementation(name: 'DialogXIOSStyle-release', ext: 'aar')
-    implementation(name: 'DialogXKongzueStyle-release', ext: 'aar')
-    implementation(name: 'DialogXMIUIStyle-release', ext: 'aar')
-    
+    implementation 'com.kongzue.dialogx.style.ios:DialogXIOSStyle:0.0.14'
+    implementation 'com.kongzue.dialogx.style.kongzue:DialogXKongzueStyle:0.0.14'
+    implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:0.0.14'
     ...
 }
 ```
