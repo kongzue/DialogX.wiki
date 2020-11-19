@@ -3,7 +3,7 @@
 要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-implementation 'com.kongzue.dialogx:DialogX:0.0.16'
+implementation 'com.kongzue.dialogx:DialogX:0.0.17'
 ```
 
 然后 Sync 项目即可。
@@ -14,7 +14,7 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.16'
 <dependency>
   <groupId>com.kongzue.dialogx</groupId>
   <artifactId>DialogX</artifactId>
-  <version>0.0.16</version>
+  <version>0.0.17</version>
   <type>pom</type>
 </dependency>
 ```
@@ -151,3 +151,16 @@ InputInfo 用于提供输入内容的自定义设置，其包含一系列属性�
 | textInfo      | 默认字体样式                                    | (TextInfo) |
 | multipleLines | 是否支持多行                                    | false      |
 | selectAllText | 默认选中所有文字（便于修改）                    | false      |
+
+### 混淆配置
+```
+-keep class com.kongzue.dialogx.** { *; }
+-dontwarn com.kongzue.dialogx.**
+
+# 额外的，建议将 android.view 也列入 keep 范围：
+-keep class android.view.** { *; }
+
+# 若启用模糊效果，请增加如下配置：
+-dontwarn androidx.renderscript.**
+-keep public class androidx.renderscript.** { *; }
+```
