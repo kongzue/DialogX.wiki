@@ -22,13 +22,13 @@
 
 请您的项目根目录的 build.gradle(Project)，注意并非 app 目录下的。
 
-在 `buildscript`下的`repositories`中配置 maven 仓库，例如：
+在 `allprojects`的`buildscript`下的`repositories`中配置 maven 仓库，例如：
 
 ```
-buildscript {
+allprojects {
     repositories {
-    	jcenter()
-	google()
+        google()
+        jcenter()
         maven{
             url 'https://dl.bintray.com/myzchh/maven'
         }
