@@ -41,6 +41,8 @@ DialogX.init(this);
 </resources>
 ```
 
+若您使用的是新版本 Android Studio 构建的项目，默认主题为`Theme.MaterialComponents.DayNight.DarkActionBar`则可以改为`Theme.MaterialComponents.DayNight.NoActionBar`。
+
 配置完毕后就可以显示对话框了。
 
 ## 模糊效果
