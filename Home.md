@@ -43,7 +43,7 @@ DialogX.init(this);
 
 若您使用的是新版本 Android Studio 构建的项目，默认主题为`Theme.MaterialComponents.DayNight.DarkActionBar`则可以改为`Theme.MaterialComponents.DayNight.NoActionBar`。
 
-另外建议启用沉浸式，DialogX 的输入法弹出方式依赖于“安全区”的判断，启用沉浸式可以有效帮助 DialogX 获取“安全区”相关参数，这个过程是自动的。
+另外建议启用沉浸式，DialogX 的输入法弹出方式依赖于“安全区”的判断，启用沉浸式可以有效帮助 DialogX 获取“安全区”相关参数。
 
 ```
 Window window = getWindow();
