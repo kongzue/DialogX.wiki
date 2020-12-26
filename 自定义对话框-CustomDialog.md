@@ -86,6 +86,14 @@ CustomDialog.build()
 
 请注意，启动动画必须在对话框启动前设置，即使用`build()`方法构建对话框进行设置。
 
+## 背景遮罩
+
+CustomDialog 默认不实现对话框背景遮罩，这是为了丰富扩展性。如果需要背景遮罩，您可以自行使用如下代码设置：
+```
+customDialog.setMaskColor(colorInt);
+```
+请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 获取一个颜色的资源值。 
+
 ## 沉浸式
 
 CustomDialog 默认会开启沉浸式非安全区隔离模式，也就是说，会在根布局设置一个 padding，将顶部状态栏和底部导航栏的无法触控的非安全区位置分离开，保证自定义布局位置一定处于安全区内，但这可能与您使用的沉浸式框架，或者未配置任何沉浸式（即顶部导航栏和底部状态栏都不沉浸式）时产生冲突，导致 CustomDialog 在使用顶部显示/底部显示时额外空出一部分区域，此时您可以使用以下设置关闭沉浸式 padding：
