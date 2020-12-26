@@ -1,6 +1,6 @@
 # 自定义 DialogX 主题
 
-DialogX 支持自定义 DialogX 的主题效果，你可以在 https://github.com/kongzue/DialogX 的项目源代码中看到由我已经实现的三套主题，这些主题都支持从外部进行引入使用，但因为是预置的主题，不一定能完全满足开发者的实际需求，在保证整体框架不会臃肿的情况下，DialogX 提供了专用的主题接口用于提供更丰富的主题可定制性。
+DialogX 支持自定义 DialogX 的主题效果，你可以在 https://github.com/kongzue/DialogX 的项目源代码中看到由我已经实现的三套主题，这些主题都是可选的，支持独立从外部进行引入使用，但因为是预置的主题，不一定能完全满足开发者的实际需求，在保证整体框架不会臃肿的情况下，DialogX 提供了专用的主题接口用于提供更丰富的主题可定制性。
 
 要制作自定义主题，首先你需要了解 DialogX 主题接口，该接口是一个 jar 包，你可以在这里下载到它：[点击下载DialogXInterface.jar](https://github.com/kongzue/DialogX/blob/master/DialogX/libs/DialogXInterface.jar)，其源代码在：[点击查看 DialogXInterface 接口源代码](https://github.com/kongzue/DialogX/blob/master/DialogXInterface/src/main/java/com/kongzue/dialogx/interfaces/DialogXStyle.java)
 
