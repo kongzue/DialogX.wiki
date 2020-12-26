@@ -43,6 +43,20 @@ DialogX.init(this);
 
 若您使用的是新版本 Android Studio 构建的项目，默认主题为`Theme.MaterialComponents.DayNight.DarkActionBar`则可以改为`Theme.MaterialComponents.DayNight.NoActionBar`。
 
+另外建议启用沉浸式，DialogX 的输入法弹出方式依赖于“安全区”的判断，启用沉浸式可以有效帮助 DialogX 获取“安全区”相关参数，这个过程是自动的。
+
+```
+Window window = getWindow();
+View decorView = window.getDecorView();
+int option = View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_STABLE;
+decorView.setSystemUiVisibility(option);
+if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+    window.addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
+    window.setStatusBarColor(Color.TRANSPARENT);
+}
+```
+如果有其他适配方案也可以使用，本项目 Demo 采用的是 [BaseFramework](https://github.com/kongzue/BaseFramework) 自带的适配方案。
+
 配置完毕后就可以显示对话框了。
 
 ## 模糊效果
