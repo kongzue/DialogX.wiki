@@ -92,7 +92,7 @@ CustomDialog 默认不实现对话框背景遮罩，这是为了丰富扩展性�
 ```
 customDialog.setMaskColor(colorInt);
 ```
-请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 获取一个颜色的资源值。 
+请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。 
 
 ## 沉浸式
 
