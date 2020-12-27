@@ -3,7 +3,7 @@
 要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-implementation 'com.kongzue.dialogx:DialogX:0.0.24'
+implementation 'com.kongzue.dialogx:DialogX:0.0.25'
 ```
 
 然后 Sync 项目即可。
@@ -14,7 +14,7 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.24'
 <dependency>
   <groupId>com.kongzue.dialogx</groupId>
   <artifactId>DialogX</artifactId>
-  <version>0.0.24</version>
+  <version>0.0.25</version>
   <type>pom</type>
 </dependency>
 ```
@@ -29,19 +29,6 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.24'
 //初始化
 DialogX.init(this);
 ```
-
-另外，因 DialogX 的实现方式限制，建议将 Activity 所使用的 theme 引用改为非自带 ActionBar 的主题，例如`Theme.AppCompat.Light.NoActionBar`，具体请修改默认项目资源`res/values/style.xml`或者新版本的 Android Studio 项目资源`res/values/themes/themes.xml`中的默认 Activity 主题的继承`parent`：
-
-```
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Theme.Test" parent="Theme.AppCompat.Light.NoActionBar">
-        ...
-    </style>
-</resources>
-```
-
-若您使用的是新版本 Android Studio 构建的项目，默认主题为`Theme.MaterialComponents.DayNight.DarkActionBar`则可以改为`Theme.MaterialComponents.DayNight.NoActionBar`。
 
 配置完毕后就可以显示对话框了。
 
@@ -166,3 +153,15 @@ InputInfo 用于提供输入内容的自定义设置，其包含一系列属性�
 -dontwarn androidx.renderscript.**
 -keep public class androidx.renderscript.** { *; }
 ```
+
+## 常见问题
+
+如果你遇到了一些问题，或没有达到预期效果，请按照如下步骤尝试：
+
+1. 在 [DialogX 仓库主页面](https://github.com/kongzue/DialogX) 下载 [Demo程序](https://github.com/kongzue/DialogX#demo) 并尝试运行，如果在您的设备上表现不正常，请 [提交 Issues](https://github.com/kongzue/DialogX/issues)，并说明设备型号及系统版本，如果在设备上表现正常，那么按照第 2 条排查。
+
+2. 查阅 [常见问题](https://github.com/kongzue/DialogX/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98) 看您的问题是否已经有解释，并按照建议进行配置。
+
+3. 若上述方法都无法帮您解决问题，请 [提交 Issues](https://github.com/kongzue/DialogX/issues)，说明问题原因及重现问题的方法，或者你可以加入群与我直接进行讨论：590498789
+
+<div align=center><img src="https://github.com/kongzue/DialogX/raw/master/readme/feedback_qq_qrcode.png" alt="反馈 DialogX" width="250" height="250" /></div>
