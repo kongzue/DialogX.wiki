@@ -3,7 +3,7 @@
 要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-implementation 'com.kongzue.dialogx:DialogX:0.0.27'
+implementation 'com.kongzue.dialogx:DialogX:0.0.28'
 ```
 
 然后 Sync 项目即可。
@@ -14,7 +14,7 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.27'
 <dependency>
   <groupId>com.kongzue.dialogx</groupId>
   <artifactId>DialogX</artifactId>
-  <version>0.0.27</version>
+  <version>0.0.28</version>
   <type>pom</type>
 </dependency>
 ```
@@ -119,6 +119,28 @@ DialogX.tipBackgroundColor = (ColorInt)
  */
 DialogX.tipBackgroundColor = (ColorInt)
 ```
+
+### 单独针对组件生效的属性
+
+尽管已经有全局的配置，但开发者依然可以单独针对某一个组件进行一些设置。
+
+例如如果全局配置为禁止使用点击外部区域关闭对话框，而要 BottomDialog 例外，那么可以使用如下配置：
+
+```
+BottomDialog.overrideCancelable = BaseDialog.BOOLEAN.TRUE;
+```
+此时，当前项目中，其他对话框组件将依然遵循全局配置，而 BottomDialog 则会以单独属性设置为主。
+
+注意此配置要区别于针对单一对话框实例的属性设置，例如：
+
+```
+BottomDialog.build()
+        ...
+        .setCancelable(true)   
+        .show();
+```
+
+三者的优先级为：`.setCancelable(boolean)` > `.overrideCancelable = (BOOLEAN)` > `DialogX.cancelable = (boolean)`
 
 ### 备注
 
