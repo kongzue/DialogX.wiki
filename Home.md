@@ -29,7 +29,7 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.30'
 ```
 allprojects {
     repositories {
-        google()
+        //...
         mavenCentral()
     }
 }
