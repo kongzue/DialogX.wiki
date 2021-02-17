@@ -20,6 +20,8 @@
 
 ## 使用方法
 
+### jCenter 源
+
 请您的项目根目录的 build.gradle(Project)，注意并非 app 目录下的。
 
 在 `allprojects`的`buildscript`下的`repositories`中配置 maven 仓库，例如：
@@ -44,6 +46,30 @@ dependencies {
     implementation 'com.kongzue.dialogx.style.ios:DialogXIOSStyle:0.0.30'
     implementation 'com.kongzue.dialogx.style.kongzue:DialogXKongzueStyle:0.0.30'
     implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:0.0.30'
+    ...
+}
+```
+
+### Maven Central 源
+
+首先进入 project 的 build.gradle 进行配置，使用 mavenCentral()：
+```
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+```
+
+然后进入项目 app 的 `build.gradle`文件，找到`dependencies `代码块，并加入如下语句：
+
+```
+dependencies {
+    //添加对应的包文件，可根据需要选择
+    implementation 'com.kongzue.dialogx:DialogXIOSStyle:0.0.30'
+    implementation 'com.kongzue.dialogx:DialogXKongzueStyle:0.0.30'
+    implementation 'com.kongzue.dialogx:DialogXMIUIStyle:0.0.30'
     ...
 }
 ```
