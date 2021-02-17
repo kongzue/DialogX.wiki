@@ -20,6 +20,8 @@
 
 ## 使用方法
 
+jCenter 源和 Maven Central 源二选一即可。
+
 ### jCenter 源
 
 请您的项目根目录的 build.gradle(Project)，注意并非 app 目录下的。
@@ -73,6 +75,7 @@ dependencies {
     ...
 }
 ```
+### 使用
 
 Sync Gradle 即可，然后在代码中进行 DialogX 设置，一般我们建议放在 Application 的 `onCreate` 方法中使用：
 
