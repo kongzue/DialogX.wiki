@@ -18,7 +18,7 @@
 
 ![iOS主题](https://github.com/kongzue/DialogX/raw/master/readme/style_miui.png)
 
-## 使用方法
+# 使用方法
 
 jCenter 源和 Maven Central 源二选一即可。
 
@@ -58,7 +58,7 @@ dependencies {
 ```
 allprojects {
     repositories {
-        google()
+        //...
         mavenCentral()
     }
 }
