@@ -1,5 +1,7 @@
 # 引入 DialogX
 
+### jCenter源
+
 要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
@@ -17,6 +19,23 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.30'
   <version>0.0.30</version>
   <type>pom</type>
 </dependency>
+```
+
+### Maven Central源
+
+首先进入 project 的 build.gradle 进行配置，使用 mavenCentral()：
+```
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+```
+
+然后在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
+```
+implementation 'com.kongzue.dialogx:dialogx:0.0.30'
 ```
 
 # 配置 DialogX
