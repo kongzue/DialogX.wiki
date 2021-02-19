@@ -1,11 +1,13 @@
 # 引入 DialogX
 
+不同引入方案选择其中一种即可。
+
 ### jCenter源
 
 要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-implementation 'com.kongzue.dialogx:DialogX:0.0.30'
+implementation 'com.kongzue.dialogx:DialogX:0.0.31'
 ```
 
 然后 Sync 项目即可。
@@ -16,10 +18,31 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.30'
 <dependency>
   <groupId>com.kongzue.dialogx</groupId>
   <artifactId>DialogX</artifactId>
-  <version>0.0.30</version>
+  <version>0.0.31</version>
   <type>pom</type>
 </dependency>
 ```
+
+### 直接引入 AAR 包文件
+
+先前往 Release 下载最新版本的 AAR 文件：https://github.com/kongzue/DialogX/releases
+
+1) 将 AAR 放入 libs 目录。
+
+2) 在 Module 的 build.gradle 里加入以下代码：
+```
+build.gradle
+repositories{
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+implementation(name: 'AAR文件名', ext: 'aar')
+```
+3) sync即可。
+
+引入方法图文详见：https://xiaozhuanlan.com/topic/0647532819
 
 # 配置 DialogX
 
