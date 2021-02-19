@@ -23,23 +23,6 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.30'
 </dependency>
 ```
 
-### Maven Central源
-
-首先进入 project 的 build.gradle 进行配置，使用 mavenCentral()：
-```
-allprojects {
-    repositories {
-        //...
-        mavenCentral()
-    }
-}
-```
-
-然后在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
-```
-implementation 'com.kongzue.dialogx:dialogx:0.0.30'
-```
-
 # 配置 DialogX
 
 请在使用 DialogX 前，首先需要进行配置。
