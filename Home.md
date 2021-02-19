@@ -1,7 +1,5 @@
 # 引入 DialogX
 
-jCenter 源和 Maven Central 源二选一即可。
-
 ### jCenter源
 
 要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
