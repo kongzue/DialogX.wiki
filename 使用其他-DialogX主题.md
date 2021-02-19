@@ -20,8 +20,6 @@
 
 # 使用方法
 
-jCenter 源和 Maven Central 源二选一即可。
-
 ### jCenter 源
 
 请您的项目根目录的 build.gradle(Project)，注意并非 app 目录下的。
@@ -52,29 +50,6 @@ dependencies {
 }
 ```
 
-### Maven Central 源
-
-首先进入 project 的 build.gradle 进行配置，使用 mavenCentral()：
-```
-allprojects {
-    repositories {
-        //...
-        mavenCentral()
-    }
-}
-```
-
-然后进入项目 app 的 `build.gradle`文件，找到`dependencies `代码块，并加入如下语句：
-
-```
-dependencies {
-    //添加对应的包文件，可根据需要选择
-    implementation 'com.kongzue.dialogx:DialogXIOSStyle:0.0.30'
-    implementation 'com.kongzue.dialogx:DialogXKongzueStyle:0.0.30'
-    implementation 'com.kongzue.dialogx:DialogXMIUIStyle:0.0.30'
-    ...
-}
-```
 ### 使用
 
 Sync Gradle 即可，然后在代码中进行 DialogX 设置，一般我们建议放在 Application 的 `onCreate` 方法中使用：
