@@ -145,6 +145,20 @@ DialogX.tipBackgroundColor = (ColorInt)
 DialogX.tipBackgroundColor = (ColorInt)
 ```
 
+主题样式（DialogX.globalStyle）默认只自带 Material.style() 一种，你也可以引入其他主题，DialogX 采用模块化设计，因此你需要额外引入主题包才可以使用。
+
+在这里 [查看其他主题](https://github.com/kongzue/DialogX/wiki/%E4%BD%BF%E7%94%A8%E5%85%B6%E4%BB%96-DialogX%E4%B8%BB%E9%A2%98) 或者 [查看如何自定义主题](https://github.com/kongzue/DialogX/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89-DialogX-%E4%B8%BB%E9%A2%98)
+
+亮暗色设置支持你指定 DialogX 显示为亮色效果还是暗色效果，值的含义如下：
+
+| 属性      | 解释                                                         | 
+| --------- | ------------------------------------------------------------ | 
+| LIGHT  | 强制亮色模式                     | 
+| DARK   | 强制暗色模式 | 
+| AUTO| 自动判断，根据设备亮暗色自动改变 |
+
+请注意，当使用 AUTO 时，且对话框已经启动的情况下，若用户切换了系统主题，那么对话框可能发生重启现象（闪烁），但这不会丢失对话框的内容和数据，例如用户在 InputDialog 输入对话框中输入了一串文本，在对话框重启后，这段文本依然会显示在输入框里，若你设置了对话框自定义了布局，这些布局的状态也不会变化，但对话框的生命周期监听器可能重置，也就意味着你可能会额外收到一次 onDismiss 和 onShow 事件的触发。
+
 ### 单独针对组件生效的属性
 
 尽管已经有全局的配置，但开发者依然可以单独针对某一个组件进行一些设置。
