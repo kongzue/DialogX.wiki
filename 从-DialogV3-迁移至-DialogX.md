@@ -151,9 +151,9 @@ DialogLifecycleCallback 接口可以单独重写 `onShow(BaseDialog dialog)` 或
 ```
 dependencies {
     //添加对应的包文件，可根据需要选择
-    implementation 'com.kongzue.dialogx.style.ios:DialogXIOSStyle:0.0.24'
-    implementation 'com.kongzue.dialogx.style.kongzue:DialogXKongzueStyle:0.0.24'
-    implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:0.0.24'
+    implementation 'com.kongzue.dialogx.style.ios:DialogXIOSStyle:latest.release'
+    implementation 'com.kongzue.dialogx.style.kongzue:DialogXKongzueStyle:latest.release'
+    implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:latest.release'
     ...
 }
 ```
