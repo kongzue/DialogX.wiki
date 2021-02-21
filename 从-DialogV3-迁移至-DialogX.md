@@ -36,7 +36,6 @@ DialogV3 的最低 API 支持版本为 19，目标 API 版本为 29，DialogX �
 
 - 所有使用到 DialogV3 框架的代码可能需要进行修改。
 - import 类地址和名称可能发生变化。
-- 你需要将项目中的 Activity 做沉浸式处理。
 - 部分 DialogV3 的设置在 DialogX 中发生变化。
 - Notification 组件被移除。
 - 之前使用到 DialogV3 中的部分资源可能发生变化。
