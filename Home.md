@@ -7,7 +7,7 @@
 要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-implementation 'com.kongzue.dialogx:DialogX:0.0.31'
+implementation 'com.kongzue.dialogx:DialogX:0.0.32'
 ```
 
 然后 Sync 项目即可。
@@ -18,7 +18,7 @@ implementation 'com.kongzue.dialogx:DialogX:0.0.31'
 <dependency>
   <groupId>com.kongzue.dialogx</groupId>
   <artifactId>DialogX</artifactId>
-  <version>0.0.31</version>
+  <version>0.0.32</version>
   <type>pom</type>
 </dependency>
 ```
