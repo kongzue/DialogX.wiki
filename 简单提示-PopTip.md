@@ -190,7 +190,7 @@ DialogX.onlyOnePopTip = false;
 .setBackgroundColor(ColorInt);
 ```
 
-当 `DialogX.onlyOnePopTip` 设置为 `false;` 时，可以允许 PopTip 同时弹出多个实例，已弹出的实例会位移一段距离避开新弹出的 PopTip 的方式显示，如下图所示。
+当 `DialogX.onlyOnePopTip` 设置为 `false` 时，可以允许 PopTip 同时弹出多个实例，已弹出的实例会位移一段距离避开新弹出的 PopTip 的方式显示，如下图所示。
  
 ![onlyOnePopTip = false](https://github.com/kongzue/DialogX/raw/master/readme/poptip_multi_show.jpg)
 
