@@ -67,9 +67,9 @@ allprojects {
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-    implementation 'com.github.kongzue.dialogx:DialogXIOSStyle:0.0.33'
-    implementation 'com.github.kongzue.dialogx:DialogXKongzueStyle:0.0.33'
-    implementation 'com.github.kongzue.dialogx:DialogXMIUIStyle:0.0.33'
+implementation 'com.github.kongzue.dialogx:DialogXIOSStyle:0.0.33'
+implementation 'com.github.kongzue.dialogx:DialogXKongzueStyle:0.0.33'
+implementation 'com.github.kongzue.dialogx:DialogXMIUIStyle:0.0.33'
 ```
 
 ### 方式三：直接引入 AAR 主题包文件
