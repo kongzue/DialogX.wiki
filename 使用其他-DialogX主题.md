@@ -20,11 +20,11 @@
 
 # 使用方法
 
-### jCenter 源
+**以下三种引入方式请任选其一。**
 
-请您的项目根目录的 build.gradle(Project)，注意并非 app 目录下的。
+### 方式一：使用 jCenter 源
 
-在 `allprojects`的`buildscript`下的`repositories`中配置 maven 仓库，例如：
+1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
 ```
 allprojects {
@@ -38,7 +38,7 @@ allprojects {
 }
 ```
 
-进入项目 app 的 `build.gradle`文件，找到`dependencies `代码块，并加入如下语句：
+2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
 dependencies {
@@ -48,6 +48,46 @@ dependencies {
     implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:0.0.33'
     ...
 }
+```
+
+### 方式二：使用 jitPack 源
+
+1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
+
+```
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven { url 'https://jitpack.io' }      //增加 jitPack Maven 仓库
+    }
+}
+```
+
+2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
+
+```
+    implementation 'com.github.kongzue.dialogx:DialogXIOSStyle:0.0.33'
+    implementation 'com.github.kongzue.dialogx:DialogXKongzueStyle:0.0.33'
+    implementation 'com.github.kongzue.dialogx:DialogXMIUIStyle:0.0.33'
+```
+
+### 方式三：直接引入 AAR 主题包文件
+
+请前往 [Release](https://github.com/kongzue/DialogX/releases) 页面根据需要主题和版本的下载 AAR 包文件。
+
+1) 将 AAR 放入 libs 目录。
+
+2) 在 Module 的 build.gradle 里加入以下代码：
+```
+build.gradle
+repositories{
+    flatDir {
+        dirs 'libs'
+    }
+}
+
+implementation(name: 'AAR文件名', ext: 'aar')
 ```
 
 ### 使用
