@@ -157,7 +157,7 @@ DialogX.tipBackgroundColor = (ColorInt)
  * 注意此属性为覆盖性质，即设置此值将替换提示框原本的进度动画的颜色，包括亮暗色切换的颜色变化也将被替代
  * （值为 ColorInt，为-1不生效）
  */
-DialogX.tipBackgroundColor = (ColorInt)
+DialogX.tipProgressColor = (ColorInt)
 ```
 
 主题样式（DialogX.globalStyle）默认只自带 Material.style() 一种，你也可以引入其他主题，DialogX 采用模块化设计，因此你需要额外引入主题包才可以使用。
