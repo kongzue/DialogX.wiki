@@ -96,13 +96,13 @@ Sync Gradle 即可，然后在代码中进行 DialogX 设置，一般我们建�
 
 ```java
 //设置为IOS主题
-DialogX.globalStyle = IOSStyle.style();
+DialogX.globalStyle = new IOSStyle();
 
 //设置为Kongzue主题
-DialogX.globalStyle = KongzueStyle.style();
+DialogX.globalStyle = new KongzueStyle();
 
 //设置为MIUI主题
-DialogX.globalStyle = MIUIStyle.style();
+DialogX.globalStyle = new MIUIStyle();
 ```
 
 启动对话框，就可以看到对应样式了。
