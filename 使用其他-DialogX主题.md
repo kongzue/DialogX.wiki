@@ -43,9 +43,9 @@ allprojects {
 ```
 dependencies {
     //添加对应的包文件，可根据需要选择
-    implementation 'com.kongzue.dialogx.style.ios:DialogXIOSStyle:0.0.33'
-    implementation 'com.kongzue.dialogx.style.kongzue:DialogXKongzueStyle:0.0.33'
-    implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:0.0.33'
+    implementation 'com.kongzue.dialogx.style.ios:DialogXIOSStyle:0.0.34'
+    implementation 'com.kongzue.dialogx.style.kongzue:DialogXKongzueStyle:0.0.34'
+    implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:0.0.34'
     ...
 }
 ```
@@ -67,9 +67,9 @@ allprojects {
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-implementation 'com.github.kongzue.dialogx:DialogXIOSStyle:0.0.33'
-implementation 'com.github.kongzue.dialogx:DialogXKongzueStyle:0.0.33'
-implementation 'com.github.kongzue.dialogx:DialogXMIUIStyle:0.0.33'
+implementation 'com.github.kongzue.dialogx:DialogXIOSStyle:0.0.34'
+implementation 'com.github.kongzue.dialogx:DialogXKongzueStyle:0.0.34'
+implementation 'com.github.kongzue.dialogx:DialogXMIUIStyle:0.0.34'
 ```
 
 ### 方式三：直接引入 AAR 主题包文件
