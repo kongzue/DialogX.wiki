@@ -191,7 +191,24 @@ DialogX.tipProgressColor = (ColorInt)
 ```
 BottomDialog.overrideCancelable = BaseDialog.BOOLEAN.TRUE;
 ```
-此时，当前项目中，其他对话框组件将依然遵循全局配置，而 BottomDialog 则会以单独属性设置为主。
+
+还可以针对组件的动画进行单独设置，例如：
+```
+BottomDialog.overrideEnterDuration = 100;    //入场动画时长为100毫秒
+BottomDialog.overrideExitDuration = 100;     //出场动画时长为100毫秒
+BottomDialog.overrideEnterAnimRes = R.anim.anim_dialogx_top_enter;  //入场动画资源
+BottomDialog.overrideExitAnimRes = R.anim.anim_dialogx_top_exit;    //出场动画资源
+```
+
+这样的方法单独对某一个组件进行进出场动画的重写设置。注意这些方法不会影响全局其他组件，只是单独设置单一组件的动画效果。
+
+优先级为：实例使用方法设置 > 组件override设置 > 全局设置。
+
+另外 FullScreenDialog 只提供动画时长设置，不提供动画资源设置（此组件只允许上下进出场动画）；
+
+CustomDialog 额外拥有了 `overrideMaskEnterAnimRes` 和 `overrideMaskExitAnimRes`，可以覆盖背景遮罩的动画效果，设置为 0 时取消动画。
+
+此时，当前项目中，其他的对话框组件将依然遵循全局配置，而单独针对组件生效的属性的对话框则会以单独属性设置为主。
 
 注意此配置要区别于针对单一对话框实例的属性设置，例如：
 
@@ -201,8 +218,6 @@ BottomDialog.build()
         .setCancelable(true)   
         .show();
 ```
-
-三者的优先级为：`.setCancelable(boolean)` > `.overrideCancelable = (BOOLEAN)` > `DialogX.cancelable = (boolean)`
 
 ### 备注
 
