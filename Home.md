@@ -2,19 +2,7 @@
 
 **以下四种引入方式请任选其一。**
 
-### 方式一：Gradle 引入 jCenter 源
-
-<a href="https://bintray.com/myzchh/maven/dialogX/">
-<img src="https://api.bintray.com/packages/myzchh/maven/dialogX/images/download.svg" alt="jCenter">
-</a> 
-
-想要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
-
-```
-implementation 'com.kongzue.dialogx:DialogX:latest.release'
-```
-
-### 方式二：Gradle 引入  jitPack 源
+### 方式一：Gradle 引入  jitPack 源
 
 <a href="https://jitpack.io/#kongzue/DialogX">
 <img src="https://jitpack.io/v/kongzue/DialogX.svg" alt="Jitpack.io">
@@ -36,6 +24,18 @@ allprojects {
 
 ```
 implementation 'com.github.kongzue.dialogx:DialogX:latest.release'
+```
+
+### 方式二：Gradle 引入 jCenter 源
+
+<a href="https://bintray.com/myzchh/maven/dialogX/">
+<img src="https://api.bintray.com/packages/myzchh/maven/dialogX/images/download.svg" alt="jCenter">
+</a> 
+
+想要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
+
+```
+implementation 'com.kongzue.dialogx:DialogX:latest.release'
 ```
 
 ### 方式三：直接引入 AAR 包文件
