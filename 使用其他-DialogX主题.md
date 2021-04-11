@@ -22,7 +22,33 @@
 
 **以下三种引入方式请任选其一。**
 
-### 方式一：使用 jCenter 源
+### 方式一：使用 jitPack 源
+
+<a href="https://jitpack.io/#kongzue/DialogX">
+<img src="https://jitpack.io/v/kongzue/DialogX.svg" alt="Jitpack.io">
+</a> 
+
+1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
+
+```
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        maven { url 'https://jitpack.io' }      //增加 jitPack Maven 仓库
+    }
+}
+```
+
+2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
+
+```
+implementation 'com.github.kongzue.dialogx:DialogXIOSStyle:latest.release'
+implementation 'com.github.kongzue.dialogx:DialogXKongzueStyle:latest.release'
+implementation 'com.github.kongzue.dialogx:DialogXMIUIStyle:latest.release'
+```
+
+### 方式二：使用 jCenter 源
 
 <a href="https://bintray.com/myzchh/maven/dialogX/">
 <img src="https://api.bintray.com/packages/myzchh/maven/dialogX/images/download.svg" alt="jCenter">
@@ -52,32 +78,6 @@ dependencies {
     implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:latest.release'
     ...
 }
-```
-
-### 方式二：使用 jitPack 源
-
-<a href="https://jitpack.io/#kongzue/DialogX">
-<img src="https://jitpack.io/v/kongzue/DialogX.svg" alt="Jitpack.io">
-</a> 
-
-1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
-
-```
-allprojects {
-    repositories {
-        google()
-        jcenter()
-        maven { url 'https://jitpack.io' }      //增加 jitPack Maven 仓库
-    }
-}
-```
-
-2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
-
-```
-implementation 'com.github.kongzue.dialogx:DialogXIOSStyle:latest.release'
-implementation 'com.github.kongzue.dialogx:DialogXKongzueStyle:latest.release'
-implementation 'com.github.kongzue.dialogx:DialogXMIUIStyle:latest.release'
 ```
 
 ### 方式三：直接引入 AAR 主题包文件
