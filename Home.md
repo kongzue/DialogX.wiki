@@ -253,6 +253,20 @@ InputInfo 用于提供输入内容的自定义设置，其包含一系列属性�
 -keep public class androidx.renderscript.** { *; }
 ```
 
+## 实现模式
+
+DialogX 默认使用 View 实现模式，自适应生命周期，你也可以选择 Window 的实现方案（与 AlertDialog 类似），请注意，使用 Window 实现模式是实验性质的，且存在一定的风险和已知 bug，你可以使用以下方法启用 Window 实现模式：
+```
+DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW;
+```
+此模式下，目前已知存在如下问题：
+```
+- PopTip无法点击穿透空白区域；
+- CustomDialog无法使用BOTTOM模式，会出现对话框不显示问题；
+- BottomDialog和BottomMenu无法沉浸式以及底部非安全区计算出现错误；
+```
+这些问题暂未找到解决办法，如有建议可提交修改代码。
+
 ## 常见问题
 
 如果你遇到了一些问题，或没有达到预期效果，请按照如下步骤尝试：
