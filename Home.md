@@ -253,7 +253,7 @@ InputInfo 用于提供输入内容的自定义设置，其包含一系列属性�
 -keep public class androidx.renderscript.** { *; }
 ```
 
-## 实现模式
+### 实现模式
 
 DialogX 默认使用 View 实现模式，自适应生命周期，你也可以选择 Window 的实现方案（与 AlertDialog 类似），请注意，使用 Window 实现模式是实验性质的，且存在一定的风险和已知 bug，你可以使用以下方法启用 Window 实现模式：
 ```
