@@ -43,9 +43,9 @@ allprojects {
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-implementation 'com.github.kongzue.dialogx:DialogXIOSStyle:latest.release'
-implementation 'com.github.kongzue.dialogx:DialogXKongzueStyle:latest.release'
-implementation 'com.github.kongzue.dialogx:DialogXMIUIStyle:latest.release'
+implementation 'com.github.kongzue.DialogX:DialogXIOSStyle:latest.release'
+implementation 'com.github.kongzue.DialogX:DialogXKongzueStyle:latest.release'
+implementation 'com.github.kongzue.DialogX:DialogXMIUIStyle:latest.release'
 ```
 
 ### 方式二：使用 jCenter 源
