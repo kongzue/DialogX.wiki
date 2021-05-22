@@ -73,9 +73,9 @@ allprojects {
 ```
 dependencies {
     //添加对应的包文件，可根据需要选择
-    implementation 'com.kongzue.dialogx.style.ios:DialogXIOSStyle:latest.release'
-    implementation 'com.kongzue.dialogx.style.kongzue:DialogXKongzueStyle:latest.release'
-    implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:latest.release'
+    implementation 'com.github.kongzue.DialogX:DialogXIOSStyle:latest.release'
+    implementation 'com.github.kongzue.DialogX:DialogXKongzueStyle:latest.release'
+    implementation 'com.github.kongzue.DialogX:DialogXMIUIStyle:latest.release'
     ...
 }
 ```
