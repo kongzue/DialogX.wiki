@@ -261,9 +261,7 @@ DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW;
 ```
 此模式下，目前已知存在如下问题：
 ```
-- PopTip无法点击穿透空白区域；
-- CustomDialog无法使用BOTTOM模式，会出现对话框不显示问题；
-- BottomDialog和BottomMenu无法沉浸式以及底部非安全区计算出现错误；
+- CustomDialog无法使用TOP、BOTTOM模式，会出现对话框不显示问题；
 ```
 这些问题暂未找到解决办法，如有建议可提交修改代码。
 
