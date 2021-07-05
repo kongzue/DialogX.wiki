@@ -146,6 +146,47 @@ MessageDialog.show("这里是标题", "此对话框演示的是自定义对话�
 
 回调参数中，`v` 为您给定的布局文件的实例化组件，您可以通过 `v.findViewById(resId)`来实例化其他子布局组件，并在 `onBind` 方法中设置其功能和事件回调。
 
+## 自定义进入和关闭动画
+
+#### 针对单次显示的对话框动画修改，可使用以下方法进行自定义：
+
+```
+MessageDialog.build()
+        .setTitle("标题")
+        .setMessage("这里是正文内容。")
+        .setOkButton("确定")
+        .setCancelButton("取消")
+        //设置入场动画资源和出场动画资源
+        .setAnimResId(R.anim.anim_dialogx_bottom_enter, R.anim.anim_dialogx_bottom_exit)
+        .show();
+```
+要自定义动画文件，可以参考：[默认对话框启动动画文件](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/anim/anim_dialogx_default_enter.xml)和[默认对话框关闭动画文件](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/anim/anim_dialogx_default_exit.xml)
+
+额外说明，除了 `.setAnimResId(enterAnimResId, exitAnimResId)` 外，还有 `.setEnterAnimResId(enterAnimResId)` 和 `.setExitAnimResId(enterAnimResId)` 单独方法可选，此方法仅针对单次显示的对话框有效。
+
+另外你也可以通过 `setEnterAnimDuration([long])` 设置入场动画时长以及通过 `.setExitAnimDuration([long])` 设置关闭动画时长。
+
+#### 对 MessageDialog、InputDialog 全局生效的的动画修改：
+
+你可以通过静态属性直接修改全局 MessageDialog、InputDialog 的动画：
+
+```
+//设置全局 MessageDialog 入场动画
+MessageDialog.overrideEnterAnimRes = R.anim.anim_dialogx_bottom_enter;
+//设置全局 MessageDialog 出场动画
+MessageDialog.overrideExitAnimRes = R.anim.anim_dialogx_bottom_exit;
+//设置全局 MessageDialog 入场动画时间
+MessageDialog.overrideEnterDuration = 1000;
+//设置全局 MessageDialog 出场动画时间
+MessageDialog.overrideExitDuration = 1000;
+```
+
+#### 通过自定义主题修改
+
+您还可以通过参考自定义主题接口，完全定制全局的动画框默认动画效果，具体请查阅 [《自定义 DialogX 主题》](https://github.com/kongzue/DialogX/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89-DialogX-%E4%B8%BB%E9%A2%98)
+
+请注意这三种设置是由优先级区别的，针对单次显示的对话框动画修改优先级 ＞ 对 MessageDialog、InputDialog 全局生效的的动画修改 ＞ 自定义主题修改。
+
 ## 其他额外方法
 
 ```java
