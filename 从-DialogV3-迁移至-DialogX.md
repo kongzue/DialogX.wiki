@@ -148,9 +148,16 @@ DialogLifecycleCallback 接口可以单独重写 `onShow(BaseDialog dialog)` 或
 
 因为 DialogX 是主题分离设计，本体只包含了默认的 Material 风格主题，不包含其他主题资源，需要使用其他主题资源你需要额外进行引入：
 
+<div>
+<b>最新版本：</b>
+<a href="https://jitpack.io/#kongzue/DialogX">
+<img src="https://jitpack.io/v/kongzue/DialogX.svg" alt="Jitpack.io">
+</a> 
+</div>
+
 ```
 dependencies {
-    //添加对应的包文件，可根据需要选择
+    //添加对应的包文件，可根据需要选择，请将 latest.release 替换为上边的最新版本
     implementation 'com.kongzue.dialogx.style.ios:DialogXIOSStyle:latest.release'
     implementation 'com.kongzue.dialogx.style.kongzue:DialogXKongzueStyle:latest.release'
     implementation 'com.kongzue.dialogx.style.miui:DialogXMIUIStyle:latest.release'
