@@ -54,9 +54,7 @@ implementation 'com.github.kongzue.DialogX:DialogXMIUIStyle:latest.release'
 
 ### 方式二：使用 jCenter 源
 
-<a href="https://bintray.com/myzchh/maven/dialogX/">
-<img src="https://api.bintray.com/packages/myzchh/maven/dialogX/images/download.svg" alt="jCenter">
-</a> 
+⚠️警告：jCenter已停止运行！
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
