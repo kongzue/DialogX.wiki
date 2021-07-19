@@ -24,7 +24,7 @@
 
 ### 方式一：使用 jitPack 源
 
-最新版本：
+**最新版本：**
 
 <a href="https://jitpack.io/#kongzue/DialogX">
 <img src="https://jitpack.io/v/kongzue/DialogX.svg" alt="Jitpack.io">
