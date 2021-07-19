@@ -4,6 +4,8 @@
 
 ### 方式一：Gradle 引入  jitPack 源
 
+**最新版本：**
+
 <a href="https://jitpack.io/#kongzue/DialogX">
 <img src="https://jitpack.io/v/kongzue/DialogX.svg" alt="Jitpack.io">
 </a> 
@@ -23,6 +25,7 @@ allprojects {
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
+//请将 latest.release 替换为最新版本
 implementation 'com.github.kongzue.DialogX:DialogX:latest.release'
 ```
 
