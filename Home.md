@@ -168,6 +168,13 @@ DialogX.tipBackgroundColor = (ColorInt)
  * （值为 ColorInt，为-1不生效）
  */
 DialogX.tipProgressColor = (ColorInt)
+
+/**
+ * 使用沉浸式适配
+ *
+ * 请注意，若你没有使用沉浸式适配，请关闭此选项，此选项将影响对话框布局是否允许延伸至导航栏背后显示
+ */
+DialogX.useActivityLayoutTranslationNavigationBar = true;
 ```
 
 主题样式（DialogX.globalStyle）默认只自带 Material.style() 一种，你也可以引入其他主题，DialogX 采用模块化设计，因此你需要额外引入主题包才可以使用。
