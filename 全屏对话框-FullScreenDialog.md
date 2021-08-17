@@ -65,3 +65,10 @@ FullScreenDialog.build()
 .setBackgroundColor(ColorInt);
 ```
 
+## 背景遮罩
+
+FullScreenDialog 支持修改背景遮罩，这是为了丰富扩展性。如果需要背景遮罩，您可以自行使用如下代码设置：
+```
+fullScreenDialog.setMaskColor(colorInt);
+```
+请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。
