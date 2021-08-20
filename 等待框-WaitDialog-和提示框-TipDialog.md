@@ -186,3 +186,46 @@ WaitDialog 支持修改背景遮罩，这是为了丰富扩展性。如果需要
 WaitDialog.show(...).setMaskColor(colorInt);
 ```
 请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。 
+
+## 动画衔接
+
+默认情况下，使用 Material 动画的主题时，从**等待状态**到**提示状态（完成、警告、错误）**是需要等待一段时间以完成动画的衔接，最大时长取决于当前等待动画转到的进度，如果需要去掉动画衔接效果，以达到快速响应，您可以使用 `NoArticulatedProgressView` 来实现对默认等待提示动画的替换：
+
+在您设置 DialogX 的主题时，请重写 `overrideWaitTipRes` 相关设置：
+```
+DialogX.globalStyle = new MaterialStyle(){
+    @Override
+    public WaitTipRes overrideWaitTipRes() {
+        return new WaitTipRes() {
+            @Override
+            public int overrideWaitLayout(boolean b) {
+                return 0;
+            }
+            @Override
+            public int overrideRadiusPx() {
+                return -1;
+            }
+            @Override
+            public boolean blurBackground() {
+                return false;
+            }
+    
+            @Override
+            public int overrideBackgroundColorRes(boolean light) {
+                return 0;
+            }
+    
+            @Override
+            public int overrideTextColorRes(boolean light) {
+                return light ? com.kongzue.dialogx.R.color.white : com.kongzue.dialogx.R.color.black;
+            }
+    
+            @Override
+            public ProgressViewInterface overrideWaitView(Context context, boolean light) {
+                return new NoArticulatedProgressView(context);  //重要！
+            }
+        };
+    }
+};
+```
+NoArticulatedProgressView 是自带组件，只需要引入 `import com.kongzue.dialogx.util.views.NoArticulatedProgressView;` 即可
