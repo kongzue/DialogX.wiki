@@ -209,3 +209,40 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 | gravity   | 对齐方式，值为-1时使用默认样式，取值可使用`Gravity.CENTER`等对齐方式 | -1     |
 | fontColor | 文字颜色，值为1时使用默认样式，取值可以用Color.rgb(r,g,b)等方式获取 | 1      |
 | bold      | 是否粗体                                                     | false  |
+
+## 关于“滑动提示条”
+
+再使用 Material 主题风格且底部对话框，默认是可滑动关闭的，且当 `cancelable` 值为 true 时，会在对话框顶部显示一个 “滑动提示条”，若依据您的需求需要隐藏其显示，可通过以下方式关闭：
+
+### 方式一，针对单次有效的方案
+
+借助 DialogX 暴露内部元素的特性，删除 tab 布局。
+```
+BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支持自定义布局扩展使用方式。",
+        new OnBindView<BottomDialog>(R.layout.layout_custom_view) {
+            @Override
+            public void onBind(BottomDialog dialog, View v) {
+                if (dialog.getDialogImpl().imgTab != null) {
+                    ((ViewGroup) dialog.getDialogImpl().imgTab.getParent()).removeView(dialog.getDialogImpl().imgTab);
+                }
+                //...
+            }
+        });
+```
+
+### 方式二，重写布局
+
+手动创建一个 `layout_dialogx_bottom_material` 的布局（暗色对应 `layout_dialogx_bottom_material_dark`），内容请参考 [layout_dialogx_bottom_material.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material.xml)（暗色对应 [layout_dialogx_bottom_material_dark.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material_dark.xml)）
+
+修改删除其中 `<ImageView id="@+id/img_tab">` 的布局：
+```
+<ImageView
+    android:id="@+id/img_tab"
+    android:layout_width="30dp"
+    android:layout_height="4dp"
+    android:layout_centerHorizontal="true"
+    android:layout_marginTop="10dp"
+    android:src="@drawable/rect_dialogx_material_dialogtap" />
+```
+
+此方案利用的是对资源的重写方式完成修改，请无需担心空指针，DialogX 内部有做对应处理。
