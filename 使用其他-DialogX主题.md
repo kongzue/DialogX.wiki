@@ -46,10 +46,11 @@ allprojects {
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-//添加对应的包文件，可根据需要选择，请将 latest.release 替换为上边的最新版本
-implementation 'com.github.kongzue.DialogX:DialogXIOSStyle:latest.release'
-implementation 'com.github.kongzue.DialogX:DialogXKongzueStyle:latest.release'
-implementation 'com.github.kongzue.DialogX:DialogXMIUIStyle:latest.release'
+def dialogx_version = "0.0.43"
+//添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
+implementation 'com.github.kongzue.DialogX:DialogXIOSStyle:${dialogx_version}'
+implementation 'com.github.kongzue.DialogX:DialogXKongzueStyle:${dialogx_version}'
+implementation 'com.github.kongzue.DialogX:DialogXMIUIStyle:${dialogx_version}'
 ```
 
 ### 方式二：使用 jCenter 源
