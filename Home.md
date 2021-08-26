@@ -26,8 +26,9 @@ allprojects {
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```
-//请将 latest.release 替换为最新版本
-implementation 'com.github.kongzue.DialogX:DialogX:latest.release'
+//请将 dialogx_version 的值替换为最新版本
+def dialogx_version = "0.0.43"
+implementation 'com.github.kongzue.DialogX:DialogX:${dialogx_version}'
 ```
 
 ### 方式二：Gradle 引入 jCenter 源
