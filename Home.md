@@ -31,6 +31,8 @@ def dialogx_version = "0.0.43"
 implementation "com.github.kongzue.DialogX:DialogX:${dialogx_version}"
 ```
 
+从 0.0.43.beta8 起，下调了最低 API 兼容版本至 19，但请注意低于 21 时，部分效果，例如底部对话框的图标染色无法使用。
+
 ### 方式二：Gradle 引入 jCenter 源
 
 ⚠️警告：jCenter已停止运行！
