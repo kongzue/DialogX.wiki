@@ -605,7 +605,7 @@ public BottomDialogRes overrideBottomDialogRes() {
 
 `overrideSelectionMenuBackgroundColor(boolean light)`接口用于定义已选中的菜单默认背景颜色，例如在使用 MIUI 主题样式且开启了单选模式时，默认打开菜单后会选中上次已选择的条目，此接口用预设定已选中菜单的背景颜色。
 
-`selectionImageTint(boolean light)`接口用于确定使用此主题时，默认会不会重定义图标的演示，若开启，那么所有菜单图标会根据主题的亮/暗色的文字颜色重新覆盖颜色，若关闭，则使用图标原本的颜色。
+`selectionImageTint(boolean light)`接口用于确定使用此主题时，默认会不会重定义图标的颜色，若开启，那么所有菜单图标会根据主题的亮/暗色的文字颜色重新覆盖颜色，若关闭，则使用图标原本的颜色。
 
 `overrideSelectionImage(boolean light, boolean isSelected)`用于设置默认菜单已选择/未选择时的图标资源，可使用 mipmap 图像或者 drawable 资源。
 
