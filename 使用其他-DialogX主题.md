@@ -31,6 +31,7 @@
 </a> 
 </div>
 
+
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
 ```
@@ -45,12 +46,13 @@ allprojects {
 
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
-```
+```gradle
 def dialogx_version = "0.0.43"
 //添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
 implementation "com.github.kongzue.DialogX:DialogXIOSStyle:${dialogx_version}"
 implementation "com.github.kongzue.DialogX:DialogXKongzueStyle:${dialogx_version}"
 implementation "com.github.kongzue.DialogX:DialogXMIUIStyle:${dialogx_version}"
+implementation "com.github.kongzue.DialogX:DialogXMaterialYou:${dialogx_version}"
 ```
 
 ### 方式二：使用 jCenter 源
@@ -79,6 +81,7 @@ dependencies {
     implementation 'com.github.kongzue.DialogX:DialogXIOSStyle:latest.release'
     implementation 'com.github.kongzue.DialogX:DialogXKongzueStyle:latest.release'
     implementation 'com.github.kongzue.DialogX:DialogXMIUIStyle:latest.release'
+    implementation 'com.github.kongzue.DialogX:DialogXMaterialYou:latest.release'
     ...
 }
 ```
@@ -90,6 +93,7 @@ dependencies {
 1) 将 AAR 放入 libs 目录。
 
 2) 在 Module 的 build.gradle 里加入以下代码：
+
 ```
 build.gradle
 repositories{
@@ -114,6 +118,9 @@ DialogX.globalStyle = new KongzueStyle();
 
 //设置为MIUI主题
 DialogX.globalStyle = new MIUIStyle();
+
+//设置为MaterialYou主题
+DialogX.globalStyle = new MaterialYouStyle();
 ```
 
 启动对话框，就可以看到对应样式了。
