@@ -1,5 +1,3 @@
-
-
 ![等待框 WaitDialog 和提示框 TipDialog](https://github.com/kongzue/DialogX/raw/master/readme/waitdialog.png)
 
 阻断式等待提示框，会显示基础的环形等待动画以及进度展示动画，它是单例的，这就意味着从等待状态 WaitDialog 切换到提示状态 TipDialog 是无缝的，你可以自由的选择在等待结束后显示成功/警告/错误三种状态的消息提示，动画的切换也会无缝衔接。
@@ -20,7 +18,7 @@ WaitDialog 在显示后会持续运行，直到弹出一个提示框 TipDialog �
 
 ```java
 WaitDialog.show("Please Wait!");
-runDelayed(new Runnable() {
+new Handler(Looper.getMainLooper()).postDelayed(new Runnable() {
     @Override
     public void run() {
         WaitDialog.dismiss();
@@ -133,6 +131,7 @@ WaitDialog.show("请稍后...")
         //设置入场动画资源和出场动画资源
         .setAnimResId(R.anim.anim_dialogx_bottom_enter, R.anim.anim_dialogx_bottom_exit);
 ```
+
 要自定义动画文件，可以参考：[默认对话框启动动画文件](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/anim/anim_dialogx_default_enter.xml)和[默认对话框关闭动画文件](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/anim/anim_dialogx_default_exit.xml)
 
 额外说明，除了 `.setAnimResId(enterAnimResId, exitAnimResId)` 外，还有 `.setEnterAnimResId(enterAnimResId)` 和 `.setExitAnimResId(enterAnimResId)` 单独方法可选，此方法仅针对单次显示的对话框有效。
@@ -182,9 +181,11 @@ WaitDialog.overrideExitDuration = 1000;
 ## 背景遮罩
 
 WaitDialog 支持修改背景遮罩，这是为了丰富扩展性。如果需要背景遮罩，您可以自行使用如下代码设置：
+
 ```
 WaitDialog.show(...).setMaskColor(colorInt);
 ```
+
 请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。 
 
 ## 动画衔接
@@ -192,6 +193,7 @@ WaitDialog.show(...).setMaskColor(colorInt);
 默认情况下，使用 Material 动画的主题时，从 **等待状态** 到 **提示状态（完成、警告、错误）** 是需要等待一段时间以完成动画的衔接，最大时长取决于当前等待动画转到的进度，如果需要去掉动画衔接效果，以达到快速响应，您可以使用 `NoArticulatedProgressView` 来实现对默认等待提示动画的替换：
 
 在您设置 DialogX 的主题时，请重写 `overrideWaitTipRes` 相关设置：
+
 ```
 DialogX.globalStyle = new MaterialStyle(){
     @Override
@@ -228,4 +230,5 @@ DialogX.globalStyle = new MaterialStyle(){
     }
 };
 ```
+
 NoArticulatedProgressView 是自带组件，只需要引入 `import com.kongzue.dialogx.util.views.NoArticulatedProgressView;` 即可
