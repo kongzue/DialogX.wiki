@@ -176,6 +176,9 @@ DialogX.tipProgressColor = (ColorInt)
  * 设置 BottomDialog 导航栏背景颜色
  */
 DialogX.bottomDialogNavbarColor = Color.TRANSPARENT;
+
+//是否自动在主线程执行
+public static boolean autoRunOnUIThread = true;
 ```
 
 主题样式（DialogX.globalStyle）默认只自带 Material.style() 一种，你也可以引入其他主题，DialogX 采用模块化设计，因此你需要额外引入主题包才可以使用。
