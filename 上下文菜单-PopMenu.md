@@ -1,0 +1,166 @@
+# 上下文菜单 PopMenu
+
+![简单提示 PopTip](https://github.com/kongzue/DialogX/raw/master/readme/popmenu.jpg)
+
+提供一个轻量化的菜单，可以附着于一个 View 展开，或者在屏幕中央直接显示，用于实现简单选择。
+
+## 显示一个简单 PopMenu
+
+#### 使用以下代码显示一个 PopMenu
+
+```java
+PopMenu.show(new String[]{"添加", "编辑", "删除", "分享"});
+```
+
+也可以使用 `List<CharSequence>` 来设置菜单内容。
+
+#### 为 PopMenu 设置图标
+
+```java
+PopMenu.show(new String[]{"添加", "编辑", "删除", "分享"})
+        .setOnIconChangeCallBack(new OnIconChangeCallBack<PopMenu>(true) {
+    @Override
+    public int getIcon(PopMenu dialog, int index, String menuText) {
+        switch (index) {
+            case 0:
+                return R.mipmap.img_dialogx_demo_add;
+            case 1:
+                return R.mipmap.img_dialogx_demo_edit;
+            case 2:
+                return R.mipmap.img_dialogx_demo_delete;
+            case 3:
+                return R.mipmap.img_dialogx_demo_share;
+            default:
+                return 0;
+        }
+    }
+});
+```
+
+#### 显示一个 PopMenu，并使它依附于一个 View 展开
+
+```java
+PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
+    .setOverlayBaseView(true);
+```
+
+#### 要调整依附位置，请参考下图
+
+![简单提示 PopTip](https://github.com/kongzue/DialogX/raw/master/readme/popmenu_overlay_gravity.jpg)
+
+范例代码：
+
+```java
+PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
+        .setOverlayBaseView(false)
+        .setAlignGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
+```
+
+#### 点击菜单回调
+
+```java
+PopMenu.show(new String[]{"选项1", "选项2", "选项3"})
+        .setOnMenuItemClickListener(new OnMenuItemClickListener<PopMenu>() {
+            @Override
+            public boolean onClick(PopMenu dialog, CharSequence text, int index) {
+                btnSelectMenu.setText(text);
+                return false;
+            }
+        });
+```
+
+## 生命周期回调
+
+想要监控对话框的生命周期，可以实现其 接口，建议使用`build()`方法构建对话框：
+
+```java
+PopMenu.build()
+        .setMenuList(new String[]{"选项1", "选项2", "选项3"})
+        .setDialogLifecycleCallback(new DialogLifecycleCallback<PopMenu>() {
+            @Override
+            public void onShow(PopMenu dialog) {
+                super.onShow(dialog);
+            }
+            
+            @Override
+            public void onDismiss(PopMenu dialog) {
+                super.onDismiss(dialog);
+            }
+        })
+        .show();
+```
+
+## 自定义布局
+
+要实现在对话框中加入自定义布局，请先准备好自定义布局文件，然后使用以下方法构建：
+
+```java
+PopMenu.build()
+        .setCustomView(new OnBindView<PopMenu>(R.layout.layout_custom_view) {
+            @Override
+            public void onBind(PopMenu dialog, View v) {
+                
+            }
+        })
+        .setMenuList(new String[]{"选项1", "选项2", "选项3"})
+        .show();
+```
+
+回调参数中，`v` 为您给定的布局文件的实例化组件，您可以通过 `v.findViewById(resId)`来实例化其他子布局组件，并在 `onBind` 方法中设置其功能和事件回调。
+
+## 自定义进入和关闭动画
+
+#### 对 PopMenu 全局生效的的动画修改：
+
+你可以通过静态属性直接修改全局 PopMenu 的动画：
+
+```
+//设置全局 PopTip入场动画时间
+PopMenu.overrideEnterDuration = 1000;
+//设置全局 PopTip出场动画时间
+PopMenu.overrideExitDuration = 1000;
+```
+
+## 其他额外方法
+
+```java
+//设置菜单内容（List<CharSequence>、String[]或CharSequence[]）
+.setMenuList(...)
+
+//关闭对话框
+.dismiss();
+
+//设置菜单高度
+.setHeight(int);
+
+//设置菜单宽度
+.setWidth(int);
+
+//设置菜单文字样式
+.setMenuTextInfo(TextInfo);
+
+//是否允许超出屏幕显示
+.setOffScreen(boolean);
+
+//是否覆盖（依附）在绑定的 View 上
+.setOverlayBaseView(boolean)
+
+//获取对话框实例化对象，您可以通过此方法更深度的定制Dialog的功能
+.getDialogImpl()
+
+//获取自定义布局实例
+.getCustomView()
+```
+
+## 额外组件
+
+### TextInfo
+
+TextInfo 用于存储基础文本样式设置，其包含一系列属性和响应的 get/set 方法，例如方法解释如下：
+
+| 属性      | 解释                                                         | 默认值 |
+| --------- | ------------------------------------------------------------ | ------ |
+| fontSize  | 字号大小，值为-1时使用默认样式，单位：dp                     | -1     |
+| gravity   | 对齐方式，值为-1时使用默认样式，取值可使用`Gravity.CENTER`等对齐方式 | -1     |
+| fontColor | 文字颜色，值为1时使用默认样式，取值可以用Color.rgb(r,g,b)等方式获取 | 1      |
+| bold      | 是否粗体                                                     | false  |
