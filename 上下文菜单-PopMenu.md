@@ -4,6 +4,10 @@
 
 提供一个轻量化的菜单，可以附着于一个 View 展开，或者在屏幕中央直接显示，用于实现简单选择。
 
+也可以使用 [其他主题](https://github.com/kongzue/DialogX/wiki/%E4%BD%BF%E7%94%A8%E5%85%B6%E4%BB%96-DialogX%E4%B8%BB%E9%A2%98) 以丰富菜单的样式：
+
+![简单提示 PopTip](https://github.com/kongzue/DialogX/raw/master/readme/popmenu_style.jpg)
+
 ## 显示一个简单 PopMenu
 
 #### 使用以下代码显示一个 PopMenu
