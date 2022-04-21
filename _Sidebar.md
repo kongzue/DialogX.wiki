@@ -24,4 +24,4 @@
 
 [从 DialogV3 迁移至 DialogX](https://github.com/kongzue/DialogX/wiki/%E4%BB%8E-DialogV3-%E8%BF%81%E7%A7%BB%E8%87%B3-DialogX)
 
-[❤️Powered By DialogX](https://github.com/kongzue/DialogX/wiki/❤️Powered By DialogX)
+[❤️Powered By DialogX](https://github.com/kongzue/DialogX/wiki/%E2%9D%A4%EF%B8%8FPowered-By-DialogX)
