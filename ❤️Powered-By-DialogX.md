@@ -7,7 +7,7 @@
 官网：http://www.passkeyboard.com/
 
 ### 花哪儿记账X
-[![密码键盘](https://github.com/kongzue/DialogX/raw/master/readme/pb_paywherex.jpg)](http://www.passkeyboard.com/)
+[![花哪儿记账X](https://github.com/kongzue/DialogX/raw/master/readme/pb_paywherex.jpg)](http://www.passkeyboard.com/)
 官网：http://kongzue.com/paywherex/
 
 ### 申请加入
