@@ -6,4 +6,6 @@
 [![密码键盘](https://github.com/kongzue/DialogX/raw/master/readme/pb_passkeyboard.jpg)](http://www.passkeyboard.com/)
 官网：http://www.passkeyboard.com/
 
+### 申请加入
+
 ➕[DialogX 对话框框架实现的应用调查统计 >](https://docs.qq.com/form/page/DTkZ0cWpLSFhNV2V3)
