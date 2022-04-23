@@ -22,7 +22,7 @@
 
 ### 申请加入
 
-➕[在 Issues 中提交申请 >](https://github.com/kongzue/DialogX/issues/new?assignees=&labels=&template=ISSUE_TEMPLATE_3.md)
+➕[在 Issues 中提交申请 >](https://github.com/kongzue/DialogX/issues/new?assignees=&labels=%E7%94%B3%E8%AF%B7Powered+By+DialogX&template=ISSUE_TEMPLATE_3.md&title=%E3%80%90%E7%94%B3%E8%AF%B7PBD%E3%80%91%E8%AF%B7%E5%A1%AB%E5%86%99%E6%A0%87%E9%A2%98)
 
 或
 
