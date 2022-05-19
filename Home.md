@@ -266,7 +266,7 @@ InputInfo 用于提供输入内容的自定义设置，其包含一系列属性�
 -keep public class androidx.renderscript.** { *; }
 ```
 
-## 实现模式
+## 实现模式（实验性）
 
 ### Window 实现模式
 
@@ -290,6 +290,13 @@ DialogX.implIMPLMode= DialogX.IMPL_MODE.DIALOG_FRAGMENT;
 ```
 
 此模式下目前尚未发现待处理的问题，但依然不建议在生产环境使用。
+
+### FloatingActivity 实现方式
+
+类似于 Window，使用一个透明底的 Activity 作为对话框的底层承担显示，这样的做法可以再一定程度上从后台启动（PendingIntent）。
+```
+DialogX.implIMPLMode= DialogX.IMPL_MODE.FLOATING_ACTIVITY;
+```
 
 ## 常见问题
 
