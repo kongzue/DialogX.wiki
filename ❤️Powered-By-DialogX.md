@@ -1,22 +1,27 @@
 ![Powered By DialogX](https://github.com/kongzue/DialogX/raw/master/readme/img_powered_by_dialogx.jpg)
  
 ### 给未来写封信
+主体业务流对话框全部使用 DialogX 实现，包含软件内用户信息提示、日期选择、H5 弹出层等，自定义主题实现。
 [![给未来写封信](https://github.com/kongzue/DialogX/raw/master/readme/pb_to_future.jpg)](https://www.to-future.net/)
 官网：https://www.to-future.net/
 
 ### 密码键盘
+主体业务流对话框全部使用 DialogX 实现，包含选项菜单、App选择、警告信息提示等，基于 Kongzue 主题加以修改实现。
 [![密码键盘](https://github.com/kongzue/DialogX/raw/master/readme/pb_passkeyboard.jpg)](http://www.passkeyboard.com/)
 官网：http://www.passkeyboard.com/
 
 ### 花哪儿记账X
+主体业务流对话框全部使用 DialogX 实现，包含动态模糊 UI、弹出输入框、用户选择菜单等，基于 Material 主题实现，另包含在 MIUI 设备上提供 MIUI 主题对话框视觉风格。
 [![花哪儿记账X](https://github.com/kongzue/DialogX/raw/master/readme/pb_paywherex.jpg)](http://kongzue.com/paywherex/)
 官网：http://kongzue.com/paywherex/
 
 ### Cutisan
+主体业务流对话框全部使用 DialogX 实现，包含动态模糊 UI、提示框、登录对话框等，基于自定义布局实现。
 [![Cutisan](https://github.com/kongzue/DialogX/raw/master/readme/pb_cutisan.jpg)](http://cutisan.imuuzi.com/)
 官网：http://cutisan.imuuzi.com/
 
 ### 顺巴用车/顺巴司机
+主体业务流对话框全部使用 DialogX 实现，包含选项对话框、提示对话框等，基于 iOS 主题加以修改实现。
 [![顺巴用车/顺巴司机](https://github.com/kongzue/DialogX/raw/master/readme/pb_shunba.jpg)](http://shunbus.com/)
 官网：http://shunbus.com/
 
