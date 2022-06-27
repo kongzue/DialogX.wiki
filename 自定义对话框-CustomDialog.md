@@ -98,7 +98,7 @@ CustomDialog.build()
 
 alignGravity 可指定 `TOP`、`LEFT`、`RIGHT`、`BOTTOM` 并组合使用 `CENTER_VERTICAL`、`CENTER_HORIZONTAL` 相对横向或纵向居中，也可以设置完全居中叠加 `CENTER`，其显示效果如下：
 
-![基于 view 的位置显示](https://github.com/kongzue/DialogX/raw/master/readme/customdialog_align_view.png)
+![基于 view 的位置显示](https://github.com/kongzue/DialogX/raw/master/readme/customdialog_align_view.jpg)
 
 * 注意此方法将设置 CustomDialog 为全屏模式（`setFullScreen(true)`)
 
