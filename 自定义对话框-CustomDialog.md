@@ -88,12 +88,40 @@ CustomDialog.build()
 
 请注意，启动动画必须在对话框启动前设置，即使用`build()`方法构建对话框进行设置。
 
+## 基于 view 的位置显示
+
+你可以指定一个界面上已存在的 view，使 CustomDialog 围绕其位置显示
+
+```
+.setAlignBaseViewGravity(btnCustomDialogAlign, Gravity.TOP)
+```
+
+alignGravity 可指定 `TOP`、`LEFT`、`RIGHT`、`BOTTOM` 并组合使用 `CENTER_VERTICAL`、`CENTER_HORIZONTAL` 相对横向或纵向居中，也可以设置完全居中叠加 `CENTER`，其显示效果如下：
+
+![基于 view 的位置显示](https://github.com/kongzue/DialogX/raw/master/readme/customdialog_align_view.png)
+
+* 注意此方法将设置 CustomDialog 为全屏模式（`setFullScreen(true)`)
+
+额外的，还可以指定基于 view 位置显示时，与 view 之间的间距：
+
+```java
+.setBaseViewMargin(marginLeft, marginTop, marginRight, marginBottom)
+```
+
+也可以单独指定：
+
+```java
+.setBaseViewMarginLeft(marginLeft)
+```
+
 ## 背景遮罩
 
 CustomDialog 默认不实现对话框背景遮罩，这是为了丰富扩展性。如果需要背景遮罩，您可以自行使用如下代码设置：
+
 ```
 customDialog.setMaskColor(colorInt);
 ```
+
 请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。 
 
 ## 沉浸式
@@ -142,4 +170,10 @@ CustomDialog.build()
 
 //获取自定义布局实例
 .getCustomView()
+    
+//设置对话框宽度
+.setWidth(px)
+    
+//设置对话框高度
+.setHeight(px)
 ```
