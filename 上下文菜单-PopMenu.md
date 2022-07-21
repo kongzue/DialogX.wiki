@@ -168,3 +168,12 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 | gravity   | 对齐方式，值为-1时使用默认样式，取值可使用`Gravity.CENTER`等对齐方式 | -1     |
 | fontColor | 文字颜色，值为1时使用默认样式，取值可以用Color.rgb(r,g,b)等方式获取 | 1      |
 | bold      | 是否粗体                                                     | false  |
+
+## 单独指定样式
+若你的 App 引入了多种主题，在特定场景下需要使对话框显示为某种非全局的主体样式，可使用 `.build()` 构建对话框，然后使用 `.setStyle(style)` 来指定主题样式，在最后执行 `.show()` 命令显示对话框，例如：
+```
+PopMenu.build()
+        .setStyle(IOSStyle.style())
+        .setMenuList(new String[]{"Menu 1", "Menu 2", "Menu 3"})
+        .show();
+```
