@@ -249,3 +249,14 @@ BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支�
 ```
 
 此方案利用的是对资源的重写方式完成修改，请无需担心空指针，DialogX 内部有做对应处理。
+
+## 单独指定样式
+若你的 App 引入了多种主题，在特定场景下需要使对话框显示为某种非全局的主体样式，可使用 `.build()` 构建对话框，然后使用 `.setStyle(style)` 来指定主题样式，在最后执行 `.show()` 命令显示对话框，例如：
+```
+BottomDialog.build()
+        .setStyle(IOSStyle.style())
+        .setTitle("Title")
+        .setMessage("Message content.")
+        .setOkButton("OK")
+        .show();
+```
