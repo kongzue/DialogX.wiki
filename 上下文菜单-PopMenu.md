@@ -154,6 +154,9 @@ PopMenu.overrideExitDuration = 1000;
 
 //获取自定义布局实例
 .getCustomView()
+
+//设置对话框圆角（会裁切内容显示）
+.setRadius(float px)
 ```
 
 ## 额外组件
