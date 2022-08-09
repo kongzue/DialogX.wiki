@@ -230,6 +230,9 @@ MessageDialog.overrideExitDuration = 1000;
 
 //InputDialog 设置默认输入文本样式
 .setInputInfo(InputInfo)
+
+//设置对话框圆角（会裁切内容显示）
+.setRadius(float px)
 ```
 
 ## 背景遮罩
