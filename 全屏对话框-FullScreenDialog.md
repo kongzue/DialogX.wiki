@@ -63,6 +63,9 @@ FullScreenDialog.build()
     
 //设置背景颜色，强行对对话框背景进行染色，请注意参数为int类型的颜色值而非R.color的索引
 .setBackgroundColor(ColorInt);
+
+//设置对话框圆角（会裁切内容显示，此设置在 FullScreenDialog 中只影响左上、右上两个角的圆角）
+.setRadius(float px)
 ```
 
 ## 背景遮罩
