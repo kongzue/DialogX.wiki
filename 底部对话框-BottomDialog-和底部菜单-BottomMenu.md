@@ -190,6 +190,9 @@ BottomMenu.show(new String[]{"新标签页中打开", "稍后阅读", "复制链
 
 //设置菜单文本样式
 .setMenuTextInfo(TextInfo)
+
+//设置对话框圆角（会裁切内容显示，此设置在 BottomDialog 和 BottomMenu 中只影响左上、右上两个角的圆角）
+.setRadius(float px)
 ```
 
 ## 背景遮罩
