@@ -176,6 +176,9 @@ WaitDialog.overrideExitDuration = 1000;
     
 //设置背景颜色，强行对对话框背景进行染色，请注意参数为int类型的颜色值而非R.color的索引
 .setBackgroundColor(ColorInt);
+
+//设置对话框圆角（会裁切内容显示）
+.setRadius(float px)
 ```
 
 ## 背景遮罩
