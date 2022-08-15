@@ -47,7 +47,8 @@ allprojects {
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```gradle
-def dialogx_version = "0.0.43"
+//请修改为使用 DialogX 的最新版本
+def dialogx_version = "0.0.45"
 //添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
 implementation "com.github.kongzue.DialogX:DialogXIOSStyle:${dialogx_version}"
 implementation "com.github.kongzue.DialogX:DialogXKongzueStyle:${dialogx_version}"
