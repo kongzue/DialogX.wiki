@@ -6,7 +6,7 @@ DialogX 支持自定义 DialogX 的主题效果，你可以在 https://github.co
 
 DialogX 提供了一个接口 DialogXStyle，开发者只需要实现其中的方法并重写相关代码即可完成自定义主题的制作。
 
-此文档适用于 DialogXInterface 版本：1
+此文档适用于 DialogXInterface 版本：5
 
 ## DialogXStyle解析
 
