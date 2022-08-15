@@ -36,7 +36,7 @@ messageDialog.show();
 
 若您在项目中引入了多个主题，需要临时改变某一个对话框的主题，亦或者是需要临时改变对话框的亮色和暗色模式，那么必须使用非“show”的方法创建，修改主题或颜色后再显示，方法如下：
 
-```
+```java
 MessageDialog.build()
         .setStyle(IOSStyle.style())
         .setTheme(DialogX.THEME.DARK)
@@ -150,7 +150,7 @@ MessageDialog.show("这里是标题", "此对话框演示的是自定义对话�
 
 #### 针对单次显示的对话框动画修改，可使用以下方法进行自定义：
 
-```
+```java
 MessageDialog.build()
         .setTitle("标题")
         .setMessage("这里是正文内容。")
@@ -170,7 +170,7 @@ MessageDialog.build()
 
 你可以通过静态属性直接修改全局 MessageDialog、InputDialog 的动画：
 
-```
+```java
 //设置全局 MessageDialog 入场动画
 MessageDialog.overrideEnterAnimRes = R.anim.anim_dialogx_bottom_enter;
 //设置全局 MessageDialog 出场动画
