@@ -223,7 +223,7 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 ### 方式一，针对单次有效的方案
 
 借助 DialogX 暴露内部元素的特性，删除 tab 布局。
-```
+```java
 BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支持自定义布局扩展使用方式。",
         new OnBindView<BottomDialog>(R.layout.layout_custom_view) {
             @Override
@@ -241,7 +241,7 @@ BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支�
 手动创建一个 `layout_dialogx_bottom_material` 的布局（暗色对应 `layout_dialogx_bottom_material_dark`），内容请参考 [layout_dialogx_bottom_material.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material.xml)（暗色对应 [layout_dialogx_bottom_material_dark.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material_dark.xml)）
 
 修改删除其中 `<ImageView id="@+id/img_tab">` 的布局：
-```
+```xml
 <ImageView
     android:id="@+id/img_tab"
     android:layout_width="30dp"
@@ -255,7 +255,7 @@ BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支�
 
 ## 单独指定样式
 若你的 App 引入了多种主题，在特定场景下需要使对话框显示为某种非全局的主体样式，可使用 `.build()` 构建对话框，然后使用 `.setStyle(style)` 来指定主题样式，在最后执行 `.show()` 命令显示对话框，例如：
-```
+```java
 BottomDialog.build()
         //或直接使用 .build(IOSStyle.style())
         .setStyle(IOSStyle.style())
