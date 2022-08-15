@@ -197,7 +197,7 @@ WaitDialog.show(...).setMaskColor(colorInt);
 
 在您设置 DialogX 的主题时，请重写 `overrideWaitTipRes` 相关设置：
 
-```
+```java
 DialogX.globalStyle = new MaterialStyle(){
     @Override
     public WaitTipRes overrideWaitTipRes() {
