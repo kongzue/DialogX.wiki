@@ -65,7 +65,7 @@ TOP			顶部显示（等同于顶部中央）
 TOP_CENTER		顶部中央显示
 TOP_LEFT		顶部左侧显示
 TOP_RIGHT		顶部右侧显示
-BOTTOM			底部显示
+BOTTOM			底部显示（等同于底部中央）
 BOTTOM_CENTER		底部中央显示
 BOTTOM_LEFT		底部左侧显示
 BOTTOM_RIGHT		底部右侧显示
