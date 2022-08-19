@@ -60,12 +60,26 @@ CustomDialog.show(...)
 ALIGN 是一个枚举，其值定义如下：
 
 ```
-CENTER 中央显示（默认）
-TOP    顶部显示
-BOTTOM 底部显示
-LEFT   从屏幕左边进入
-RIGHT  从屏幕右边进入
+CENTER			中央显示（默认）
+TOP				顶部显示（等同于顶部中央）
+TOP_CENTER		顶部中央显示
+TOP_LEFT		顶部左侧显示
+TOP_RIGHT		顶部右侧显示
+BOTTOM			底部显示
+BOTTOM_CENTER	底部中央显示
+BOTTOM_LEFT		底部左侧显示
+BOTTOM_RIGHT	底部右侧显示
+LEFT			左侧显示（等同于左侧中央）
+LEFT_CENTER		左侧中央显示
+LEFT_TOP		左侧上方显示
+LEFT_BOTTOM		左侧下方显示
+RIGHT			右侧显示（等同于右侧中央）
+RIGHT_CENTER	右侧中央显示
+RIGHT_TOP		右侧上方显示
+RIGHT_BOTTOM	右侧下方显示
 ```
+
+**请注意：**其中，例如顶部左侧显示 `TOP_LEFT` 和左侧上方显示 `LEFT_TOP` 的区别在于入场出场动画方向不一样，顶部左侧显示的动画是从屏幕顶部进入，布局居于屏幕左侧，而左侧上方显示则是动画从屏幕左侧进入，居于上方显示。
 
 您也可以自定义启动/关闭动画，支持使用自定义的 anim 资源文件进行设置：
 
