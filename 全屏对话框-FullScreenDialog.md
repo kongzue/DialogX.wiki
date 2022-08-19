@@ -12,7 +12,7 @@
 FullScreenDialog.show(new OnBindView<FullScreenDialog>(R.layout.layout_full_screen) {
     @Override
     public void onBind(FullScreenDialog dialog, View v) {
-        //...
+        //View childView = v.findViewById(resId)...
     }
 });
 ```
