@@ -237,7 +237,7 @@ DialogX.onlyOnePopNotification = false;
 
 开启此开关后，PopNotification 将一次只能显示一个实例，新弹出实例时会自动关闭旧的实例。
 
-### 跨界面显示
+### 跨界面显示（实验性）
 
 ![跨界面显示](https://github.com/kongzue/DialogX/raw/master/readme/popnotification_cross_show.png)
 
@@ -276,7 +276,7 @@ DialogX.globalHoverWindow = true;
 
    ```java
    PopNotification.build()
-           .setDialogImplMode(DialogX.IMPL_MODE.WINDOW)	//重要
+           .setDialogImplMode(DialogX.IMPL_MODE.WINDOW)	//重要，若全局使用 Window 实现模式则不需要设置
            .setTitle("这是一条消息 " + notificationIndex)
            .setIcon(icon)
            .setButton("回复", new OnDialogButtonClickListener<PopNotification>() {
