@@ -139,7 +139,7 @@ MessageDialog.show("这里是标题", "此对话框演示的是自定义对话�
         .setCustomView(new OnBindView<MessageDialog>(R.layout.layout_custom_view) {
             @Override
             public void onBind(MessageDialog dialog, View v) {
-            
+                //View childView = v.findViewById(resId)...
             }
         });
 ```
