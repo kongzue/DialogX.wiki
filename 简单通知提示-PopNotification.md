@@ -18,10 +18,10 @@ PopNotification.show("这是一个提示");
 PopNotification.show(R.mipmap.img_mail_line_white, "收到一封邮件");
 ```
 
-显示一个带图标的 PopNotification 并附带一个按钮：
+显示一个带图标的 PopNotification 并附带一段消息：
 
 ```java
-PopNotification.show(R.mipmap.img_mail_line_white, "邮件已发送", "撤回");
+PopNotification.show(R.mipmap.img_mail_line_white, "这是标题", "消息内容正文");
 ```
 
 显示的图标可以选择是否染色根据亮色/暗色主题效果进行染色：
@@ -68,9 +68,9 @@ popNotification.dismiss();
 按钮回调可以通过方法进行设置：
 
 ```java
-PopNotification.show(R.mipmap.img_mail_line_white, "邮件已发送", "撤回")
+PopNotification.show(R.mipmap.img_mail_line_white, "这是消息标题", "这是消息正文内容。")
     .showLong()
-    .setButton(new OnDialogButtonClickListener<PopNotification>() {
+    .setButton("撤回", new OnDialogButtonClickListener<PopNotification>() {
         @Override
         public boolean onClick(PopNotification popNotification, View v) {
             //点击“撤回”按钮回调
@@ -86,15 +86,6 @@ PopNotification.show(R.mipmap.img_mail_line_white, "邮件已发送", "撤回")
 ```java
 //只设置按钮文本
 .setButton("按钮文本")
-
-//只设置按钮点击回调
-.setButton(new OnDialogButtonClickListener<PopNotification>() {
-    @Override
-    public boolean onClick(PopNotification popNotification, View v) {
-        toast("点击按钮");
-        return false;
-    }
-});
 
 //设置按钮文本并设置回调
 .setButton("确定", new OnDialogButtonClickListener<PopNotification>() {
