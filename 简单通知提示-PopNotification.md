@@ -197,6 +197,12 @@ PopNotification.overrideExitDuration = 1000;
 //允许同时弹出多个 PopNotification
 DialogX.onlyOnePopNotification = false;
 
+//设置标题
+.setTitle(resId/String)
+
+//设置正文内容
+.setMessage(resId/String)
+
 //强制重新刷新界面
 .refreshUI();
 
