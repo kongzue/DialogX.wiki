@@ -233,6 +233,12 @@ MessageDialog.overrideExitDuration = 1000;
 
 //设置对话框圆角（会裁切内容显示）
 .setRadius(float px)
+
+//隐藏对话框（无动画），恢复显示请执行非静态方法的 .show()
+.hide();
+
+//隐藏对话框（模拟关闭对话框的动画），恢复显示请执行非静态方法的 .show()
+.hideWithExitAnim();
 ```
 
 ## 背景遮罩
