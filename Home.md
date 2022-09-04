@@ -53,7 +53,7 @@ implementation 'com.kongzue.dialogx:DialogX:latest.release'
 2) 在 Module 的 build.gradle 里加入以下代码：
 
 ```gradle
-build.gradle
+//build.gradle
 repositories{
     flatDir {
         dirs 'libs'
