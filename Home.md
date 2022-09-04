@@ -14,7 +14,7 @@
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
-```
+```gradle
 allprojects {
     repositories {
         google()
@@ -26,7 +26,7 @@ allprojects {
 
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
-```
+```gradle
 //请将 dialogx_version 的值替换为最新版本
 def dialogx_version = "0.0.43"
 implementation "com.github.kongzue.DialogX:DialogX:${dialogx_version}"
@@ -40,7 +40,7 @@ implementation "com.github.kongzue.DialogX:DialogX:${dialogx_version}"
 
 想要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
-```
+```gradle
 implementation 'com.kongzue.dialogx:DialogX:latest.release'
 ```
 
@@ -52,7 +52,7 @@ implementation 'com.kongzue.dialogx:DialogX:latest.release'
 
 2) 在 Module 的 build.gradle 里加入以下代码：
 
-```
+```gradle
 build.gradle
 repositories{
     flatDir {
@@ -91,7 +91,7 @@ DialogX.init(this);
 
 要使用开启组件的实时模糊效果（例如IOS主题），还需在 app 的 build.gradle 文件中找到`android{defaultConfig{...}}`代码块，在其中添加配置：
 
-```
+```gradle
 renderscriptTargetApi 21
 renderscriptSupportModeEnabled true   
 ```
@@ -203,13 +203,13 @@ DialogX.autoRunOnUIThread = true;
 
 例如如果全局配置为禁止使用点击外部区域关闭对话框，而要 BottomDialog 例外，那么可以使用如下配置：
 
-```
+```java
 BottomDialog.overrideCancelable = BaseDialog.BOOLEAN.TRUE;
 ```
 
 还可以针对组件的动画进行单独设置，例如：
 
-```
+```java
 BottomDialog.overrideEnterDuration = 100;    //入场动画时长为100毫秒
 BottomDialog.overrideExitDuration = 100;     //出场动画时长为100毫秒
 BottomDialog.overrideEnterAnimRes = R.anim.anim_dialogx_top_enter;  //入场动画资源
@@ -228,7 +228,7 @@ CustomDialog 额外拥有了 `overrideMaskEnterAnimRes` 和 `overrideMaskExitAni
 
 注意此配置要区别于针对单一对话框实例的属性设置，例如：
 
-```
+```java
 BottomDialog.build()
         ...
         .setCancelable(true)   
@@ -331,7 +331,7 @@ DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW;
 
 在最新的版本 0.0.41.beta4 中，提供了 DialogFragment 实现方式，使用以下方法启用 DialogFragment 实现：
 
-```
+```java
 DialogX.implIMPLMode= DialogX.IMPL_MODE.DIALOG_FRAGMENT;
 ```
 
@@ -341,7 +341,7 @@ DialogX.implIMPLMode= DialogX.IMPL_MODE.DIALOG_FRAGMENT;
 
 类似于 Window，使用一个透明底的 Activity 作为对话框的底层承担显示，这样的做法可以再一定程度上从后台启动（PendingIntent）。
 
-```
+```java
 DialogX.implIMPLMode= DialogX.IMPL_MODE.FLOATING_ACTIVITY;
 ```
 
