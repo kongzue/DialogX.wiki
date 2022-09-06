@@ -1,8 +1,6 @@
 # 引入 DialogX
 
-**以下四种引入方式请任选其一。**
-
-### 方式一：Gradle 引入  jitPack 源
+### Gradle 引入  jitPack 源
 
 <div>
 <b>最新版本：</b>
