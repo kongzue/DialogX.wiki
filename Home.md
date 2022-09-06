@@ -34,45 +34,7 @@ implementation "com.github.kongzue.DialogX:DialogX:${dialogx_version}"
 
 从 0.0.43.beta8 起，下调了最低 API 兼容版本至 19，但请注意低于 21 时，部分效果，例如底部对话框的图标染色无法使用。
 
-### ~~方式二：Gradle 引入 jCenter 源~~
 
-⚠️警告：jCenter已停止运行！
-
-想要在您的项目引入 DialogX，您需要在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
-
-```gradle
-implementation 'com.kongzue.dialogx:DialogX:latest.release'
-```
-
-### 方式三：直接引入 AAR 包文件
-
-请前往 [Release](https://github.com/kongzue/DialogX/releases) 页面根据需要版本的下载 AAR 包文件。
-
-1) 将 AAR 放入 libs 目录。
-
-2) 在 Module 的 build.gradle 里加入以下代码：
-
-```gradle
-//build.gradle
-repositories{
-    flatDir {
-        dirs 'libs'
-    }
-}
-
-implementation(name: 'AAR文件名', ext: 'aar')
-```
-
-### 方式四：手动配置 Maven
-
-```xml
-<dependency>
-  <groupId>com.kongzue.dialogx</groupId>
-  <artifactId>DialogX</artifactId>
-  <version>0.0.37</version>
-  <type>pom</type>
-</dependency>
-```
 
 # 配置 DialogX
 
