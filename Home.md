@@ -295,7 +295,7 @@ CustomDialog.show(new OnBindView<CustomDialog>(R.layout.layout_custom_dialog) {
         });
 ```
 
-对于 `animProgress` 它本质上是个反向回调执行器，因为动画时长不定，你需要通知 DialogX 当前你的动画到达哪个阶段了，对话框需要根据这个阶段进行操作处理，例如关闭动画执行过程应当是 1f~0f 的过程，完毕后应当销毁对话框，那么当 `animProgress.run(0f)` 时就会执行销毁流程，而启动动画应当是 0f~1f 的过程，当  `animProgress.run(1f)` 时启动对话框的动画完全执行完毕。
+对于 `animProgress` 它本质上是个反向回调执行器，因为动画时长不定，你需要通知 DialogX 当前你的动画到达哪个阶段了，对话框需要根据这个阶段进行操作处理，例如关闭动画执行过程应当是 1f 至 0f 的过程，完毕后应当销毁对话框，那么当 `animProgress.run(0f)` 时就会执行销毁流程，而启动动画应当是 0f 至 1f 的过程，当  `animProgress.run(1f)` 时启动对话框的动画完全执行完毕。
 
 ## 队列对话框
 
