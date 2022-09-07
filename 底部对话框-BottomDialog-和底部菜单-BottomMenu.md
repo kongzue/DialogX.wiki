@@ -118,7 +118,7 @@ BottomMenu.build()
         })
         .show();
 ```
-BottomDialog/BottomMenu 也支持 Lifecycle，你可以使用 .getLifecycle() 获取 Lifecycle 对象。
+BottomDialog/BottomMenu 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
 ## 自定义布局
 
