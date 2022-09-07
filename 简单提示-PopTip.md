@@ -125,7 +125,7 @@ PopTip.show("这是一个提示").setOnPopTipClickListener(new OnDialogButtonCli
 
 ## 生命周期回调
 
-想要监控对话框的生命周期，可以实现其 接口，建议使用`build()`方法构建对话框：
+想要监控对话框的生命周期，可以实现其 `.setDialogLifecycleCallback(...)` 接口，建议使用`build()`方法构建对话框：
 
 ```java
 PopTip.build()
@@ -141,6 +141,8 @@ PopTip.build()
         })
         .show();
 ```
+
+PopTip 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
 ## 自定义布局
 
