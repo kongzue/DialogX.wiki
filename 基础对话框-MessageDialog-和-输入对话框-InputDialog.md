@@ -113,7 +113,7 @@ new InputDialog("标题", "正文内容", "确定", "取消", "正在输入的�
 
 ## 生命周期回调
 
-想要监控对话框的生命周期，可以实现其 DialogLifecycleCallback 接口，建议使用`build()`方法构建对话框：
+想要监控对话框的生命周期，可以实现其 `.setDialogLifecycleCallback(...)` 接口，建议使用`build()`方法构建对话框：
 
 ```java
 MessageDialog.build()
