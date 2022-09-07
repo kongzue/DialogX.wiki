@@ -1,4 +1,4 @@
-# 引导对话框 GuideDialog(实验性)
+# 引导对话框 GuideDialog
 
 ![引导对话框 GuideDialog](https://github.com/kongzue/DialogX/raw/master/readme/guidedialog.png)
 
@@ -210,7 +210,7 @@ GuideDialog.build()
 
 ## 生命周期回调
 
-想要监控对话框的生命周期，可以实现其 接口，建议使用`build()`方法构建对话框：
+想要监控对话框的生命周期，可以实现其 `.setDialogLifecycleCallback(...)` 接口，建议使用`build()`方法构建对话框：
 
 ```java
 GuideDialog.build()
@@ -226,6 +226,8 @@ GuideDialog.build()
         })
         .show();
 ```
+
+GuideDialog 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
 ## 其他额外方法
 
