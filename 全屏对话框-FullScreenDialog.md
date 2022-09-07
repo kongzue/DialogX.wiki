@@ -23,7 +23,7 @@ FullScreenDialog.show(new OnBindView<FullScreenDialog>(R.layout.layout_full_scre
 
 ## 生命周期回调
 
-想要监控对话框的生命周期，可以实现其 接口，建议使用`build()`方法构建对话框：
+想要监控对话框的生命周期，可以实现其 `.setDialogLifecycleCallback(...)` 接口，建议使用`build()`方法构建对话框：
 
 ```java
 FullScreenDialog.build()
@@ -39,6 +39,8 @@ FullScreenDialog.build()
         })
         .show();
 ```
+
+FullScreenDialog 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
 ## 其他额外方法
 
