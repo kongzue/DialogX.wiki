@@ -130,7 +130,7 @@ MessageDialog.build()
         .show();
 ```
 
-MessageDialog 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
+MessageDialog/InputDialog 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
 ## 自定义布局
 
