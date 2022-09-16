@@ -1,4 +1,4 @@
-# 引导对话框 GuideDialog
+# 🚩引导对话框 GuideDialog
 
 ![引导对话框 GuideDialog](https://github.com/kongzue/DialogX/raw/master/readme/guidedialog.png)
 
