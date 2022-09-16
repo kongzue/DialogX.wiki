@@ -1,4 +1,4 @@
-# 底部对话框 BottomDialog 和底部菜单 BottomMenu
+# 🧾底部对话框 BottomDialog 和底部菜单 BottomMenu
 
 ![底部对话框 BottomDialog 和底部菜单 BottomMenu](https://github.com/kongzue/DialogX/raw/master/readme/bottomdialog.png)
 
