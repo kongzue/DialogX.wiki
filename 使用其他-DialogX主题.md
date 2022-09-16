@@ -1,4 +1,4 @@
-# 使用其他 DialogX主题
+# 👔使用其他 DialogX主题
 
 ![使用其他 DialogX主题](https://github.com/kongzue/DialogX/raw/master/readme/allstyle.png)
 
