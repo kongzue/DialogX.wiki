@@ -184,6 +184,12 @@ WaitDialog.overrideExitDuration = 1000;
 .setRadius(float px)
 ```
 
+TipDialog 在展示提示时会有振动反馈，受以下属性控制影响：
+```java
+//使用振动反馈
+DialogX.useHaptic = true;
+```
+
 ## 背景遮罩
 
 WaitDialog 支持修改背景遮罩，这是为了丰富扩展性。如果需要背景遮罩，您可以自行使用如下代码设置：
