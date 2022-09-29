@@ -33,7 +33,7 @@ implementation "com.github.kongzue.DialogX:DialogX:${dialogx_version}"
 
 从 0.0.43.beta8 起，下调了最低 API 兼容版本至 19，但请注意低于 21 时，部分效果，例如底部菜单对话框的图标染色无法使用。
 
-
+新手开发可以参考此文章引入配置 DialogX：[【新手教程】手把手教你如何引入DialogX到自己的项目里使用](https://github.com/kongzue/DialogX/wiki/%E3%80%90%E6%96%B0%E6%89%8B%E6%95%99%E7%A8%8B%E3%80%91%E6%89%8B%E6%8A%8A%E6%89%8B%E6%95%99%E4%BD%A0%E5%A6%82%E4%BD%95%E5%BC%95%E5%85%A5DialogX%E5%88%B0%E8%87%AA%E5%B7%B1%E7%9A%84%E9%A1%B9%E7%9B%AE%E9%87%8C%E4%BD%BF%E7%94%A8)
 
 # 配置 DialogX
 
