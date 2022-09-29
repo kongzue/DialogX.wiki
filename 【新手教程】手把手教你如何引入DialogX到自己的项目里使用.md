@@ -16,7 +16,7 @@ maven { url 'https://jitpack.io' }
 
 等待完成后，再到左侧的 Project 边栏中找到 “Gradle Scripts” 并打开其中的 “build.gradle(Module: 项目名.app)”，在右侧的 `dependencies{}` 中添加以下代码：
 
-请注意，dialogx_version 是版本号，如果你要引入其他 DialogX 的对话框主题，请务必保持使用一致的版本号，[最新的版本可以在这里找到](https://github.com/kongzue/DialogX/releases)](https://github.com/kongzue/DialogX/releases) ，请将下文中的版本号改为最新的版本。
+请注意，dialogx_version 是版本号，如果你要引入其他 DialogX 的对话框主题，请务必保持使用一致的版本号，[最新的版本可以在这里找到](https://github.com/kongzue/DialogX/releases) ，请将下文中的版本号改为最新的版本。
 
 ```gradle
 def dialogx_version = "0.0.46.beta16"
