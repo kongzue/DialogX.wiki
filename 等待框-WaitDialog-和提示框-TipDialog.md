@@ -74,6 +74,8 @@ WaitDialog.show("正在加载...", 0.1f);
 
 第二个浮点型的参数即进度，取值范围为0f ~ 1f，会由上一个进度平滑过渡到下一个设定的进度，也可以反向进行进行减少。
 
+要显示一个传统的对话框进度条（例如下载更新的场景），请参阅 [《常见问题：Q：如何实现传统的进度条对话框？》](https://github.com/kongzue/DialogX/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98#q%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0%E4%BC%A0%E7%BB%9F%E7%9A%84%E8%BF%9B%E5%BA%A6%E6%9D%A1%E5%AF%B9%E8%AF%9D%E6%A1%86)
+
 ## 生命周期回调
 
 等待框 WaitDialog 和提示框 TipDialog 可以通过设置 `.setDialogLifecycleCallback(...)` 设置生命周期事件回调：
