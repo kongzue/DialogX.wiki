@@ -74,6 +74,9 @@ FullScreenDialog 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 
 
 //隐藏对话框（模拟关闭对话框的动画），恢复显示请执行非静态方法的 .show()
 .hideWithExitAnim();
+
+//是否允许滑动关闭（仅对 Material 主题有效）
+.setAllowInterceptTouch(boolean)
 ```
 
 ## 背景遮罩
