@@ -206,7 +206,7 @@ implementation 'androidx.appcompat:appcompat:1.2.0'
 ```
 
 2. iOS 主题的实时模糊效果依赖 RenderScript 实现，若要使用模糊效果请查看 [模糊效果](https://github.com/kongzue/DialogX/wiki#%E6%A8%A1%E7%B3%8A%E6%95%88%E6%9E%9C) 章节进行配置。
-3. Material You 主题需要 google.material 组件 1.3.0 版本或以上版本：
+3. Material You 主题需要 material 组件 1.3.0 版本或以上版本：
 
 ```
 implementation 'com.google.android.material:material:1.3.0'
