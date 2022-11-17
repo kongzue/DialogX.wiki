@@ -10,7 +10,6 @@
 </div>
 
 
-
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
 ```gradle
@@ -153,8 +152,8 @@ DialogX.useHaptic = true;
 
 亮暗色设置支持你指定 DialogX 显示为亮色效果还是暗色效果，值的含义如下：
 
-| 属性  | 解释                             |
-| ----- | -------------------------------- |
+| 属性  | 解释                              |
+| ----- | --------------------------------- |
 | LIGHT | 🌕强制亮色模式                     |
 | DARK  | 🌑强制暗色模式                     |
 | AUTO  | 🌗自动判断，根据设备亮暗色自动改变 |
@@ -194,6 +193,23 @@ InputInfo 用于提供输入内容的自定义设置，其包含一系列属性�
 # 若启用模糊效果，请增加如下配置：
 -dontwarn androidx.renderscript.**
 -keep public class androidx.renderscript.** { *; }
+```
+
+### 依赖
+
+DialogX 依赖部分其他组件实现特定的功能，请按照以下清单检查你的 app 拥有并符合依赖条件：
+
+1. androidx.appcompat 组件 1.2.0 版本或以上版本：
+
+```gradle
+implementation 'androidx.appcompat:appcompat:1.2.0'
+```
+
+2. iOS 主题的实时模糊效果依赖 RenderScript 实现，若要使用模糊效果请查看 [模糊效果](https://github.com/kongzue/DialogX/wiki#%E6%A8%A1%E7%B3%8A%E6%95%88%E6%9E%9C) 章节进行配置。
+3. Material You 主题需要 google.material 组件 1.3.0 版本或以上版本：
+
+```
+implementation 'com.google.android.material:material:1.3.0'
 ```
 
 ## 常见问题
