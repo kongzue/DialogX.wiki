@@ -264,6 +264,8 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 | fontColor | 文字颜色，值为1时使用默认样式，取值可以用Color.rgb(r,g,b)等方式获取 | 1      |
 | bold      | 是否粗体                                                     | false  |
 
+请注意，fontColor 为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用资源 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值，请勿直接传入资源 ID，它可能会无效。 
+
 ### InputInfo
 
 InputInfo 用于提供输入内容的自定义设置，其包含一系列属性和响应的 get/set 方法，例如方法解释如下：
