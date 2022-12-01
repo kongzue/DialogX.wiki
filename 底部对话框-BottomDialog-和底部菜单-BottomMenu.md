@@ -226,6 +226,8 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 | fontColor | 文字颜色，值为1时使用默认样式，取值可以用Color.rgb(r,g,b)等方式获取 | 1      |
 | bold      | 是否粗体                                                     | false  |
 
+请注意，fontColor 为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用资源 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值，请勿直接传入资源 ID，它可能会无效。 
+
 ## 关于“滑动提示条”
 
 在使用 Material 主题风格且底部对话框，默认是可滑动关闭的，且当 `cancelable` 值为 true 时，会在对话框顶部显示一个 “滑动提示条”，若依据您的需求需要隐藏其显示，可通过以下方式关闭：
