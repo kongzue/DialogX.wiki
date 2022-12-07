@@ -220,7 +220,7 @@ implementation 'com.google.android.material:material:1.3.0'
 
 2. 查阅 [常见问题](https://github.com/kongzue/DialogX/wiki/%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98) 看您的问题是否已经有解释，并按照建议进行配置。
 
-3. 若上述方法都无法帮您解决问题，请 [提交 Issues](https://github.com/kongzue/DialogX/issues)，说明问题原因及重现问题的方法，或者你可以加入群与我直接进行讨论：590498789
+3. 若上述方法都无法帮您解决问题，请 [提交 Issues](https://github.com/kongzue/DialogX/issues)，说明问题原因及重现问题的方法，或者你可以加入群与我直接进行讨论：[590498789](https://jq.qq.com/?_wv=1027&k=GUZToduM)
 
 <div align=center><img src="https://github.com/kongzue/DialogX/raw/master/readme/feedback_qq_qrcode.png" alt="反馈 DialogX" width="250" height="250" /></div>
 
