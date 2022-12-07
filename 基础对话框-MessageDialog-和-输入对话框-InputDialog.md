@@ -162,6 +162,7 @@ MessageDialog.build()
         .setAnimResId(R.anim.anim_dialogx_bottom_enter, R.anim.anim_dialogx_bottom_exit)
         .show();
 ```
+
 要自定义动画文件，可以参考：[默认对话框启动动画文件](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/anim/anim_dialogx_default_enter.xml)和[默认对话框关闭动画文件](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/anim/anim_dialogx_default_exit.xml)
 
 额外说明，除了 `.setAnimResId(enterAnimResId, exitAnimResId)` 外，还有 `.setEnterAnimResId(enterAnimResId)` 和 `.setExitAnimResId(enterAnimResId)` 单独方法可选，此方法仅针对单次显示的对话框有效。
@@ -246,9 +247,11 @@ MessageDialog.overrideExitDuration = 1000;
 ## 背景遮罩
 
 MessageDialog 支持修改背景遮罩，这是为了丰富扩展性。如果需要背景遮罩，您可以自行使用如下代码设置：
+
 ```
 messageDialog.setMaskColor(colorInt);
 ```
+
 请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。 
 
 ## 额外组件
@@ -270,16 +273,22 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 
 InputInfo 用于提供输入内容的自定义设置，其包含一系列属性和响应的 get/set 方法，例如方法解释如下：
 
-| 属性          | 解释                                            | 默认值     |
-| ------------- | ----------------------------------------------- | ---------- |
-| MAX_LENGTH    | 最大长度,-1不生效                               | -1         |
-| inputType     | 自定义输入类型，类型详见 android.text.InputType |            |
-| textInfo      | 默认字体样式                                    | (TextInfo) |
-| multipleLines | 是否支持多行                                    | false      |
-| selectAllText | 默认选中所有文字（便于修改）                    | false      |
+| 属性            | 解释                                                     | 默认值     |
+| --------------- | -------------------------------------------------------- | ---------- |
+| MAX_LENGTH      | 最大长度,-1不生效                                        | -1         |
+| inputType       | 自定义输入类型，类型详见 android.text.InputType          |            |
+| textInfo        | 默认字体样式                                             | (TextInfo) |
+| multipleLines   | 是否支持多行                                             | false      |
+| selectAllText   | 默认选中所有文字（便于修改）                             | false      |
+| cursorColor     | 输入框的光标颜色                                         |            |
+| bottomLineColor | 输入框底线颜色（请注意部分主题下该属性可能影响背景颜色） |            |
+
+请注意，cursorColor 和 bottomLineColor 为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用资源 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值，请勿直接传入资源 ID，它可能会无效。 
 
 ## 单独指定样式
+
 若你的 App 引入了多种主题，在特定场景下需要使对话框显示为某种非全局的主体样式，可使用 `.build()` 构建对话框，然后使用 `.setStyle(style)` 来指定主题样式，在最后执行 `.show()` 命令显示对话框，例如：
+
 ```java
 MessageDialog.build()
         //或直接使用 .build(IOSStyle.style())
