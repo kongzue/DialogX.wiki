@@ -118,7 +118,25 @@ BottomMenu.build()
         })
         .show();
 ```
+
 BottomDialog/BottomMenu 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
+
+对于可滑动的 BottomDialog/BottomMenu（受限于主题），可以使用增强型的 DialogLifecycleCallback 实现 BottomDialogSlideEventLifecycleCallback，它可以提供关于滑动过程以及滑动关闭的扩展事件处理和回调：
+
+```java
+.setDialogLifecycleCallback(new BottomDialogSlideEventLifecycleCallback<BottomDialog>() {
+    @Override
+    public boolean onSlideClose(BottomDialog dialog) {
+        log("滑动关闭对话框触发");
+        return false;	//默认返回 false，当返回 true 时表示拦截操作，对话框不会继续关闭；
+    }
+    @Override
+    public boolean onSlideTouchEvent(BottomDialog dialog, View v, MotionEvent event) {
+        log("#滑动过程触发: action="+ event.getAction() + " y="+event.getY());
+        return false;	//默认返回 false，当返回 true 时表示拦截操作，对话框不会处理滑动流程，可实现触摸事件接管；
+    }
+})
+```
 
 ## 自定义布局
 
@@ -208,9 +226,11 @@ BottomMenu.show(new String[]{"新标签页中打开", "稍后阅读", "复制链
 ## 背景遮罩
 
 BottomDialog 支持修改背景遮罩，这是为了丰富扩展性。如果需要背景遮罩，您可以自行使用如下代码设置：
+
 ```
 bottomDialog.setMaskColor(colorInt);
 ```
+
 请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。 
 
 ## 额外组件
@@ -235,6 +255,7 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 ### 方式一，针对单次有效的方案
 
 借助 DialogX 暴露内部元素的特性，删除 tab 布局。
+
 ```java
 BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支持自定义布局扩展使用方式。",
         new OnBindView<BottomDialog>(R.layout.layout_custom_view) {
@@ -253,6 +274,7 @@ BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支�
 手动创建一个 `layout_dialogx_bottom_material` 的布局（暗色对应 `layout_dialogx_bottom_material_dark`），内容请参考 [layout_dialogx_bottom_material.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material.xml)（暗色对应 [layout_dialogx_bottom_material_dark.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material_dark.xml)）
 
 修改删除其中 `<ImageView id="@+id/img_tab">` 的布局：
+
 ```xml
 <ImageView
     android:id="@+id/img_tab"
@@ -266,7 +288,9 @@ BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支�
 此方案利用的是对资源的重写方式完成修改，请无需担心空指针，DialogX 内部有做对应处理。
 
 ## 单独指定样式
+
 若你的 App 引入了多种主题，在特定场景下需要使对话框显示为某种非全局的主体样式，可使用 `.build()` 构建对话框，然后使用 `.setStyle(style)` 来指定主题样式，在最后执行 `.show()` 命令显示对话框，例如：
+
 ```java
 BottomDialog.build()
         //或直接使用 .build(IOSStyle.style())
