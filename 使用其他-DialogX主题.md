@@ -22,11 +22,11 @@
 
 **以下四种引入方式请任选其一。**
 
-### 方式1：使用 MavenCenter 源
+### 方式1：使用 MavenCentral 源
 
 <div>
 最新版本：
-<a href="https://github.com/kongzue/DialogX/releases"><img src="https://img.shields.io/badge/MavenCenter%20Release-0.0.47.beta13-green.svg" alt="DialogX Release"></a></div>
+<a href="https://github.com/kongzue/DialogX/releases"><img src="https://img.shields.io/badge/MavenMavenCentral%20Release-0.0.47.beta13-green.svg" alt="DialogX Release"></a></div>
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
@@ -34,7 +34,6 @@
 allprojects {
     repositories {
         google()
-        jcenter()
         mavenCentral()      //增加 mavenCentral 仓库
     }
 }
