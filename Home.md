@@ -2,7 +2,7 @@
 
 请从以下两个源二选一引入项目。
 
-#### MavenCentral 源
+### MavenCentral 源
 
 <div>
 最新版本：
@@ -29,7 +29,7 @@ def dialogx_version = "0.0.47.beta13"
 implementation "com.kongzue.dialogx:DialogX:${dialogx_version}"
 ```
 
-#### Jitpack 源
+### Jitpack 源
 
 <div>
 <b>最新版本：</b>
