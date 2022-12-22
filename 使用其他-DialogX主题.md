@@ -20,9 +20,41 @@
 
 # 使用方法
 
-**以下三种引入方式请任选其一。**
+**以下四种引入方式请任选其一。**
 
-### 方式一：使用 jitPack 源
+### 方式1：使用 MavenCenter 源
+
+<div>
+最新版本：
+<a href="https://github.com/kongzue/DialogX/releases"><img src="https://img.shields.io/badge/MavenCenter%20Release-0.0.47.beta13-green.svg" alt="DialogX Release"></a></div>
+
+1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
+
+```
+allprojects {
+    repositories {
+        google()
+        jcenter()
+        mavenCentral()      //增加 mavenCentral 仓库
+    }
+}
+```
+
+⚠️请注意，使用 Android Studio 北极狐版本（Arctic Fox）创建的项目，需要您前往 settings.gradle 添加上述 jitpack 仓库配置。
+
+2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
+
+```gradle
+//请修改为使用 DialogX 的最新版本
+def dialogx_version = "0.0.47.beta13"
+//添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
+implementation "com.kongzue.dialogx.style:DialogXIOSStyle:${dialogx_version}"
+implementation "com.kongzue.dialogx.style:DialogXKongzueStyle:${dialogx_version}"
+implementation "com.kongzue.dialogx.style:DialogXMIUIStyle:${dialogx_version}"
+implementation "com.kongzue.dialogx.style:DialogXMaterialYou:${dialogx_version}"
+```
+
+### 方式2：使用 jitPack 源
 
 <div>
 <b>最新版本：</b>
@@ -56,7 +88,7 @@ implementation "com.github.kongzue.DialogX:DialogXMIUIStyle:${dialogx_version}"
 implementation "com.github.kongzue.DialogX:DialogXMaterialYou:${dialogx_version}"
 ```
 
-### 方式二：使用 jCenter 源
+### 方式3：使用 jCenter 源
 
 ⚠️警告：jCenter已停止运行！
 
@@ -87,7 +119,7 @@ dependencies {
 }
 ```
 
-### 方式三：直接引入 AAR 主题包文件
+### 方式4：直接引入 AAR 主题包文件
 
 请前往 [Release](https://github.com/kongzue/DialogX/releases) 页面根据需要主题和版本的下载 AAR 包文件。
 
