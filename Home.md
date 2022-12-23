@@ -10,7 +10,7 @@
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
-```
+```gradle
 allprojects {
     repositories {
         google()
@@ -24,7 +24,7 @@ allprojects {
 
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
-```
+```gradle
 def dialogx_version = "0.0.47.beta15"
 implementation "com.kongzue.dialogx:DialogX:${dialogx_version}"
 ```
