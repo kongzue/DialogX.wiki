@@ -30,7 +30,7 @@
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
-```
+```gradle
 allprojects {
     repositories {
         google()
@@ -65,7 +65,7 @@ implementation "com.kongzue.dialogx.style:DialogXMaterialYou:${dialogx_version}"
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
-```
+```gradle
 allprojects {
     repositories {
         google()
@@ -93,7 +93,7 @@ implementation "com.github.kongzue.DialogX:DialogXMaterialYou:${dialogx_version}
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
-```
+```gradle
 allprojects {
     repositories {
         google()
@@ -107,7 +107,7 @@ allprojects {
 
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
-```
+```gradle
 dependencies {
     //添加对应的包文件，可根据需要选择
     implementation 'com.github.kongzue.DialogX:DialogXIOSStyle:latest.release'
@@ -126,8 +126,7 @@ dependencies {
 
 2) 在 Module 的 build.gradle 里加入以下代码：
 
-```
-build.gradle
+```gradle
 repositories{
     flatDir {
         dirs 'libs'
