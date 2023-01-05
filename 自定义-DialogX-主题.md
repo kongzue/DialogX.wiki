@@ -4,11 +4,22 @@ DialogX 支持自定义 DialogX 的主题效果，你可以在 https://github.co
 
 要制作自定义主题，首先你需要了解 DialogX 主题接口，该接口是一个 jar 包，你可以在这里下载到它：[点击下载DialogXInterface.jar](https://github.com/kongzue/DialogX/blob/master/DialogX/libs/DialogXInterface.jar)，其源代码在：[点击查看 DialogXInterface 接口源代码](https://github.com/kongzue/DialogX/blob/master/DialogXInterface/src/main/java/com/kongzue/dialogx/interfaces/DialogXStyle.java)
 
+或者手动引入：
+
+#### MavenCentral 源：
+<div>
+最新版本：
+<a href="https://central.sonatype.dev/artifact/com.kongzue.dialogx.style/DialogXInterface/5"><img src="https://img.shields.io/maven-central/v/com.kongzue.dialogx.style/DialogXInterface" alt="DialogXInterface Release"></a></div>
+
+```gradle
+implementation 'com.kongzue.dialogx.style:DialogXInterface:5'
+```
+
 DialogX 提供了一个接口 DialogXStyle，开发者只需要实现其中的方法并重写相关代码即可完成自定义主题的制作。
 
 此文档适用于 DialogXInterface 版本：5
 
-## DialogXStyle解析
+## DialogXStyle 接口解析
 
 以下以 iOS 主题样式为例，介绍重写 DialogXStyle 接口后的范例源代码：
 
@@ -826,3 +837,32 @@ ALIGN {
 [MIUI 主题源码](https://github.com/kongzue/DialogX/tree/master/DialogXMIUIStyle)
 
 您也可以加入 DialogX 的 [讨论群](https://github.com/kongzue/DialogX#%E5%BC%80%E5%A7%8B%E4%BD%BF%E7%94%A8dialogx) 获得第一时间的技术支持。
+
+# 自定义主题的部分设置
+
+### 对主题全局设置进行覆写
+
+你可以通过覆写部分设置来调整一些由主题定义的全局设置，例如 PopTip 的图标染色是由主题设置定义的，每次调整也可以通过方法进行设置，但要对 PopTip 的图标染色功能进行全局设置，可以直接覆写接口设置来实现，参考代码：
+
+```java
+//在设置主题时：
+DialogX.globalStyle = new MaterialStyle(){
+    @Override
+    public PopTipSettings popTipSettings() {
+        return new PopTipSettings() {
+            @Override
+            public boolean tintIcon() {
+                return false;       //禁用图标染色
+            }
+        };
+    }
+};
+```
+
+即可完成调整。
+
+### 对主题布局进行覆写
+
+要自定义部分对话框的布局，你可以直接在你的 app 的 res/layout 中创建一个主题资源相同名称的 xml 布局，并拷贝其内容进行修改。
+
+例如对于 IOS 主题的 PopTip 布局，在设置好主题后，你可以编写一个名称为 `layout_dialogx_poptip_ios.xml` 以及暗色主题文件 `layout_dialogx_poptip_ios_dark.xml` 的布局文件，内容请参考 [layout_dialogx_poptip_ios.xml](https://github.com/kongzue/DialogX/blob/master/DialogXIOSStyle/src/main/res/layout/layout_dialogx_poptip_ios.xml) 和  [layout_dialogx_poptip_ios_dark.xml](https://github.com/kongzue/DialogX/blob/master/DialogXIOSStyle/src/main/res/layout/layout_dialogx_poptip_ios_dark.xml) 拷贝其内容进行修改，编译后会自动覆盖主题的布局文件，得到你想要的运行结果。
