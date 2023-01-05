@@ -50,7 +50,7 @@ def dialogx_version = "0.0.47.beta15"
 implementation "com.kongzue.dialogx.style:DialogXIOSStyle:${dialogx_version}"
 implementation "com.kongzue.dialogx.style:DialogXKongzueStyle:${dialogx_version}"
 implementation "com.kongzue.dialogx.style:DialogXMIUIStyle:${dialogx_version}"
-implementation "com.kongzue.dialogx.style:DialogXMaterialYou:${dialogx_version}"
+implementation "com.kongzue.dialogx.style:DialogXMaterialYouStyle:${dialogx_version}"
 ```
 
 ### 方式2：使用 jitPack 源
