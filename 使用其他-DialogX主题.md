@@ -26,7 +26,7 @@
 
 <div>
 最新版本：
-<a href="https://github.com/kongzue/DialogX/releases"><img src="https://img.shields.io/badge/MavenCentral%20Release-0.0.47.beta15-green.svg" alt="DialogX Release"></a></div>
+<a href="https://central.sonatype.dev/artifact/com.kongzue.dialogx/DialogX/0.0.47.beta15"><img src="https://img.shields.io/maven-central/v/com.kongzue.dialogx/DialogX" alt="DialogX Release"></a></div>
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
@@ -45,7 +45,7 @@ allprojects {
 
 ```gradle
 //请修改为使用 DialogX 的最新版本
-def dialogx_version = "0.0.47.beta15"
+def dialogx_version = "0.0.47"
 //添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
 implementation "com.kongzue.dialogx.style:DialogXIOSStyle:${dialogx_version}"
 implementation "com.kongzue.dialogx.style:DialogXKongzueStyle:${dialogx_version}"
