@@ -79,7 +79,7 @@ allprojects {
 
 ```gradle
 //请修改为使用 DialogX 的最新版本
-def dialogx_version = "0.0.45"
+def dialogx_version = "0.0.47"
 //添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
 implementation "com.github.kongzue.DialogX:DialogXIOSStyle:${dialogx_version}"
 implementation "com.github.kongzue.DialogX:DialogXKongzueStyle:${dialogx_version}"
