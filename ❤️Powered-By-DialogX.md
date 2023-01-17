@@ -28,7 +28,7 @@
 ### 猿视频
 猿视频是一款模块化的视频播放器，只需了解简单的js知识即可做出丰富的视频模块。
 ![猿视频](https://user-images.githubusercontent.com/10115359/212809650-b3882e64-f5ae-4726-a7b6-1a819d2576af.png)
-下载：https://mobile.baidu.com/item?docid=5002243900&f0=search_searchContent%400_appBaseNormal%400&advitem=source%2Bnatural%40pos%2B1%40bid%2B0%40ctr%2B0.000000%40trans%2B%40keyword%2B%E7%8C%BF%E8%A7%86%E9%A2%91%40app_rcv%2B
+下载：[百度手机助手](https://mobile.baidu.com/item?docid=5002243900&f0=search_searchContent%400_appBaseNormal%400&advitem=source%2Bnatural%40pos%2B1%40bid%2B0%40ctr%2B0.000000%40trans%2B%40keyword%2B%E7%8C%BF%E8%A7%86%E9%A2%91%40app_rcv%2B)
 
 ### 申请加入
 
