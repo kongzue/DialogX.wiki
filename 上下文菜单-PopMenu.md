@@ -176,6 +176,9 @@ PopMenu.overrideExitDuration = 1000;
 
 //设置对话框圆角（会裁切内容显示）
 .setRadius(float px)
+
+//是否处于显示状态
+.isShow()
 ```
 
 ## 额外组件
