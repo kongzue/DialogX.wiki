@@ -190,7 +190,7 @@ WaitDialog.overrideExitDuration = 1000;
 .setRadius(float px)
 
 //是否处于显示状态
-.isShow();
+.isShow()
 ```
 
 TipDialog 在展示提示时会有振动反馈，受以下属性控制影响：
