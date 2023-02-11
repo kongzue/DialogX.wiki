@@ -32,6 +32,37 @@ PopTip.show(R.mipmap.img_mail_line_white,"这是一个提示")
       .setAutoTintIconInLightOrDarkMode(false);
 ```
 
+#### 快速提示
+
+想要通过指令快速构建提示，你可以在类的头部添加引入（部分 IDE 可以快速自动生成）：
+
+```java
+import static com.kongzue.dialogx.dialogs.PopTip.tip;
+```
+
+然后在代码中直接使用：
+
+```java
+//创建一个文本提示
+tip(message);
+
+//创建一个文本提示和一个按钮
+tip(message, okButtonText)
+        .setButton(new OnDialogButtonClickListener<PopTip>() {
+            @Override
+            public boolean onClick(PopTip dialog, View v) {
+                //...
+                return false;
+            }
+        });
+
+//创建一个带图标的文字提示
+tip(R.mipmap.icon, message);
+
+//创建一个带图标和按钮的文字提示
+tip(R.mipmap.icon, message, okButtonText);
+```
+
 ## 设置显示时长
 
 PopTip 默认显示 2 秒后自动消失，若要手动调整，可以调用以下方法来设置显示时长：
