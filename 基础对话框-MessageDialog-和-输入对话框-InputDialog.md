@@ -46,6 +46,8 @@ MessageDialog.build()
         .show();
 ```
 
+除此之外，你也可以使用 new 指令来构建 MessageDialog 和 InputDialog，DialogX 的对话框支持多种构建方式，随你所想，随你所用。
+
 ## 按钮点击回调
 
 按钮回调可以通过方法进行设置：
