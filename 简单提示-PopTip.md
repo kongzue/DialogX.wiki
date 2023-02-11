@@ -280,6 +280,9 @@ DialogX.onlyOnePopTip = false;
 
 //隐藏对话框（无动画），恢复显示请执行非静态方法的 .show()
 .hide();
+
+//是否处于显示状态
+.isShow()
 ```
 
 当 `DialogX.onlyOnePopTip` 设置为 `false` 时，可以允许 PopTip 同时弹出多个实例，已弹出的实例会位移一段距离避开新弹出的 PopTip 的方式显示，如下图所示。
