@@ -48,6 +48,14 @@ MessageDialog.build()
 
 除此之外，你也可以使用 new 指令来构建 MessageDialog 和 InputDialog，DialogX 的对话框支持多种构建方式，随你所想，随你所用。
 
+```java
+new MessageDialog()
+        .setTitle("标题")
+        .setMessage("内容")
+        .setOkButton("确定")
+        .show();
+```
+
 ## 按钮点击回调
 
 按钮回调可以通过方法进行设置：
@@ -93,6 +101,29 @@ MessageDialog.show("标题", "正文内容", "确定").setOkButton(new OnDialogB
 ```
 
 请依据个人喜好随意使用。
+
+如果你的业务流程中，并不需要对用户操作立即进行处理，但需要知道用户选择了哪个按钮，你也可以通过持有对话框句柄，在后续获取选择的状态，例如：
+
+```java
+private MessageDialog dialog;
+
+//业务流程模拟，创建并显示了一个对话框，但不立即处理点击事务
+dialog = MessageDialog.show("Title", "Ask Question", "OK", "NO", "OTHER");
+
+//需要时可根据 getButtonSelectResult() 方法获取用户点击了哪个按钮选项
+BUTTON_SELECT_RESULT result = dialog.getButtonSelectResult();
+```
+
+BUTTON_SELECT_RESULT 是一个枚举，它包含以下类型：
+```
+NONE,           //未做出选择
+BUTTON_OK,      //选择了确定按钮
+BUTTON_CANCEL,  //选择了取消按钮
+BUTTON_OTHER    //选择了其他按钮
+```
+你可以根据它的状态判断用户点击了哪个按钮。
+
+基于这个特性，如果业务流程中针对用户的选择，无论选择哪个选项都有相同部分的代码需要执行，那么开发者也可以在用户选择后，例如在 `DialogLifecycle#onDismiss` 对话框的关闭事件中对用户的选择进行统一处理，减少重复代码量；
 
 ## 输入对话框按钮点击回调
 
