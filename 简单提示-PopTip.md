@@ -32,7 +32,7 @@ PopTip.show(R.mipmap.img_mail_line_white,"这是一个提示")
       .setAutoTintIconInLightOrDarkMode(false);
 ```
 
-#### 快速提示
+### 快速提示
 
 想要通过指令快速构建提示，你可以在类的头部添加引入（部分 IDE 可以快速自动生成）：
 
