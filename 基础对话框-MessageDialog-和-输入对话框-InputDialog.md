@@ -296,7 +296,7 @@ MessageDialog.overrideExitDuration = 1000;
 .hideWithExitAnim();
 
 //是否处于显示状态
-.isShow();
+.isShow()
 ```
 
 ## 背景遮罩
