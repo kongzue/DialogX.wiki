@@ -325,6 +325,9 @@ BottomMenu.show(new String[]{"新标签页中打开", "稍后阅读", "复制链
 
 //是否允许滑动关闭（仅对 Material 主题有效）
 .setAllowInterceptTouch(boolean)
+
+//是否处于显示状态
+.isShow()
 ```
 
 ## 背景遮罩
