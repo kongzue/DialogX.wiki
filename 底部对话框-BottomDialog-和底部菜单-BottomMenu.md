@@ -138,6 +138,23 @@ BottomDialog/BottomMenu 也支持 Lifecycle，你可以使用 `.getLifecycle()` 
 })
 ```
 
+你也可以通过使用 new 构建实例时，override 的生命周期事件的方式来处理生命周期事务，例如：
+```java
+//复写事件演示
+new BottomDialog() {
+    @Override
+    public void onShow(BottomDialog dialog) {
+        //...
+        tip("onShow");
+    }
+    @Override
+    public void onDismiss(BottomDialog dialog) {
+        //...
+        tip("onDismiss");
+    }
+}
+```
+
 ## 自定义布局
 
 BottomDialog 原生参数支持自定义布局，你可以通过如下代码自定义底部对话框布局：
