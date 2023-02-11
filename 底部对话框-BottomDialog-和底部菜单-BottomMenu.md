@@ -100,6 +100,93 @@ BottomMenu.show(new String[]{"拒绝", "询问", "始终允许", "仅在使用�
 
 同样的，当您在`OnMenuItemClickListener`中返回值设置`return true`时，点击菜单后不会自动关闭。
 
+## 按钮点击回调
+
+BottomDialog 和 BottomMenu 和 MessageDialog 一样，也支持设置 OK、Cancel、Other 按钮的显示，但请注意，部分主题可能不支持额外的 Cancel 和 Other 两个按钮。
+
+要设置按钮和回调，与 MessageDialog 类似，使用以下代码进行设置：
+
+```java
+.setOkButton("OK", new OnDialogButtonClickListener<BottomDialog>() {
+    @Override
+    public boolean onClick(BottomDialog dialog, View v) {
+        //...
+        return false;
+    }
+})
+.setCancelButton("Cancel", new OnDialogButtonClickListener<BottomDialog>() {
+    @Override
+    public boolean onClick(BottomDialog dialog, View v) {
+        //...
+        return false;
+    }
+})
+.setOtherButton("Other", new OnDialogButtonClickListener<BottomDialog>() {
+    @Override
+    public boolean onClick(BottomDialog dialog, View v) {
+        //...
+        return false;
+    }
+})
+```
+
+回调中有一个返回值，若`return true `则可以点击后不自动关闭对话框。
+
+另外，DialogX 还提供了多种设置回调和按钮文本的方法：
+
+```java
+//只设置按钮文本
+.setOkButton("确定")
+
+//只设置按钮点击回调
+.setOkButton(new OnDialogButtonClickListener<BottomDialog>() {
+    @Override
+    public boolean onClick(BottomDialog dialog, View v) {
+        toast("点击确定按钮");
+        return false;
+    }
+});
+
+//设置按钮文本并设置回调
+.setOkButton("确定", new OnDialogButtonClickListener<BottomDialog>() {
+    @Override
+    public boolean onClick(BottomDialog dialog, View v) {
+        toast("点击确定按钮");
+        return false;
+    }
+});
+
+//隐藏按钮
+.setOkButton(null)
+```
+
+请依据个人喜好随意使用。
+
+### 获取用户选择状态
+
+如果你的业务流程中，并不需要对用户操作立即进行处理，但需要知道用户选择了哪个按钮，你也可以通过持有对话框句柄，在后续获取选择的状态，例如：
+
+```java
+private BottomDialog dialog;
+
+//业务流程模拟，创建并显示了一个对话框，但不立即处理点击事务
+dialog = BottomDialog.show(...);
+
+//需要时可根据 getButtonSelectResult() 方法获取用户点击了哪个按钮选项
+BUTTON_SELECT_RESULT result = dialog.getButtonSelectResult();
+```
+
+BUTTON_SELECT_RESULT 是一个枚举，它包含以下类型：
+```
+NONE,           //未做出选择
+BUTTON_OK,      //选择了确定按钮
+BUTTON_CANCEL,  //选择了取消按钮
+BUTTON_OTHER    //选择了其他按钮
+```
+你可以根据它的状态判断用户点击了哪个按钮。
+
+基于这个特性，如果业务流程中针对用户的选择，无论选择哪个选项都有相同部分的代码需要执行，那么开发者也可以在用户选择后，例如在 `DialogLifecycle#onDismiss` 对话框的关闭事件中对用户的选择进行统一处理，减少重复代码量；
+
 ## 生命周期回调
 
 想要监控对话框的生命周期，可以实现其 `.setDialogLifecycleCallback(...)` 接口，建议使用`build()`方法构建对话框：
