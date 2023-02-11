@@ -42,6 +42,23 @@ FullScreenDialog.build()
 
 FullScreenDialog 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
+你也可以通过使用 new 构建实例时，override 的生命周期事件的方式来处理生命周期事务，例如：
+```java
+//复写事件演示
+new FullScreenDialog() {
+    @Override
+    public void onShow(FullScreenDialog dialog) {
+        //...
+        tip("onShow");
+    }
+    @Override
+    public void onDismiss(FullScreenDialog dialog) {
+        //...
+        tip("onDismiss");
+    }
+}
+```
+
 ## 其他额外方法
 
 ```java
