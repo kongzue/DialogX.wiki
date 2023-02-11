@@ -294,6 +294,9 @@ MessageDialog.overrideExitDuration = 1000;
 
 //隐藏对话框（模拟关闭对话框的动画），恢复显示请执行非静态方法的 .show()
 .hideWithExitAnim();
+
+//是否处于显示状态
+.isShow();
 ```
 
 ## 背景遮罩
