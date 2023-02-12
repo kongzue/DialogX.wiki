@@ -73,6 +73,18 @@ PopMenu.show(new String[]{"选项1", "选项2", "选项3"})
         });
 ```
 
+你还可以通过 `getSelectIndex()` 方法获取已选中的菜单项索引，或通过 `getSelectMenuText()` 获取已选中的菜单项文本。
+
+### 设置一个已选项
+
+设置已选择的菜单项（菜单背景会有选中状态的显示）。
+
+```java
+.setPressedIndex(index)
+```
+
+设置后，在菜单显示时，指定索引的菜单项会显示被选中状态（底色）。
+
 ## 生命周期回调
 
 想要监控对话框的生命周期，可以实现其 `.setDialogLifecycleCallback(...)` 接口，建议使用`build()`方法构建对话框：
@@ -97,6 +109,7 @@ PopMenu.build()
 PopMenu 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
 你也可以通过使用 new 构建实例时，override 的生命周期事件的方式来处理生命周期事务，例如：
+
 ```java
 //复写事件演示
 new PopMenu() {
@@ -197,7 +210,9 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 请注意，fontColor 为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用资源 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值，请勿直接传入资源 ID，它可能会无效。 
 
 ## 单独指定样式
+
 若你的 App 引入了多种主题，在特定场景下需要使对话框显示为某种非全局的主体样式，可使用 `.build()` 构建对话框，然后使用 `.setStyle(style)` 来指定主题样式，在最后执行 `.show()` 命令显示对话框，例如：
+
 ```
 PopMenu.build()
         //或直接使用 .build(IOSStyle.style())
@@ -205,3 +220,4 @@ PopMenu.build()
         .setMenuList(new String[]{"Menu 1", "Menu 2", "Menu 3"})
         .show();
 ```
+
