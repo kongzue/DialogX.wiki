@@ -100,6 +100,46 @@ BottomMenu.show(new String[]{"拒绝", "询问", "始终允许", "仅在使用�
 
 同样的，当您在`OnMenuItemClickListener`中返回值设置`return true`时，点击菜单后不会自动关闭。
 
+## 单选菜单
+
+如果你需要选中菜单但不立即关闭对话框，而是保持选中状态，等待用户确认或取消操作再进行处理，那么此时可以通过单选状态回调 `OnMenuItemSelectListener#onOneItemSelect` 来实现对菜单实时选中状态的监听：
+
+```java
+.setOnMenuItemClickListener(new OnMenuItemSelectListener<BottomMenu>() {
+    @Override
+    public void onOneItemSelect(BottomMenu dialog, CharSequence text, int index, boolean select) {
+        //index 即用户点击的菜单项索引
+    }
+})
+//开启单选模式，以下方式二选一：
+.setSelection(selectMenuIndex)	//开启单选模式，并指定一个已选项
+.setSingleSelection()		//开启单选模式，但不指定已选项
+```
+
+此时，用户点击菜单后对话框不会立即消失，而是等待用户可能再次修改选择。
+
+要在对话框关闭时，或之后再获取用户已选择的菜单项，可以通过 `.getSelectionIndex()` 方法获取用户当前选中的菜单索引，另可通过 `.getMenuList()` 获取所有的菜单文本。
+
+## 多选菜单
+
+要开启多选菜单，你可以通过以下代码实现，使用多选菜单状态回调实时获取选中项：
+
+```java
+.setOnMenuItemClickListener(new OnMenuItemSelectListener<BottomMenu>() {
+    @Override
+    public void onMultiItemSelect(BottomMenu dialog, CharSequence[] text, int[] index) {
+        //index[] 数组是所有已选中菜单项的索引集合，text[] 是所有已选中菜单项文本的集合
+    }
+})
+//开启多选模式，以下方式二选一：
+.setSelection(selectMenuIndexArray);	//开启多选模式，并指定一个已选中的索引数组
+.setMultiSelection()	//开启多选模式，但不指定已选项
+```
+
+此时，用户点击菜单后对话框不会立即消失，而是等待用户可能再次修改或继续其他选择。
+
+要在对话框关闭时，或之后再获取用户已选择的菜单项，可以通过 `.getSelectionIndexArray()` 方法获取用户当前选中的菜单索引集合，通过 `.getSelectTextArray()` 获取已选中的菜单文本集合，另可通过 `.getMenuList()` 获取所有的菜单文本。
+
 ## 按钮点击回调
 
 BottomDialog 和 BottomMenu 和 MessageDialog 一样，也支持设置 OK、Cancel、Other 按钮的显示，但请注意，部分主题可能不支持额外的 Cancel 和 Other 两个按钮。
@@ -177,12 +217,14 @@ BUTTON_SELECT_RESULT result = dialog.getButtonSelectResult();
 ```
 
 BUTTON_SELECT_RESULT 是一个枚举，它包含以下类型：
+
 ```
 NONE,           //未做出选择
 BUTTON_OK,      //选择了确定按钮
 BUTTON_CANCEL,  //选择了取消按钮
 BUTTON_OTHER    //选择了其他按钮
 ```
+
 你可以根据它的状态判断用户点击了哪个按钮。
 
 基于这个特性，如果业务流程中针对用户的选择，无论选择哪个选项都有相同部分的代码需要执行，那么开发者也可以在用户选择后，例如在 `DialogLifecycle#onDismiss` 对话框的关闭事件中对用户的选择进行统一处理，减少重复代码量；
@@ -226,6 +268,7 @@ BottomDialog/BottomMenu 也支持 Lifecycle，你可以使用 `.getLifecycle()` 
 ```
 
 你也可以通过使用 new 构建实例时，override 的生命周期事件的方式来处理生命周期事务，例如：
+
 ```java
 //复写事件演示
 new BottomDialog() {
@@ -397,13 +440,3 @@ BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支�
 ## 单独指定样式
 
 若你的 App 引入了多种主题，在特定场景下需要使对话框显示为某种非全局的主体样式，可使用 `.build()` 构建对话框，然后使用 `.setStyle(style)` 来指定主题样式，在最后执行 `.show()` 命令显示对话框，例如：
-
-```java
-BottomDialog.build()
-        //或直接使用 .build(IOSStyle.style())
-        .setStyle(IOSStyle.style())
-        .setTitle("Title")
-        .setMessage("Message content.")
-        .setOkButton("OK")
-        .show();
-```
