@@ -55,7 +55,7 @@ allprojects {
 
 ```gradle
 //请将 dialogx_version 的值替换为最新版本
-def dialogx_version = "0.0.46"
+def dialogx_version = "0.0.48"
 implementation "com.github.kongzue.DialogX:DialogX:${dialogx_version}"
 ```
 
