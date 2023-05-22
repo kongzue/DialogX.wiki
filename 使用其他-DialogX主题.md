@@ -122,7 +122,7 @@ dependencies {
 
 ### 方式4：直接引入 AAR 主题包文件
 
-请前往 [[Release](https://github.com/kongzue/DialogX/releases)](https://github.com/kongzue/DialogX/releases) 页面根据需要主题和版本的下载 AAR 包文件。
+请前往 [Release](https://github.com/kongzue/DialogX/releases) 页面根据需要主题和版本的下载 AAR 包文件。
 
 1) 将 AAR 放入 libs 目录。
 
