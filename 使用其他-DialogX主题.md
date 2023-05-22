@@ -26,7 +26,8 @@
 
 <div>
 最新版本：
-<a href="https://central.sonatype.dev/artifact/com.kongzue.dialogx/DialogX/0.0.47.beta15"><img src="https://img.shields.io/maven-central/v/com.kongzue.dialogx/DialogX" alt="DialogX Release"></a></div>
+<a href="https://central.sonatype.dev/artifact/com.kongzue.dialogx/DialogX/0.0.48"><img src="https://img.shields.io/maven-central/v/com.kongzue.dialogx/DialogX" alt="DialogX Release"></a></div>
+
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
@@ -45,7 +46,7 @@ allprojects {
 
 ```gradle
 //请修改为使用 DialogX 的最新版本
-def dialogx_version = "0.0.47"
+def dialogx_version = "0.0.48"
 //添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
 implementation "com.kongzue.dialogx.style:DialogXIOSStyle:${dialogx_version}"
 implementation "com.kongzue.dialogx.style:DialogXKongzueStyle:${dialogx_version}"
@@ -61,6 +62,7 @@ implementation "com.kongzue.dialogx.style:DialogXMaterialYouStyle:${dialogx_vers
 <img src="https://jitpack.io/v/kongzue/DialogX.svg" alt="Jitpack.io">
 </a> 
 </div>
+
 
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
@@ -79,7 +81,7 @@ allprojects {
 
 ```gradle
 //请修改为使用 DialogX 的最新版本
-def dialogx_version = "0.0.47"
+def dialogx_version = "0.0.48"
 //添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
 implementation "com.github.kongzue.DialogX:DialogXIOSStyle:${dialogx_version}"
 implementation "com.github.kongzue.DialogX:DialogXKongzueStyle:${dialogx_version}"
@@ -120,7 +122,7 @@ dependencies {
 
 ### 方式4：直接引入 AAR 主题包文件
 
-请前往 [Release](https://github.com/kongzue/DialogX/releases) 页面根据需要主题和版本的下载 AAR 包文件。
+请前往 [[Release](https://github.com/kongzue/DialogX/releases)](https://github.com/kongzue/DialogX/releases) 页面根据需要主题和版本的下载 AAR 包文件。
 
 1) 将 AAR 放入 libs 目录。
 
