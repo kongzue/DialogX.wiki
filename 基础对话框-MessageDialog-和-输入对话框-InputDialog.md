@@ -297,6 +297,9 @@ MessageDialog.overrideExitDuration = 1000;
 
 //是否处于显示状态
 .isShow()
+
+//设置占位文本
+.setInputHintText("Hint Text")
 ```
 
 ## 背景遮罩
