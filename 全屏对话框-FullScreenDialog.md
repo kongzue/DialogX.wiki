@@ -107,13 +107,6 @@ fullScreenDialog.setMaskColor(colorInt);
 ```
 请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。
 
-## 减少卡顿（实验性）
-FullScreenDialog 对话框实现背景下沉的原理是对当前显示的界面进行截图并对截图进行缩放，此时界面理论上可以不再进行渲染，您可以通过以下代码启用在 FullScreenDialog 启动时隐藏并阻止当前 Activity 界面进行重测量和渲染，这样有助于在 FullScreenDialog 使用复杂布局时减少卡顿现象：
-```java
-ActivityScreenShotImageView.hideContentView = true;
-```
-在关闭对话框时界面将恢复显示和渲染。
-
 ## 背景圆角
 全屏对话框的背景缩放将默认从设备圆角（若无法获取则依照当前默认值0，即直角）向内缩小的同时，圆角渐变为 `activityContentRadius` 值，`activityContentRadius` 默认取对话框圆角值 radius，若对话框圆角未设置默认 15dp。
 
@@ -128,3 +121,10 @@ ActivityScreenShotImageView.hideContentView = true;
 ```
 
 activityContentRadius 还可指定标准设置：`FullScreenDialog.ACTIVITY_CONTENT_RADIUS_KEEP` 此设置将使背景圆角不进行变化，保持按照设备圆角值进行缩小。
+
+## 减少卡顿（实验性）
+FullScreenDialog 对话框实现背景下沉的原理是对当前显示的界面进行截图并对截图进行缩放，此时界面理论上可以不再进行渲染，您可以通过以下代码启用在 FullScreenDialog 启动时隐藏并阻止当前 Activity 界面进行重测量和渲染，这样有助于在 FullScreenDialog 使用复杂布局时减少卡顿现象：
+```java
+ActivityScreenShotImageView.hideContentView = true;
+```
+在关闭对话框时界面将恢复显示和渲染。
