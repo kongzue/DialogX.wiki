@@ -113,3 +113,18 @@ FullScreenDialog 对话框实现背景下沉的原理是对当前显示的界面
 ActivityScreenShotImageView.hideContentView = true;
 ```
 在关闭对话框时界面将恢复显示和渲染。
+
+## 背景圆角
+全屏对话框的背景缩放将默认从设备圆角（若无法获取则依照当前默认值0，即直角）向内缩小的同时，圆角渐变为 `activityContentRadius` 值，`activityContentRadius` 默认取对话框圆角值 radius，若对话框圆角未设置默认 15dp。
+
+你可以指定一个值，用于指定全屏对话框背景向内缩放到的目标圆角值；
+```java
+.setActivityContentRadius(float) 
+```
+
+在非支持设备上指定一个设备圆角大小值：
+```java
+.setDeviceRadius(int)
+```
+
+activityContentRadius 还可指定标准设置：`FullScreenDialog.ACTIVITY_CONTENT_RADIUS_KEEP` 此设置将使背景圆角不进行变化，保持按照设备圆角值进行缩小。
