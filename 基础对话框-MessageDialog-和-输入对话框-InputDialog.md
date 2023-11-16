@@ -1,3 +1,5 @@
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/MessageDialog&InputDialog_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/MessageDialog&InputDialog_tc)
+
 # 💬基础对话框 MessageDialog 和 输入对话框 InputDialog
 
 ![基础对话框 MessageDialog 和 输入对话框 InputDialog](https://github.com/kongzue/DialogX/raw/master/readme/messagedialog.png)
