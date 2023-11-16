@@ -110,8 +110,6 @@ PopMenu.build()
 
 PopMenu also supports Lifecycle. You can get the Lifecycle object using `.getLifecycle()`.
 
-Here's the English translation of the Markdown documentation, keeping the format unchanged:
-
 You can also handle lifecycle events by overriding them when creating an instance using `new`, for example:
 
 ```java
