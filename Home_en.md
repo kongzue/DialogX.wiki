@@ -1,3 +1,5 @@
+🌐 View [简体中文文档](https://github.com/kongzue/DialogX/wiki/home) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/home_tc)
+
 # 🏠 Introducing DialogX
 
 Please choose one of the following two sources to import the project.
