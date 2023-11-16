@@ -158,8 +158,6 @@ PopTip.show("This is a prompt").setOnPopTipClickListener(new OnDialogButtonClick
 });
 ```
 
-Here is the English translation of the Markdown documentation, keeping the format unchanged:
-
 ## Lifecycle Callbacks
 
 To monitor the lifecycle of a dialog, you can implement the `.setDialogLifecycleCallback(...)` interface. It's recommended to use the `build()` method to construct the dialog:
