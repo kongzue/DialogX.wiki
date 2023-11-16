@@ -177,8 +177,6 @@ PopNotification.build()
 
 In the callback parameters, `v` is the instantiated component of your given layout file. You can instantiate other sub-layout components using `v.findViewById(resId)` and set their functionality and event callbacks in the `onBind` method.
 
-Here's the English translation of the Markdown documentation, keeping the format unchanged:
-
 ## Custom Enter and Exit Animations
 
 #### For customizing animations for a single dialog display, use the following method:
