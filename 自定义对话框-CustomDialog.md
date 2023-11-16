@@ -1,3 +1,5 @@
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/CustomDialog_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/CustomDialog_tc)
+
 # 📐自定义对话框 CustomDialog
 
 ![自定义对话框 CustomDialog](https://github.com/kongzue/DialogX/raw/master/readme/customdialog.png)
