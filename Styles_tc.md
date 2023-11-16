@@ -1,4 +1,5 @@
-這是一個 Android 框架的說明文件，將這個 markdown 翻譯為英文，要求保持版式不變，僅翻譯文本部分：
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/Styles_en) | [简体中文文档](https://github.com/kongzue/DialogX/wiki/%E4%BD%BF%E7%94%A8%E5%85%B6%E4%BB%96-DialogX%E4%B8%BB%E9%A2%98)
+
 # 👔使用其他 DialogX主題
 
 ![使用其他 DialogX主題](https://github.com/kongzue/DialogX/raw/master/readme/allstyle.png)
