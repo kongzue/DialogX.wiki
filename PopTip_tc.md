@@ -1,4 +1,4 @@
-🌐 View [简体中文文档](https://github.com/kongzue/DialogX/wiki/%E7%AE%80%E5%8D%95%E6%8F%90%E7%A4%BA-PopTip) | [繁體中文文件](https://github.com/kongzue/DialogX/wiki/PopTip_tc)
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/PopTip_en) | [简体中文文档](https://github.com/kongzue/DialogX/wiki/%E7%AE%80%E5%8D%95%E6%8F%90%E7%A4%BA-PopTip)
 
 # 🍞簡單提示 PopTip
 
