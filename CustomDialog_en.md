@@ -1,6 +1,6 @@
 🌐 View [简体中文文档](https://github.com/kongzue/DialogX/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AF%B9%E8%AF%9D%E6%A1%86-CustomDialog) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/CustomDialog_tc)
 
-# 📐 Custom Dialog CustomDialog
+# 📐 CustomDialog
 
 ![Custom Dialog CustomDialog](https://github.com/kongzue/DialogX/raw/master/readme/customdialog.png)
 
