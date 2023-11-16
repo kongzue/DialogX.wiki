@@ -1,3 +1,5 @@
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/PopNotification_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/PopNotification_tc)
+
 # ☁简单通知提示 PopNotification
 
 ![简单提示 PopNotification](https://github.com/kongzue/DialogX/raw/master/readme/popnotification.png)
