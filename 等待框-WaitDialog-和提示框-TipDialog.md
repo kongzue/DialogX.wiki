@@ -1,3 +1,5 @@
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/WaitDialog&TipDialog_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/WaitDialog&TipDialog_tc)
+
 # ⌛等待框 WaitDialog 和提示框 TipDialog
 ![等待框 WaitDialog 和提示框 TipDialog](https://github.com/kongzue/DialogX/raw/master/readme/waitdialog.png)
 
