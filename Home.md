@@ -6,7 +6,7 @@
 
 <div>
 最新版本：
-<a href="https://central.sonatype.dev/artifact/com.kongzue.dialogx/DialogX/0.0.48"><img src="https://img.shields.io/maven-central/v/com.kongzue.dialogx/DialogX" alt="DialogX Release"></a></div>
+<a href="https://central.sonatype.dev/artifact/com.kongzue.dialogx/DialogX/0.0.49"><img src="https://img.shields.io/maven-central/v/com.kongzue.dialogx/DialogX" alt="DialogX Release"></a></div>
 
 1) 在 project 的 build.gradle 文件中找到 `allprojects{}` 代码块添加以下代码：
 
@@ -25,7 +25,7 @@ allprojects {
 2) 在 app 的 build.gradle 文件中找到 `dependencies{}` 代码块，并在其中加入以下语句：
 
 ```gradle
-def dialogx_version = "0.0.48"
+def dialogx_version = "0.0.49"
 implementation "com.kongzue.dialogx:DialogX:${dialogx_version}"
 ```
 
@@ -55,7 +55,7 @@ allprojects {
 
 ```gradle
 //请将 dialogx_version 的值替换为最新版本
-def dialogx_version = "0.0.48"
+def dialogx_version = "0.0.49"
 implementation "com.github.kongzue.DialogX:DialogX:${dialogx_version}"
 ```
 
