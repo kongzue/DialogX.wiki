@@ -1,3 +1,5 @@
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/Styles_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/Styles_tc)
+
 # 👔使用其他 DialogX主题
 
 ![使用其他 DialogX主题](https://github.com/kongzue/DialogX/raw/master/readme/allstyle.png)
@@ -46,7 +48,7 @@ allprojects {
 
 ```gradle
 //请修改为使用 DialogX 的最新版本
-def dialogx_version = "0.0.48"
+def dialogx_version = "0.0.49"
 //添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
 implementation "com.kongzue.dialogx.style:DialogXIOSStyle:${dialogx_version}"
 implementation "com.kongzue.dialogx.style:DialogXKongzueStyle:${dialogx_version}"
@@ -81,7 +83,7 @@ allprojects {
 
 ```gradle
 //请修改为使用 DialogX 的最新版本
-def dialogx_version = "0.0.48"
+def dialogx_version = "0.0.49"
 //添加对应的包文件，可根据需要选择，请将 dialogx_version 的版本号与您正在使用的 DialogX 主库保持一致
 implementation "com.github.kongzue.DialogX:DialogXIOSStyle:${dialogx_version}"
 implementation "com.github.kongzue.DialogX:DialogXKongzueStyle:${dialogx_version}"
