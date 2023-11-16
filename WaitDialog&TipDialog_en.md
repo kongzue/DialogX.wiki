@@ -103,10 +103,6 @@ TipDialog.show("Success!", WaitDialog.TYPE.SUCCESS)
 
 WaitDialog/TipDialog also supports Lifecycle. You can use `.getLifecycle()` to get the Lifecycle object.
 
-Sure, here's the translated version of your provided Markdown document, maintaining the original format:
-
----
-
 ## Back Button Listener
 
 WaitDialog and TipDialog can set an event handler for when the user presses the system back button by using `.setDialogLifecycleCallback(...)`:
