@@ -1,3 +1,5 @@
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/GuideDialog_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/GuideDialog_tc)
+
 # 🚩引导对话框 GuideDialog
 
 ![引导对话框 GuideDialog](https://github.com/kongzue/DialogX/raw/master/readme/guidedialog.png)
