@@ -1,3 +1,5 @@
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/PopTip_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/PopTip_tc)
+
 # 🍞简单提示 PopTip
 
 ![简单提示 PopTip](https://github.com/kongzue/DialogX/raw/master/readme/poptip.png)
