@@ -1,3 +1,5 @@
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/FullScreenDialog_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/FullScreenDialog_tc)
+
 # 📋全屏对话框 FullScreenDialog
 
 ![全屏对话框 FullScreenDialog](https://github.com/kongzue/DialogX/raw/master/readme/fullscreendialog.png)
