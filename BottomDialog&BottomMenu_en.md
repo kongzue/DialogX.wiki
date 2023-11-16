@@ -203,7 +203,6 @@ Additionally, DialogX offers various methods to set callback and button text:
 // Hide the button
 .setOkButton(null)
 ```
-Sure, here's the translated version of your provided Markdown document, maintaining the original format:
 
 ---
 
