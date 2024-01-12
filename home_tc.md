@@ -175,6 +175,12 @@ DialogX.autoRunOnUIThread = true;
 
 //使用振動回饋（影響 WaitDialog、TipDialog）
 DialogX.useHaptic = true;
+
+//開啟沉浸式適配
+DialogX.enableImmersiveMode = true;
+
+//忽略左右兩側的非安全區（以處理對於部分 activity 在存在瀏海屏的設備上橫屏顯示時，對話框左側出現邊距的問題）
+DialogX.ignoreUnsafeInsetsHorizontal = false;
 ```
 
 主題樣式（DialogX.globalStyle）默認只自帶 Material.style() 一種，你也可以引入其他主題，DialogX 採用模組化設計，因此你需要額外引入主題包才可以使用。
