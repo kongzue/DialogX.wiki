@@ -159,6 +159,12 @@ DialogX.tipTheme = (THEME);
 // Default background color for TipDialog and WaitDialog (value is ColorInt, -1 is ineffective)
 DialogX.tipBackgroundColor = (ColorInt)
 
+// Enable immersive adaptation
+DialogX.enableImmersiveMode = true;
+
+// ignore unsafe insets on left and right sides (to deal with the problem of margins on the left side of the dialog when some activities are displayed horizontally on devices with a bangs screen)
+DialogX.ignoreUnsafeInsetsHorizontal = false;
+
 /**
  * Override the progress animation color of TipDialog and WaitDialog,
  * Note that this property is of overriding nature, that is, setting this value will replace the original progress animation color of the tip box, including the color changes in the light and dark color switch
