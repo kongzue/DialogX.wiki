@@ -196,6 +196,25 @@ new PopTip() {
 }
 ```
 
+You can also use the methods `.onShow(DialogXRunnable)` and `.onDismiss(DialogXRunnable)` to handle lifecycle transactions, for example:
+
+```java
+PopTip.show(...)
+        .onShow(new DialogXRunnable<PopTip>() {
+            @Override
+            public void run(PopTip dialog) {
+                //PopTip show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<PopTip>() {
+            @Override
+            public void run(PopTip dialog) {
+                //PopTip dismiss!
+            }
+        })
+        .show();
+```
+
 ## Custom Layout
 
 To add a custom layout in the dialog, first prepare your custom layout file and then build it using the following method:
