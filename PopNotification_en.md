@@ -160,6 +160,25 @@ new PopNotification() {
 }
 ```
 
+You can also use the methods `.onShow(DialogXRunnable)` and `.onDismiss(DialogXRunnable)` to handle lifecycle transactions, for example:
+
+```java
+PopNotification.show(...)
+        .onShow(new DialogXRunnable<PopNotification>() {
+            @Override
+            public void run(PopNotification dialog) {
+                //PopNotification show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<PopNotification>() {
+            @Override
+            public void run(PopNotification dialog) {
+                //PopNotification dismiss!
+            }
+        })
+        .show();
+```
+
 ## Custom Layout
 
 To add a custom layout in the dialog, first prepare your custom layout file and then build it using the following method:
