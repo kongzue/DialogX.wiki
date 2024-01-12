@@ -188,6 +188,25 @@ new MessageDialog() {
 }
 ```
 
+You can also use the methods `.onShow(DialogXRunnable)` and `.onDismiss(DialogXRunnable)` to handle lifecycle transactions, for example:
+
+```java
+MessageDialog.show("title", "content", "ok")
+        .onShow(new DialogXRunnable<MessageDialog>() {
+            @Override
+            public void run(MessageDialog dialog) {
+                //MessageDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<MessageDialog>() {
+            @Override
+            public void run(MessageDialog dialog) {
+                //MessageDialog dismiss!
+            }
+        })
+        .show();
+```
+
 ## Custom Layout
 
 To include a custom layout in the dialog, first prepare your custom layout file, then build using the following method:
