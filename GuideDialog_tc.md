@@ -248,6 +248,24 @@ new GuideDialog() {
 }
 ```
 
+你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，來處理生命週期事務，例如：
+
+```java
+GuideDialog.show(...)
+        .onShow(new DialogXRunnable<GuideDialog>() {
+            @Override
+            public void run(GuideDialog dialog) {
+                //GuideDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<GuideDialog>() {
+            @Override
+            public void run(GuideDialog dialog) {
+                //GuideDialog dismiss!
+            }
+        });
+```
+
 ## 其他額外方法
 
 ```java
