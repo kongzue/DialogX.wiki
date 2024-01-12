@@ -290,7 +290,7 @@ new BottomDialog() {
 你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，来处理生命周期事务，例如：
 
 ```java
-new BottomDialog() 
+BottomDialog.show(...) 
         .onShow(new DialogXRunnable<BottomDialog>() {
             @Override
             public void run(BottomDialog dialog) {
