@@ -128,6 +128,25 @@ new PopMenu() {
 }
 ```
 
+You can also use the methods `.onShow(DialogXRunnable)` and `.onDismiss(DialogXRunnable)` to handle lifecycle transactions, for example:
+
+```java
+PopMenu.show(...)
+        .onShow(new DialogXRunnable<PopMenu>() {
+            @Override
+            public void run(PopMenu dialog) {
+                //PopMenu show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<PopMenu>() {
+            @Override
+            public void run(PopMenu dialog) {
+                //PopMenu dismiss!
+            }
+        })
+        .show();
+```
+
 ## Custom Layout
 
 To implement a custom layout in the dialog, first prepare your custom layout file, then build using the following method:
