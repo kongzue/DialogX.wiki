@@ -291,6 +291,25 @@ new BottomDialog() {
 }
 ```
 
+You can also use the methods `.onShow(DialogXRunnable)` and `.onDismiss(DialogXRunnable)` to handle lifecycle transactions, for example:
+
+```java
+new BottomDialog() 
+        .onShow(new DialogXRunnable<BottomDialog>() {
+            @Override
+            public void run(BottomDialog dialog) {
+                //BottomDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<BottomDialog>() {
+            @Override
+            public void run(BottomDialog dialog) {
+                //BottomDialog dismiss!
+            }
+        })
+        .show();
+```
+
 ## Custom Layout
 
 BottomDialog natively supports custom layouts. You can customize the layout of the bottom dialog using the following code:
