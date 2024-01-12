@@ -186,6 +186,25 @@ new MessageDialog() {
 }
 ```
 
+你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，来处理生命周期事务，例如：
+
+```java
+MessageDialog.show("title", "content", "ok")
+        .onShow(new DialogXRunnable<MessageDialog>() {
+            @Override
+            public void run(MessageDialog dialog) {
+                //MessageDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<MessageDialog>() {
+            @Override
+            public void run(MessageDialog dialog) {
+                //MessageDialog dismiss!
+            }
+        })
+        .show();
+```
+
 ## 自定义布局
 
 要实现在对话框中加入自定义布局，请先准备好自定义布局文件，然后使用以下方法构建：
