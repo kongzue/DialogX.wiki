@@ -100,6 +100,24 @@ TipDialog.show("Success!", WaitDialog.TYPE.SUCCESS)
 });
 ```
 
+你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，來處理生命週期事務，例如：
+
+```java
+WaitDialog.show("please wait...")
+        .onShow(new DialogXRunnable<WaitDialog>() {
+            @Override
+            public void run(WaitDialog dialog) {
+                //WaitDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<WaitDialog>() {
+            @Override
+            public void run(WaitDialog dialog) {
+                //WaitDialog dismiss!
+            }
+        });
+```
+
 WaitDialog/TipDialog 也支持 Lifecycle，你可以使用 `.getLifecycle()` 獲取 Lifecycle 對象。
 
 ## 返回按鍵監聽
