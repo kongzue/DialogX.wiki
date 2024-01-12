@@ -61,6 +61,24 @@ new FullScreenDialog() {
 }
 ```
 
+你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，来处理生命周期事务，例如：
+
+```java
+FullScreenDialog.show(...)
+        .onShow(new DialogXRunnable<FullScreenDialog>() {
+            @Override
+            public void run(FullScreenDialog dialog) {
+                //FullScreenDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<FullScreenDialog>() {
+            @Override
+            public void run(FullScreenDialog dialog) {
+                //FullScreenDialog dismiss!
+            }
+        });
+```
+
 ## 其他额外方法
 
 ```java
