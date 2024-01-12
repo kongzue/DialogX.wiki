@@ -209,8 +209,7 @@ PopTip.show(...)
             public void run(PopTip dialog) {
                 //PopTip dismiss!
             }
-        })
-        .show();
+        });
 ```
 
 ## 自定义布局
