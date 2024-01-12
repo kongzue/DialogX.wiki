@@ -250,6 +250,24 @@ new GuideDialog() {
 }
 ```
 
+You can also use the methods `.onShow(DialogXRunnable)` and `.onDismiss(DialogXRunnable)` to handle lifecycle transactions, for example:
+
+```java
+GuideDialog.show(...)
+        .onShow(new DialogXRunnable<GuideDialog>() {
+            @Override
+            public void run(GuideDialog dialog) {
+                //GuideDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<GuideDialog>() {
+            @Override
+            public void run(GuideDialog dialog) {
+                //GuideDialog dismiss!
+            }
+        });
+```
+
 ## Additional Methods
 
 ```java
