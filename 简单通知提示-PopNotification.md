@@ -173,8 +173,7 @@ PopNotification.show(...)
             public void run(PopNotification dialog) {
                 //PopNotification dismiss!
             }
-        })
-        .show();
+        });
 ```
 
 ## 自定义布局
