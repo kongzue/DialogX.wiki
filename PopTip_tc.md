@@ -194,6 +194,25 @@ new PopTip() {
 }
 ```
 
+你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，來處理生命週期事務，例如：
+
+```java
+PopTip.show(...)
+        .onShow(new DialogXRunnable<PopTip>() {
+            @Override
+            public void run(PopTip dialog) {
+                //PopTip show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<PopTip>() {
+            @Override
+            public void run(PopTip dialog) {
+                //PopTip dismiss!
+            }
+        })
+        .show();
+```
+
 ## 自訂布局
 
 要實現在對話框中加入自訂布局，請先準備好自訂布局文件，然後使用以下方法構建：
