@@ -287,6 +287,25 @@ new BottomDialog() {
 }
 ```
 
+你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，来处理生命周期事务，例如：
+
+```java
+new BottomDialog() 
+        .onShow(new DialogXRunnable<WaitDialog>() {
+            @Override
+            public void run(WaitDialog dialog) {
+                //WaitDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<WaitDialog>() {
+            @Override
+            public void run(WaitDialog dialog) {
+                //WaitDialog dismiss!
+            }
+        })
+        .show();
+```
+
 ## 自定义布局
 
 BottomDialog 原生参数支持自定义布局，你可以通过如下代码自定义底部对话框布局：
