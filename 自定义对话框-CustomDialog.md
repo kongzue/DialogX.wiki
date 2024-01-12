@@ -191,6 +191,24 @@ new CustomDialog() {
 }
 ```
 
+你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，来处理生命周期事务，例如：
+
+```java
+CustomDialog.show(...)
+        .onShow(new DialogXRunnable<CustomDialog>() {
+            @Override
+            public void run(CustomDialog dialog) {
+                //CustomDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<CustomDialog>() {
+            @Override
+            public void run(CustomDialog dialog) {
+                //CustomDialog dismiss!
+            }
+        });
+```
+
 ## 其他额外方法
 
 ```java
