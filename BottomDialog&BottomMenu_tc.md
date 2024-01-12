@@ -290,7 +290,7 @@ new BottomDialog() {
 你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，來處理生命週期事務，例如：
 
 ```java
-new BottomDialog() 
+BottomDialog.show(...)
         .onShow(new DialogXRunnable<BottomDialog>() {
             @Override
             public void run(BottomDialog dialog) {
@@ -302,8 +302,7 @@ new BottomDialog()
             public void run(BottomDialog dialog) {
                 //BottomDialog dismiss!
             }
-        })
-        .show();
+        });
 ```
 
 ## 自訂布局
