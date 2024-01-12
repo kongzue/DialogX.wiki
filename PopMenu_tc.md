@@ -143,8 +143,7 @@ PopMenu.show(...)
             public void run(PopMenu dialog) {
                 //PopMenu dismiss!
             }
-        })
-        .show();
+        });
 ```
 
 ## 自訂布局
