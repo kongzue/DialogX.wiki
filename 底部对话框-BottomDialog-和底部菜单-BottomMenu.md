@@ -291,16 +291,16 @@ new BottomDialog() {
 
 ```java
 new BottomDialog() 
-        .onShow(new DialogXRunnable<WaitDialog>() {
+        .onShow(new DialogXRunnable<BottomDialog>() {
             @Override
-            public void run(WaitDialog dialog) {
-                //WaitDialog show!
+            public void run(BottomDialog dialog) {
+                //BottomDialog show!
             }
         })
-        .onDismiss(new DialogXRunnable<WaitDialog>() {
+        .onDismiss(new DialogXRunnable<BottomDialog>() {
             @Override
-            public void run(WaitDialog dialog) {
-                //WaitDialog dismiss!
+            public void run(BottomDialog dialog) {
+                //BottomDialog dismiss!
             }
         })
         .show();
