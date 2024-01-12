@@ -193,6 +193,24 @@ new CustomDialog() {
 }
 ```
 
+You can also use the methods `.onShow(DialogXRunnable)` and `.onDismiss(DialogXRunnable)` to handle lifecycle transactions, for example:
+
+```java
+CustomDialog.show(...)
+        .onShow(new DialogXRunnable<CustomDialog>() {
+            @Override
+            public void run(CustomDialog dialog) {
+                //CustomDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<CustomDialog>() {
+            @Override
+            public void run(CustomDialog dialog) {
+                //CustomDialog dismiss!
+            }
+        });
+```
+
 ## Additional Methods
 
 ```java
