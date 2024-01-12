@@ -61,6 +61,24 @@ new FullScreenDialog() {
 }
 ```
 
+You can also use the methods `.onShow(DialogXRunnable)` and `.onDismiss(DialogXRunnable)` to handle lifecycle transactions, for example:
+
+```java
+FullScreenDialog.show(...)
+        .onShow(new DialogXRunnable<FullScreenDialog>() {
+            @Override
+            public void run(FullScreenDialog dialog) {
+                //FullScreenDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<FullScreenDialog>() {
+            @Override
+            public void run(FullScreenDialog dialog) {
+                //FullScreenDialog dismiss!
+            }
+        });
+```
+
 ## Additional Methods
 
 ```java
