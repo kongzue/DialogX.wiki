@@ -102,6 +102,22 @@ TipDialog.show("Success!", WaitDialog.TYPE.SUCCESS)
 
 WaitDialog/TipDialog 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
+```java
+WaitDialog.show("please wait...")
+        .onShow(new DialogXRunnable<WaitDialog>() {
+            @Override
+            public void run(WaitDialog dialog) {
+                //WaitDialog show!
+            }
+        })
+        .onDismiss(new DialogXRunnable<WaitDialog>() {
+            @Override
+            public void run(WaitDialog dialog) {
+                //WaitDialog dismiss!
+            }
+        });
+```
+
 ## 返回按键监听
 
 等待框 WaitDialog 和提示框 TipDialog 可以通过设置 `.setDialogLifecycleCallback(...)` 设置当用户按下系统返回键时的事件处理：
