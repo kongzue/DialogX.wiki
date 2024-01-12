@@ -211,8 +211,7 @@ PopTip.show(...)
             public void run(PopTip dialog) {
                 //PopTip dismiss!
             }
-        })
-        .show();
+        });
 ```
 
 ## Custom Layout
