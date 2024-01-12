@@ -302,8 +302,7 @@ BottomDialog.show(...)
             public void run(BottomDialog dialog) {
                 //BottomDialog dismiss!
             }
-        })
-        .show();
+        });
 ```
 
 ## 自定义布局
