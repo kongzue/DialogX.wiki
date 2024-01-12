@@ -175,8 +175,7 @@ PopNotification.show(...)
             public void run(PopNotification dialog) {
                 //PopNotification dismiss!
             }
-        })
-        .show();
+        });
 ```
 
 ## Custom Layout
