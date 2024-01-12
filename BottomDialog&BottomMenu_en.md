@@ -294,7 +294,7 @@ new BottomDialog() {
 You can also use the methods `.onShow(DialogXRunnable)` and `.onDismiss(DialogXRunnable)` to handle lifecycle transactions, for example:
 
 ```java
-new BottomDialog() 
+BottomDialog.show(...) 
         .onShow(new DialogXRunnable<BottomDialog>() {
             @Override
             public void run(BottomDialog dialog) {
@@ -306,8 +306,7 @@ new BottomDialog()
             public void run(BottomDialog dialog) {
                 //BottomDialog dismiss!
             }
-        })
-        .show();
+        });
 ```
 
 ## Custom Layout
