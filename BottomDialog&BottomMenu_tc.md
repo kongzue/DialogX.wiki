@@ -1,27 +1,27 @@
 🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/BottomDialog&BottomMenu_en) | [简体中文文档](https://github.com/kongzue/DialogX/wiki/%E5%BA%95%E9%83%A8%E5%AF%B9%E8%AF%9D%E6%A1%86-BottomDialog-%E5%92%8C%E5%BA%95%E9%83%A8%E8%8F%9C%E5%8D%95-BottomMenu)
 
-# 🧾底部對話框 BottomDialog 和底部選單 BottomMenu
+# 🧾底部對話框 BottomDialog 和底部菜單 BottomMenu
 
-![底部對話框 BottomDialog 和底部選單 BottomMenu](https://github.com/kongzue/DialogX/raw/master/readme/bottomdialog.png)
+![底部對話框 BottomDialog 和底部菜單 BottomMenu](https://github.com/kongzue/DialogX/raw/master/readme/bottomdialog.png)
 
-底部對話框 BottomDialog 提供從底部彈出顯示的對話框樣式，可設置標題、提示文本和自訂布局，使用 Material 主題時還會提供向下滑動關閉和向上滑動展開的功能。
+底部對話框 BottomDialog 提供從底部彈出顯示的對話框樣式，可設置標題、提示文本和自定義佈局，使用 Material 主題時還會提供向下滑動關閉和向上滑動展開的功能。
 
-底部選單 BottomMenu 則是底部對話框 BottomDialog 的擴展組件，在底部對話框的基礎上額外提供了菜單功能，菜單可設置菜單內容/菜單圖示/單選功能，在不同的主題下還可以提供“取消”關閉按鈕（註：因 Material 直接可以下滑關閉因此 Material 主題不提供額外的“取消”關閉按鈕）
+底部菜單 BottomMenu 則是底部對話框 BottomDialog 的擴展組件，在底部對話框的基礎上額外提供了菜單功能，菜單可設置菜單內容/菜單圖標/單選功能，在不同的主題下還可以提供“取消”關閉按鈕（註：因 Material 直接可以下滑關閉因此 Material 主題不提供額外的“取消”關閉按鈕）
 
 ## 顯示一個簡單底部對話框
 
 使用以下代碼顯示一個對話框：
 
 ```java
-BottomDialog.show("標題", "這裡是對話框內容。");
+BottomDialog.show("標題", "這裏是對話框內容。");
 ```
 
-請注意，Material 主題的底部對話框預設是透過下滑操作來進行關閉的，不同主題處理邏輯可能不同，例如在iOS主題中，則是提供“取消”按鈕來進行關閉。
+請注意，Material 主題的底部對話框默認是通過下滑操作來進行關閉的，不同主題處理邏輯可能不同，例如在iOS主題中，則是提供“取消”按鈕來進行關閉。
 
 在其他主題中你可以通過`.setCancelButton(...)`方法來設置取消按鈕的文字和事件
 
 ```java
-BottomDialog.show("標題", "這裡是對話框內容。")
+BottomDialog.show("標題", "這裏是對話框內容。")
     .setCancelButton("取消", new OnDialogButtonClickListener<BottomDialog>() {
         @Override
         public boolean onClick(BottomDialog baseDialog, View v) {
@@ -31,13 +31,13 @@ BottomDialog.show("標題", "這裡是對話框內容。")
     });
 ```
 
-## 顯示一個底部選單
+## 顯示一個底部菜單
 
-底部選單是基於底部對話框擴展實現的一個快速選擇菜單對話框，你可以通過傳入`List<String>`、`String[] menuList`、`List<CharSequence> menuList`或者`CharSequence[] menuList`來快速顯示一個菜單：
+底部菜單是基於底部對話框擴展實現的一個快速選擇菜單對話框，你可以通過傳入`List<String>`、`String[] menuList`、`List<CharSequence> menuList`或者`CharSequence[] menuList`來快速顯示一個菜單：
 
 ```java
-BottomMenu.show(new String[]{"新標籤頁中打開", "稍後閱讀", "複製連結網址"})
-        .setMessage("這裡是標題")
+BottomMenu.show("新標籤頁中打開", "稍後閱讀", "複製鏈接網址")
+        .setMessage("這裏是標題")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
             @Override
             public boolean onClick(BottomMenu dialog, CharSequence text, int index) {
@@ -49,10 +49,24 @@ BottomMenu.show(new String[]{"新標籤頁中打開", "稍後閱讀", "複製連
 
 上述代碼中，`OnMenuItemClickListener`回調是菜單的點擊事件回調，其中 text 為菜單文本，index 為菜單的索引。
 
-單選菜單也可以輕鬆設置菜單圖示，我們盡可能的省去編寫 Adapter 適配器的麻煩，要設置菜單圖示可以實現一個回調`setOnIconChangeCallBack(...)`即可：
+單選菜單也可以輕鬆設置菜單圖標，我們盡可能的省去編寫 Adapter 適配器的麻煩，要設置菜單圖標可以直接指定，對於某一項菜單不需要圖標的可以直接傳入 0：
 
 ```java
-BottomMenu.show(new String[]{"添加", "查看", "編輯", "刪除"})
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
+```
+
+圖標是否根據亮暗色主題進行染色處理可通過以下方法調整：
+
+```java
+.setAutoTintIconInLightOrDarkMode(boolean)
+```
+
+#### （可選）使用回調方式設置圖標：
+
+或者使用實現一個回調`setOnIconChangeCallBack(...)`的方式：
+
+```java
+BottomMenu.show("添加", "查看", "編輯", "刪除")
         .setOnIconChangeCallBack(new OnIconChangeCallBack(true) {
             @Override
             public int getIcon(BottomMenu bottomMenu, int index, String menuText) {
@@ -78,15 +92,15 @@ BottomMenu.show(new String[]{"添加", "查看", "編輯", "刪除"})
         });
 ```
 
-上述代碼中，OnIconChangeCallBack 存在一個參數`(boolean)autoTintIconInLightOrDarkMode` 用於識別是否需要將圖示進行相應的染色，以適應亮色和暗色模式的變化，設置為 true 時代表，處於亮暗色模式下，菜單圖示會自動根據文字顏色進行染色，當使用非多彩圖示的線性/面性圖示時，建議開啟此功能。
+上述代碼中，OnIconChangeCallBack 存在一個參數`(boolean)autoTintIconInLightOrDarkMode` 用於識別是否需要將圖標進行相應的染色，以適應亮色和暗色模式的變化，設置為 true 時代表，處於亮暗色模式下，菜單圖標會自動根據文字顏色進行染色，當使用非多彩圖標的線性/面性圖標時，建議開啟此功能。
 
-另外，底部選單也提供單選功能，你可以設置一個已選擇的 index 索引，那麼在 BottomMenu 顯示時，相應位置的菜單會被選中，不同主題的選擇效果略有不同。
+另外，底部菜單也提供單選功能，你可以設置一個已選擇的 index 索引，那麼在 BottomMenu 顯示時，相應位置的菜單會被選中，不同主題的選擇效果略有不同。
 
 ```java
 private int selectMenuIndex;
 
-BottomMenu.show(new String[]{"拒絕", "詢問", "始終允許", "僅在使用中允許"})
-        .setMessage("這裡是權限確認的文本說明，這是一個單選的示範菜單")
+BottomMenu.show("拒絕", "詢問", "始終允許", "僅在使用中允許")
+        .setMessage("這裏是權限確認的文本說明，這是一個單選的演示菜單")
         .setTitle("獲得權限標題")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
             @Override
@@ -104,7 +118,7 @@ BottomMenu.show(new String[]{"拒絕", "詢問", "始終允許", "僅在使用�
 
 ## 單選菜單
 
-如果你需要選中菜單但不立即關閉對話框，而是保持選中狀態，等待用戶確認或取消操作再進行處理，那麼此時可以通過單選狀態回調 `OnMenuItemSelectListener#onOneItemSelect` 來實現對菜單即時選中狀態的監聽：
+如果你需要選中菜單但不立即關閉對話框，而是保持選中狀態，等待用戶確認或取消操作再進行處理，那麼此時可以通過單選狀態回調 `OnMenuItemSelectListener#onOneItemSelect` 來實現對菜單實時選中狀態的監聽：
 
 ```java
 .setOnMenuItemClickListener(new OnMenuItemSelectListener<BottomMenu>() {
@@ -124,7 +138,7 @@ BottomMenu.show(new String[]{"拒絕", "詢問", "始終允許", "僅在使用�
 
 ## 多選菜單
 
-要開啟多選菜單，你可以通過以下代碼實現，使用多選菜單狀態回調即時獲取選中項：
+要開啟多選菜單，你可以通過以下代碼實現，使用多選菜單狀態回調實時獲取選中項：
 
 ```java
 .setOnMenuItemClickListener(new OnMenuItemSelectListener<BottomMenu>() {
@@ -233,7 +247,7 @@ BUTTON_OTHER    //選擇了其他按鈕
 
 ## 生命週期回調
 
-想要監控對話框的生命週期，可以實現其 `.setDialogLifecycleCallback(...)` 介面，建議使用`build()`方法構建對話框：
+想要監控對話框的生命週期，可以實現其 `.setDialogLifecycleCallback(...)` 接口，建議使用`build()`方法構建對話框：
 
 ```java
 BottomMenu.build()
@@ -269,10 +283,10 @@ BottomDialog/BottomMenu 也支持 Lifecycle，你可以使用 `.getLifecycle()` 
 })
 ```
 
-你也可以透過使用 new 構建實例時，override 的生命週期事件的方式來處理生命週期事務，例如：
+你也可以通過使用 new 構建實例時，override 的生命週期事件的方式來處理生命週期事務，例如：
 
 ```java
-//複寫事件示範
+//複寫事件演示
 new BottomDialog() {
     @Override
     public void onShow(BottomDialog dialog) {
@@ -290,7 +304,7 @@ new BottomDialog() {
 你也可以使用方法 `.onShow(DialogXRunnable)` 和 `.onDismiss(DialogXRunnable)`，來處理生命週期事務，例如：
 
 ```java
-BottomDialog.show(...)
+BottomDialog.show(...) 
         .onShow(new DialogXRunnable<BottomDialog>() {
             @Override
             public void run(BottomDialog dialog) {
@@ -305,12 +319,12 @@ BottomDialog.show(...)
         });
 ```
 
-## 自訂布局
+## 自定義佈局
 
-BottomDialog 原生參數支持自訂布局，你可以通過如下代碼自訂底部對話框布局：
+BottomDialog 原生參數支持自定義佈局，你可以通過如下代碼自定義底部對話框佈局：
 
 ```java
-BottomDialog.show("標題", "這裡是對話框內容。\n底部對話框也支持自訂布局擴展使用方式。",
+BottomDialog.show("標題", "這裏是對話框內容。\n底部對話框也支持自定義佈局擴展使用方式。",
         new OnBindView<BottomDialog>(R.layout.layout_custom_view) {
             @Override
             public void onBind(BottomDialog dialog, View v) {
@@ -319,10 +333,10 @@ BottomDialog.show("標題", "這裡是對話框內容。\n底部對話框也支�
         });
 ```
 
-BottomMenu 菜單需要使用如下代碼加入自訂布局：
+BottomMenu 菜單需要使用如下代碼加入自定義佈局：
 
 ```java
-BottomMenu.show(new String[]{"新標籤頁中打開", "稍後閱讀", "複製連結網址"})
+BottomMenu.show("新標籤頁中打開", "稍後閱讀", "複製鏈接網址")
         .setMessage("菜單標題")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
             @Override
@@ -339,11 +353,20 @@ BottomMenu.show(new String[]{"新標籤頁中打開", "稍後閱讀", "複製連
         });
 ```
 
-回調參數中，`v` 為您給定的布局文件的實例化組件，您可以通過 `v.findViewById(resId)`來實例化其他子布局組件，並在 `onBind` 方法中設置其功能和事件回調。
+回調參數中，`v` 為您給定的佈局文件的實例化組件，您可以通過 `v.findViewById(resId)`來實例化其他子佈局組件，並在 `onBind` 方法中設置其功能和事件回調。
 
 ## 其他額外方法
 
 ```java
+//設置菜單項目（無級）
+.setMenus("添加", "編輯", "刪除", "分享"...);
+
+//設置圖標（無級）
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
+  
+//設置菜單項目（列表或集合）
+.setMenuList(list);
+
 //強制重新刷新界面
 .refreshUI();
 
@@ -365,10 +388,10 @@ BottomMenu.show(new String[]{"新標籤頁中打開", "稍後閱讀", "複製連
 //設置返回按鍵回調
 .setOnBackPressedListener(OnBackPressedListener);
 
-//獲取對話框實例化對象，您可以透過此方法更深度的訂製Dialog的功能
+//獲取對話框實例化對象，您可以通過此方法更深度的訂製Dialog的功能
 .getDialogImpl()
 
-//獲取自訂布局實例
+//獲取自定義佈局實例
 .getCustomView()
     
 //設置背景顏色，強行對對話框背景進行染色，請注意參數為int類型的顏色值而非R.color的索引
@@ -407,9 +430,9 @@ bottomDialog.setMaskColor(colorInt);
 
 ### TextInfo
 
-TextInfo 用於儲存基礎文本樣式設置，其包含一系列屬性和響應的 get/set 方法，例如方法解釋如下：
+TextInfo 用於存儲基礎文本樣式設置，其包含一系列屬性和響應的 get/set 方法，例如方法解釋如下：
 
-| 屬性      | 解釋                                                         | 預設值 |
+| 屬性      | 解釋                                                         | 默認值 |
 | --------- | ------------------------------------------------------------ | ------ |
 | fontSize  | 字號大小，值為-1時使用默認樣式，單位：dp                     | -1     |
 | gravity   | 對齊方式，值為-1時使用默認樣式，取值可使用`Gravity.CENTER`等對齊方式 | -1     |
@@ -420,14 +443,14 @@ TextInfo 用於儲存基礎文本樣式設置，其包含一系列屬性和響�
 
 ## 關於“滑動提示條”
 
-在使用 Material 主題風格且底部對話框，預設是可滑動關閉的，且當 `cancelable` 值為 true 時，會在對話框頂部顯示一個 “滑動提示條”，若依據您的需求需要隱藏其顯示，可透過以下方式關閉：
+在使用 Material 主題風格且底部對話框，默認是可滑動關閉的，且當 `cancelable` 值為 true 時，會在對話框頂部顯示一個 “滑動提示條”，若依據您的需求需要隱藏其顯示，可通過以下方式關閉：
 
 ### 方式一，針對單次有效的方案
 
-借助 DialogX 暴露內部元素的特性，刪除 tab 布局。
+借助 DialogX 暴露內部元素的特性，刪除 tab 佈局。
 
 ```java
-BottomDialog.show("標題", "這裡是對話框內容。\n底部對話框也支持自訂布局擴展使用方式。",
+BottomDialog.show("標題", "這裏是對話框內容。\n底部對話框也支持自定義佈局擴展使用方式。",
         new OnBindView<BottomDialog>(R.layout.layout_custom_view) {
             @Override
             public void onBind(BottomDialog dialog, View v) {
@@ -439,11 +462,11 @@ BottomDialog.show("標題", "這裡是對話框內容。\n底部對話框也支�
         });
 ```
 
-### 方式二，重寫布局
+### 方式二，重寫佈局
 
-手動創建一個 `layout_dialogx_bottom_material` 的布局（暗色對應 `layout_dialogx_bottom_material_dark`），內容請參考 [layout_dialogx_bottom_material.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material.xml)（暗色對應 [layout_dialogx_bottom_material_dark.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material_dark.xml)）
+手動創建一個 `layout_dialogx_bottom_material` 的佈局（暗色對應 `layout_dialogx_bottom_material_dark`），內容請參考 [layout_dialogx_bottom_material.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material.xml)（暗色對應 [layout_dialogx_bottom_material_dark.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material_dark.xml)）
 
-修改刪除其中 `<ImageView id="@+id/img_tab">` 的布局：
+修改刪除其中 `<ImageView id="@+id/img_tab">` 的佈局：
 
 ```xml
 <ImageView
@@ -470,4 +493,3 @@ BottomDialog.build()
         .setOkButton("OK")
         .show();
 ```
-
