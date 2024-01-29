@@ -36,7 +36,7 @@ BottomDialog.show("标题", "这里是对话框内容。")
 底部菜单是基于底部对话框扩展实现的一个快速选择菜单对话框，你可以通过传入`List<String>`、`String[] menuList`、`List<CharSequence> menuList`或者`CharSequence[] menuList`来快速显示一个菜单：
 
 ```java
-BottomMenu.show(new String[]{"新标签页中打开", "稍后阅读", "复制链接网址"})
+BottomMenu.show("新标签页中打开", "稍后阅读", "复制链接网址")
         .setMessage("这里是标题")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
             @Override
@@ -49,10 +49,24 @@ BottomMenu.show(new String[]{"新标签页中打开", "稍后阅读", "复制链
 
 上述代码中，`OnMenuItemClickListener`回调是菜单的点击事件回调，其中 text 为菜单文本，index 为菜单的索引。
 
-单选菜单也可以轻松设置菜单图标，我们尽可能的省去编写 Adapter 适配器的麻烦，要设置菜单图标可以实现一个回调`setOnIconChangeCallBack(...)`即可：
+单选菜单也可以轻松设置菜单图标，我们尽可能的省去编写 Adapter 适配器的麻烦，要设置菜单图标可以直接指定，对于某一项菜单不需要图标的可以直接传入 0：
 
 ```java
-BottomMenu.show(new String[]{"添加", "查看", "编辑", "删除"})
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
+```
+
+图标是否根据亮暗色主题进行染色处理可通过以下方法调整：
+
+```java
+.setAutoTintIconInLightOrDarkMode(boolean)
+```
+
+#### （可选）使用回调方式设置图标：
+
+或者使用实现一个回调`setOnIconChangeCallBack(...)`的方式：
+
+```java
+BottomMenu.show("添加", "查看", "编辑", "删除")
         .setOnIconChangeCallBack(new OnIconChangeCallBack(true) {
             @Override
             public int getIcon(BottomMenu bottomMenu, int index, String menuText) {
@@ -85,7 +99,7 @@ BottomMenu.show(new String[]{"添加", "查看", "编辑", "删除"})
 ```java
 private int selectMenuIndex;
 
-BottomMenu.show(new String[]{"拒绝", "询问", "始终允许", "仅在使用中允许"})
+BottomMenu.show("拒绝", "询问", "始终允许", "仅在使用中允许")
         .setMessage("这里是权限确认的文本说明，这是一个单选的演示菜单")
         .setTitle("获得权限标题")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
@@ -322,7 +336,7 @@ BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支�
 BottomMenu 菜单需要使用如下代码加入自定义布局：
 
 ```java
-BottomMenu.show(new String[]{"新标签页中打开", "稍后阅读", "复制链接网址"})
+BottomMenu.show("新标签页中打开", "稍后阅读", "复制链接网址")
         .setMessage("菜单标题")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
             @Override
@@ -344,6 +358,15 @@ BottomMenu.show(new String[]{"新标签页中打开", "稍后阅读", "复制链
 ## 其他额外方法
 
 ```java
+//设置菜单项目（无级）
+.setMenus("添加", "编辑", "删除", "分享"...);
+
+//设置图标（无级）
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
+  
+//设置菜单项目（列表或集合）
+.setMenuList(list);
+
 //强制重新刷新界面
 .refreshUI();
 
