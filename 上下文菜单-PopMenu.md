@@ -15,15 +15,28 @@
 #### 使用以下代码显示一个 PopMenu
 
 ```java
-PopMenu.show(new String[]{"添加", "编辑", "删除", "分享"});
+PopMenu.show("添加", "编辑", "删除", "分享");
 ```
 
 也可以使用 `List<CharSequence>` 来设置菜单内容。
 
 #### 为 PopMenu 设置图标
 
+要设置菜单图标可以直接指定，对于某一项菜单不需要图标的可以直接传入 0：
+
 ```java
-PopMenu.show(new String[]{"添加", "编辑", "删除", "分享"})
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
+```
+
+图标是否根据亮暗色主题进行染色处理可通过以下方法调整：
+
+```java
+.setAutoTintIconInLightOrDarkMode(boolean)
+```
+
+#### （可选）使用回调方式设置图标：
+```java
+PopMenu.show("添加", "编辑", "删除", "分享")
         .setOnIconChangeCallBack(new OnIconChangeCallBack<PopMenu>(true) {
     @Override
     public int getIcon(PopMenu dialog, int index, String menuText) {
@@ -46,7 +59,7 @@ PopMenu.show(new String[]{"添加", "编辑", "删除", "分享"})
 #### 显示一个 PopMenu，并使它依附于一个 View 展开
 
 ```java
-PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
+PopMenu.show(view, "选项1", "选项2", "选项3")
     .setOverlayBaseView(true);
 ```
 
@@ -57,7 +70,7 @@ PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
 范例代码：
 
 ```java
-PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
+PopMenu.show(view, "选项1", "选项2", "选项3")
         .setOverlayBaseView(false)
         .setAlignGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
 ```
@@ -65,7 +78,7 @@ PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
 #### 点击菜单回调
 
 ```java
-PopMenu.show(new String[]{"选项1", "选项2", "选项3"})
+PopMenu.show("选项1", "选项2", "选项3")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<PopMenu>() {
             @Override
             public boolean onClick(PopMenu dialog, CharSequence text, int index) {
@@ -182,6 +195,12 @@ PopMenu.overrideExitDuration = 1000;
 ```java
 //设置菜单内容（List<CharSequence>、String[]或CharSequence[]）
 .setMenuList(...)
+
+//设置菜单项目（无级）
+.setMenus("添加", "编辑", "删除", "分享"...);
+
+//设置图标（无级）
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
 
 //关闭对话框
 .dismiss();
