@@ -4,7 +4,7 @@
 
 ![簡單提示 PopTip](https://github.com/kongzue/DialogX/raw/master/readme/popmenu.jpg)
 
-提供一個輕量化的菜單，可以附著於一個 View 展開，或者在螢幕中央直接顯示，用於實現簡單選擇。
+提供一個輕量化的菜單，可以附着於一個 View 展開，或者在螢幕中央直接顯示，用於實現簡單選擇。
 
 也可以使用 [其他主題](https://github.com/kongzue/DialogX/wiki/%E4%BD%BF%E7%94%A8%E5%85%B6%E4%BB%96-DialogX%E4%B8%BB%E9%A2%98) 以豐富菜單的樣式：
 
@@ -15,15 +15,29 @@
 #### 使用以下代碼顯示一個 PopMenu
 
 ```java
-PopMenu.show(new String[]{"添加", "編輯", "刪除", "分享"});
+PopMenu.show("添加", "編輯", "刪除", "分享");
 ```
 
 也可以使用 `List<CharSequence>` 來設置菜單內容。
 
-#### 為 PopMenu 設置圖示
+#### 為 PopMenu 設置圖標
+
+要設置菜單圖標可以直接指定，對於某一項菜單不需要圖標的可以直接傳入 0：
 
 ```java
-PopMenu.show(new String[]{"添加", "編輯", "刪除", "分享"})
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
+```
+
+圖標是否根據亮暗色主題進行染色處理可通過以下方法調整：
+
+```java
+.setAutoTintIconInLightOrDarkMode(boolean)
+```
+
+#### （可選）使用回調方式設置圖標：
+
+```java
+PopMenu.show("添加", "編輯", "刪除", "分享")
         .setOnIconChangeCallBack(new OnIconChangeCallBack<PopMenu>(true) {
     @Override
     public int getIcon(PopMenu dialog, int index, String menuText) {
@@ -50,7 +64,7 @@ PopMenu.show(view, new String[]{"選項1", "選項2", "選項3"})
     .setOverlayBaseView(true);
 ```
 
-#### 要調整依附位置，請參考一下圖
+#### 要調整依附位置，請參考下圖
 
 ![簡單提示 PopTip](https://github.com/kongzue/DialogX/raw/master/readme/popmenu_overlay_gravity.jpg)
 
@@ -65,7 +79,7 @@ PopMenu.show(view, new String[]{"選項1", "選項2", "選項3"})
 #### 點擊菜單回調
 
 ```java
-PopMenu.show(new String[]{"選項1", "選項2", "選項3"})
+PopMenu.show("選項1", "選項2", "選項3")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<PopMenu>() {
             @Override
             public boolean onClick(PopMenu dialog, CharSequence text, int index) {
@@ -89,7 +103,7 @@ PopMenu.show(new String[]{"選項1", "選項2", "選項3"})
 
 ## 生命週期回調
 
-想要監控對話框的生命週期，可以實現其 `.setDialogLifecycleCallback(...)` 介面，建議使用`build()`方法構建對話框：
+想要監控對話框的生命週期，可以實現其 `.setDialogLifecycleCallback(...)` 接口，建議使用`build()`方法構建對話框：
 
 ```java
 PopMenu.build()
@@ -110,10 +124,10 @@ PopMenu.build()
 
 PopMenu 也支持 Lifecycle，你可以使用 `.getLifecycle()` 獲取 Lifecycle 對象。
 
-你也可以透過使用 new 構建實例時，override 的生命週期事件的方式來處理生命週期事務，例如：
+你也可以通過使用 new 構建實例時，override 的生命週期事件的方式來處理生命週期事務，例如：
 
 ```java
-//複寫事件示範
+//複寫事件演示
 new PopMenu() {
     @Override
     public void onShow(PopMenu dialog) {
@@ -146,9 +160,9 @@ PopMenu.show(...)
         });
 ```
 
-## 自訂布局
+## 自定義佈局
 
-要實現在對話框中加入自訂布局，請先準備好自訂布局文件，然後使用以下方法構建：
+要實現在對話框中加入自定義佈局，請先準備好自定義佈局文件，然後使用以下方法構建：
 
 ```java
 PopMenu.build()
@@ -162,9 +176,9 @@ PopMenu.build()
         .show();
 ```
 
-回調參數中，`v` 為您給定的布局文件的實例化組件，您可以通過 `v.findViewById(resId)`來實例化其他子布局組件，並在 `onBind` 方法中設置其功能和事件回調。
+回調參數中，`v` 為您給定的佈局文件的實例化組件，您可以通過 `v.findViewById(resId)`來實例化其他子佈局組件，並在 `onBind` 方法中設置其功能和事件回調。
 
-## 自訂進入和關閉動畫
+## 自定義進入和關閉動畫
 
 #### 對 PopMenu 全局生效的的動畫修改：
 
@@ -182,6 +196,12 @@ PopMenu.overrideExitDuration = 1000;
 ```java
 //設置菜單內容（List<CharSequence>、String[]或CharSequence[]）
 .setMenuList(...)
+
+//設置菜單項目（無級）
+.setMenus("添加", "編輯", "刪除", "分享"...);
+
+//設置圖標（無級）
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
 
 //關閉對話框
 .dismiss();
@@ -201,10 +221,10 @@ PopMenu.overrideExitDuration = 1000;
 //是否覆蓋（依附）在綁定的 View 上
 .setOverlayBaseView(boolean)
 
-//獲取對話框實例化對象，您可以透過此方法更深度的訂製Dialog的功能
+//獲取對話框實例化對象，您可以通過此方法更深度的訂製Dialog的功能
 .getDialogImpl()
 
-//獲取自訂布局實例
+//獲取自定義佈局實例
 .getCustomView()
 
 //設置對話框圓角（會裁切內容顯示）
@@ -218,9 +238,9 @@ PopMenu.overrideExitDuration = 1000;
 
 ### TextInfo
 
-TextInfo 用於儲存基礎文本樣式設置，其包含一系列屬性和響應的 get/set 方法，例如方法解釋如下：
+TextInfo 用於存儲基礎文本樣式設置，其包含一系列屬性和響應的 get/set 方法，例如方法解釋如下：
 
-| 屬性      | 解釋                                                         | 預設值 |
+| 屬性      | 解釋                                                         | 默認值 |
 | --------- | ------------------------------------------------------------ | ------ |
 | fontSize  | 字號大小，值為-1時使用默認樣式，單位：dp                     | -1     |
 | gravity   | 對齊方式，值為-1時使用默認樣式，取值可使用`Gravity.CENTER`等對齊方式 | -1     |
