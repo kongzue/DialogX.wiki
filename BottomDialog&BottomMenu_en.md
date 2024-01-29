@@ -36,7 +36,7 @@ BottomDialog.show("Title", "This is the dialog content.")
 The BottomMenu is a quick-selection menu dialog box implemented based on the BottomDialog. You can quickly display a menu by passing `List<String>`, `String[] menuList`, `List<CharSequence> menuList`, or `CharSequence[] menuList`:
 
 ```java
-BottomMenu.show(new String[]{"Open in new tab", "Read later", "Copy link address"})
+BottomMenu.show("Open in new tab", "Read later", "Copy link address")
         .setMessage("This is the title")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
             @Override
@@ -49,10 +49,24 @@ BottomMenu.show(new String[]{"Open in new tab", "Read later", "Copy link address
 
 In the code above, `OnMenuItemClickListener` is the callback for menu item clicks, where text is the menu text, and index is the menu's index.
 
-Single-choice menus can also easily set menu icons. We try to avoid the hassle of writing an Adapter, so to set menu icons, simply implement a callback `setOnIconChangeCallBack(...)`:
+Radio menu can also easily set the menu icon, we try to save as much as possible to write the Adapter adapter trouble, to set the menu icon can be specified directly, for a menu does not need the icon can be passed directly into the 0:
 
 ```java
-BottomMenu.show(new String[]{"Add", "View", "Edit", "Delete"})
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
+```
+
+Whether the icon is colored according to the light/dark color theme can be adjusted with the following method:
+
+``` java
+.setAutoTintIconInLightOrDarkMode(boolean)
+```
+
+#### (optional) Set the icon using a callback:
+
+Or use implement a callback `setOnIconChangeCallBack(...) ` way:
+
+```java
+BottomMenu.show("Add", "View", "Edit", "Delete")
         .setOnIconChangeCallBack(new OnIconChangeCallBack(true) {
             @Override
             public int getIcon(BottomMenu bottomMenu, int index, String menuText) {
@@ -85,7 +99,7 @@ Additionally, BottomMenu also provides a single-selection feature. You can set a
 ```java
 private int selectMenuIndex;
 
-BottomMenu.show(new String[]{"Reject", "Ask", "Always Allow", "Allow While Using"})
+BottomMenu.show("Reject", "Ask", "Always Allow", "Allow While Using")
         .setMessage("This is a text explanation for permission confirmation, a demonstration of a single-choice menu")
         .setTitle("Permission Title")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
@@ -348,6 +362,15 @@ In the callback parameters, `v` is the instantiated component of your given layo
 ## Additional Methods
 
 ```java
+// set menu items
+.setMenus("Add", "Edit", "Delete", "Share"...);
+
+// set icons
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...);
+  
+//Set the menu items (list or collection)
+.setMenuList(list);
+
 // Force a refresh of the interface
 .refreshUI();
 
@@ -415,12 +438,12 @@ Please note, the parameter is a ColorInt value. You can use `Color.parseColor("#
 
 TextInfo is used to store basic text style settings, including a series of properties and their respective get/set methods, explained as follows:
 
-| Property  | Explanation                                                          | Default Value |
-| --------- | -------------------------------------------------------------------- | ------------- |
-| fontSize  | Font size, -1 for default style, unit: dp                            | -1            |
+| Property  | Explanation                                                  | Default Value |
+| --------- | ------------------------------------------------------------ | ------------- |
+| fontSize  | Font size, -1 for default style, unit: dp                    | -1            |
 | gravity   | Alignment, -1 for default style, can use values like `Gravity.CENTER` | -1            |
-| fontColor | Text color, 1 for default style, can use Color.rgb(r,g,b) to get value| 1             |
-| bold      | Whether it's bold                                                    | false         |
+| fontColor | Text color, 1 for default style, can use Color.rgb(r,g,b) to get value | 1             |
+| bold      | Whether it's bold                                            | false         |
 
 Note that fontColor is a ColorInt value. You can use `Color.parseColor("#4D000000")` to set a HEX color value, or a resource `getResources().getColor(R.color.black30)` to set a color resource value. Do not directly pass in a resource ID as it might not work.
 
