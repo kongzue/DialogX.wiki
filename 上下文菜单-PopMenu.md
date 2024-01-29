@@ -35,6 +35,7 @@ PopMenu.show("添加", "编辑", "删除", "分享");
 ```
 
 #### （可选）使用回调方式设置图标：
+
 ```java
 PopMenu.show("添加", "编辑", "删除", "分享")
         .setOnIconChangeCallBack(new OnIconChangeCallBack<PopMenu>(true) {
@@ -59,7 +60,7 @@ PopMenu.show("添加", "编辑", "删除", "分享")
 #### 显示一个 PopMenu，并使它依附于一个 View 展开
 
 ```java
-PopMenu.show(view, "选项1", "选项2", "选项3")
+PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
     .setOverlayBaseView(true);
 ```
 
@@ -70,7 +71,7 @@ PopMenu.show(view, "选项1", "选项2", "选项3")
 范例代码：
 
 ```java
-PopMenu.show(view, "选项1", "选项2", "选项3")
+PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
         .setOverlayBaseView(false)
         .setAlignGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
 ```
@@ -259,4 +260,3 @@ PopMenu.build()
         .setMenuList(new String[]{"Menu 1", "Menu 2", "Menu 3"})
         .show();
 ```
-
