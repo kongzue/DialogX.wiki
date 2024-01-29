@@ -15,15 +15,29 @@ You can also use [other themes](https://github.com/kongzue/DialogX/wiki/%E4%BD%B
 #### Use the following code to display a PopMenu
 
 ```java
-PopMenu.show(new String[]{"Add", "Edit", "Delete", "Share"});
+PopMenu.show("Add", "Edit", "Delete", "Share");
 ```
 
 You can also use `List<CharSequence>` to set the menu content.
 
 #### Setting Icons for PopMenu
 
+To set a menu icon, you can specify it directly, or pass 0 if you don't want an icon for a menu item:
+
 ```java
-PopMenu.show(new String[]{"Add", "Edit", "Delete", "Share"})
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
+```
+
+Whether the icon is colored according to the light/dark color theme can be adjusted with the following method:
+
+``` java
+.setAutoTintIconInLightOrDarkMode(boolean)
+```
+
+#### (optional) Set the icon using a callback:
+
+```java
+PopMenu.show("Add", "Edit", "Delete", "Share")
         .setOnIconChangeCallBack(new OnIconChangeCallBack<PopMenu>(true) {
     @Override
     public int getIcon(PopMenu dialog, int index, String menuText) {
@@ -65,7 +79,7 @@ PopMenu.show(view, new String[]{"Option 1", "Option 2", "Option 3"})
 #### Menu Click Callback
 
 ```java
-PopMenu.show(new String[]{"Option 1", "Option 2", "Option 3"})
+PopMenu.show("Option 1", "Option 2", "Option 3")
         .setOnMenuItemClickListener(new OnMenuItemClickListener<PopMenu>() {
             @Override
             public boolean onClick(PopMenu dialog, CharSequence text, int index) {
@@ -182,6 +196,12 @@ PopMenu.overrideExitDuration = 1000;
 ```java
 // Set menu content (List<CharSequence>, String[] or CharSequence[])
 .setMenuList(...)
+
+// set menu items
+.setMenus("Add", "Edit", "Delete", "Share"...) ;)
+
+// set icons
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_edit...)
 
 // Close the dialog
 .dismiss();
