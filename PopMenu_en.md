@@ -76,6 +76,16 @@ PopMenu.show(view, new String[]{"Option 1", "Option 2", "Option 3"})
         .setAlignGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
 ```
 
+Whether the menu overrides the bound view：
+
+![OverlayBaseView](https://github.com/kongzue/DialogX/assets/10115359/aeffcf32-496e-4f11-9a7c-2fe6bd3ffd91)
+
+Example code:
+
+```java
+.setOverlayBaseView(false)
+```
+
 #### Menu Click Callback
 
 ```java
