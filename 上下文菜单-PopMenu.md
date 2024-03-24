@@ -78,7 +78,7 @@ PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
 
 菜单是否覆盖在绑定的 view 上：
 
-![OverlayBaseView](https://github.com/kongzue/DialogX/assets/10115359/cfee3afd-27ab-4225-a81a-da988f57f06a)
+![OverlayBaseView](https://github.com/kongzue/DialogX/assets/10115359/aeffcf32-496e-4f11-9a7c-2fe6bd3ffd91)
 
 范例代码：
 
