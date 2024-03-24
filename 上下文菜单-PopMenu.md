@@ -76,6 +76,16 @@ PopMenu.show(view, new String[]{"选项1", "选项2", "选项3"})
         .setAlignGravity(Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL);
 ```
 
+决定是否“覆盖”绑定的 view：
+
+![OverlayBaseView](https://github.com/kongzue/DialogX/assets/10115359/cfee3afd-27ab-4225-a81a-da988f57f06a)
+
+范例代码：
+
+```java
+.setOverlayBaseView(false)
+```
+
 #### 点击菜单回调
 
 ```java
