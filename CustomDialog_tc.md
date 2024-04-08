@@ -238,4 +238,7 @@ CustomDialog.show(...)
 
 //是否處於顯示狀態
 .isShow()
+
+//使觸摸穿透遮罩層
+.setBkgInterceptTouch(false)
 ```
