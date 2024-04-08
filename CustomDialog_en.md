@@ -240,4 +240,7 @@ CustomDialog.show(...)
 
 // Check if it is currently showing
 .isShow()
+
+// Make the touch penetrate the mask
+.setBkgInterceptTouch(false)
 ```
