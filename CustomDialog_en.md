@@ -243,4 +243,10 @@ CustomDialog.show(...)
 
 // Make the touch penetrate the mask
 .setBkgInterceptTouch(false)
+
+// Front dialog box display hierarchy
+.bringToFront()
+
+// Specify the level of dialog display
+.setThisOrderIndex(int)
 ```
