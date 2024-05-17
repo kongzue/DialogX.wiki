@@ -274,6 +274,12 @@ DialogX.onlyOnePopNotification = false;
 
 //是否处于显示状态
 .isShow()
+
+//置顶对话框
+.bringToFront()
+
+//指定对话框显示层级
+.setThisOrderIndex(int)
 ```
 
 当 `DialogX.onlyOnePopNotification` 设置为 `false` 时，可以允许 PopNotification 同时弹出多个实例，已弹出的实例会位移一段距离避开新弹出的 PopNotification 的方式显示，如下图所示。
