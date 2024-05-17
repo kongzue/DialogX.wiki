@@ -414,6 +414,12 @@ BottomMenu.show("新標籤頁中打開", "稍後閱讀", "複製鏈接網址")
 
 //是否處於顯示狀態
 .isShow()
+
+//置頂對話框
+.bringToFront()
+
+//指定對話框顯示層級
+.setThisOrderIndex(int)
 ```
 
 ## 背景遮罩
