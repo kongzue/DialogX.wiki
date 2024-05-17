@@ -242,6 +242,12 @@ PopMenu.overrideExitDuration = 1000;
 
 //是否處於顯示狀態
 .isShow()
+
+//置頂對話框
+.bringToFront()
+
+//指定對話框顯示層級
+.setThisOrderIndex(int)
 ```
 
 ## 額外組件
