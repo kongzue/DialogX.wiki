@@ -420,6 +420,12 @@ In the callback parameters, `v` is the instantiated component of your given layo
 
 // Check if it is currently displayed
 .isShow()
+
+// Front dialog box display hierarchy
+.bringToFront()
+
+// Specify the level of dialog display
+.setThisOrderIndex(int)
 ```
 
 ## Background Mask
