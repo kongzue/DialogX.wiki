@@ -414,6 +414,12 @@ BottomMenu.show("新标签页中打开", "稍后阅读", "复制链接网址")
 
 //是否处于显示状态
 .isShow()
+
+//置顶对话框
+.bringToFront()
+
+//指定对话框显示层级
+.setThisOrderIndex(int)
 ```
 
 ## 背景遮罩
