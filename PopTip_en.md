@@ -307,6 +307,12 @@ DialogX.onlyOnePopTip = false;
 
 // Check if it is currently showing
 .isShow()
+
+// Front dialog box display hierarchy
+.bringToFront()
+
+// Specify the level of dialog display
+.setThisOrderIndex(int)
 ```
 
 When `DialogX.onlyOnePopTip` is set to `false`, it allows multiple instances of PopTip to pop up simultaneously. The popped-up instances will shift a certain distance to avoid overlapping with the newly popped-up PopTip, as shown in the image below.
