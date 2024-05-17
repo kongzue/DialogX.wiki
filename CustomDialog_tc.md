@@ -241,4 +241,10 @@ CustomDialog.show(...)
 
 //使觸摸穿透遮罩層
 .setBkgInterceptTouch(false)
+
+//置頂對話框
+.bringToFront()
+
+//指定對話框顯示層級
+.setThisOrderIndex(int)
 ```
