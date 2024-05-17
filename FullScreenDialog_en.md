@@ -117,6 +117,12 @@ FullScreenDialog.show(...)
 
 // Check if it is currently showing
 .isShow()
+
+// Front dialog box display hierarchy
+.bringToFront()
+
+// Specify the level of dialog display
+.setThisOrderIndex(int)
 ```
 
 ## Background Mask
