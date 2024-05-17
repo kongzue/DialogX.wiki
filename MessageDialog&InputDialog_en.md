@@ -338,6 +338,12 @@ Please note that these three settings have different priorities: The priority of
 
 // Set placeholder text
 .setInputHintText("Hint Text")
+
+// Front dialog box display hierarchy
+.bringToFront()
+
+// Specify the level of dialog display
+.setThisOrderIndex(int)
 ```
 
 ## Background Mask
