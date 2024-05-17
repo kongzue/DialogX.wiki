@@ -212,6 +212,12 @@ Please note that these three settings have different priorities: The priority of
 
 // Check if it is currently displayed
 .isShow()
+
+// Front dialog box display hierarchy
+.bringToFront()
+
+// Specify the level of dialog display
+.setThisOrderIndex(int)
 ```
 
 TipDialog provides haptic feedback when showing tips, controlled by the following property:
