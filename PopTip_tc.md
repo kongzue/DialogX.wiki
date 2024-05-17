@@ -303,6 +303,12 @@ DialogX.onlyOnePopTip = false;
 
 //是否處於顯示狀態
 .isShow()
+
+//置頂對話框
+.bringToFront()
+
+//指定對話框顯示層級
+.setThisOrderIndex(int)
 ```
 
 當 `DialogX.onlyOnePopTip` 設置為 `false` 時，可以允許 PopTip 同時彈出多個實例，已彈出的實例會位移一段距離避開新彈出的 PopTip 的方式顯示，如下圖所示。
