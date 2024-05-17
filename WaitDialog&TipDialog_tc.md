@@ -211,6 +211,12 @@ WaitDialog.overrideExitDuration = 1000;
 
 //是否處於顯示狀態
 .isShow()
+
+//置頂對話框
+.bringToFront()
+
+//指定對話框顯示層級
+.setThisOrderIndex(int)
 ```
 
 TipDialog 在展示提示時會有振動回饋，受以下屬性控制影響：
