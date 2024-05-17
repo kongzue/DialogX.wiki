@@ -321,6 +321,12 @@ MessageDialog.overrideExitDuration = 1000;
 
 //設置占位文本
 .setInputHintText("Hint Text")
+
+//置頂對話框
+.bringToFront()
+
+//指定對話框顯示層級
+.setThisOrderIndex(int)
 ```
 
 ## 背景遮罩
