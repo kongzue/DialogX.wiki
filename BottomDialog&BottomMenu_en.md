@@ -461,7 +461,7 @@ In the Material theme style with BottomDialog by default, it is scrollable to cl
 
 Disabling the swipe down dialog to close the BottomDialog hides the sliding prompt bar.
 
-`## java
+```java
 .setAllowInterceptTouch(false)
 ```
 
