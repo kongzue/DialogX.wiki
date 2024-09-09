@@ -451,7 +451,15 @@ TextInfo 用於存儲基礎文本樣式設置，其包含一系列屬性和響�
 
 在使用 Material 主題風格且底部對話框，默認是可滑動關閉的，且當 `cancelable` 值為 true 時，會在對話框頂部顯示一個 “滑動提示條”，若依據您的需求需要隱藏其顯示，可通過以下方式關閉：
 
-### 方式一，針對單次有效的方案
+### 方法1，禁用向下滑動關閉
+
+禁用向下滑動對話框以關閉 BottomDialog 可以隱藏滑動提示條。
+
+```java
+.setAllowInterceptTouch(false)
+```
+
+### 方式2，針對單次有效的方案
 
 借助 DialogX 暴露內部元素的特性，刪除 tab 佈局。
 
@@ -468,7 +476,7 @@ BottomDialog.show("標題", "這裏是對話框內容。\n底部對話框也支�
         });
 ```
 
-### 方式二，重寫佈局
+### 方式3，重寫佈局
 
 手動創建一個 `layout_dialogx_bottom_material` 的佈局（暗色對應 `layout_dialogx_bottom_material_dark`），內容請參考 [layout_dialogx_bottom_material.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material.xml)（暗色對應 [layout_dialogx_bottom_material_dark.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material_dark.xml)）
 
