@@ -457,7 +457,15 @@ Note that fontColor is a ColorInt value. You can use `Color.parseColor("#4D00000
 
 In the Material theme style with BottomDialog by default, it is scrollable to close. When the `cancelable` value is true, a "slide indicator" will be displayed at the top of the dialog. If you need to hide it according to your needs, you can close it as follows:
 
-### Method 1, effective for a single instance
+### Method 1, Disable Swipe Down to Close
+
+Disabling the swipe down dialog to close the BottomDialog hides the sliding prompt bar.
+
+`## java
+.setAllowInterceptTouch(false)
+```
+
+### Method 2, effective for a single instance
 
 Leverage DialogX's feature of exposing internal elements to delete the tab layout.
 
@@ -474,7 +482,7 @@ BottomDialog.show("Title", "This is the dialog content.\nBottom dialog also supp
         });
 ```
 
-### Method 2, Override Layout
+### Method 3, Override Layout
 
 Manually create a `layout_dialogx_bottom_material` layout (dark mode corresponds to `layout_dialogx_bottom_material_dark`), contents refer to [layout_dialogx_bottom_material.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material.xml) (dark mode corresponds to [layout_dialogx_bottom_material_dark.xml](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/layout/layout_dialogx_bottom_material_dark.xml))
 
