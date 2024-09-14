@@ -48,6 +48,17 @@ CustomDialog.build()
     .show();
 ```
 
+If you are using ViewBinding, you can also replace it with OnBindingView to get the layout instance directly through binding:
+
+```java
+FullScreenDialog.show(new OnBindingView<FullScreenDialog, DialogSetPlanInfoBinding>() {
+            @Override
+            public void onBind(FullScreenDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## Custom Options for CustomDialog
 
 CustomDialog supports settings for dialog display from the top/bottom/center of the screen with different Align settings, accompanied by different default launch animations. For example, a dialog launched from the center of the screen uses the default message dialog animation, while top/bottom display and closure use slide-down/slide-up translation + fade animations. Custom animation effects can also be set if needed.
