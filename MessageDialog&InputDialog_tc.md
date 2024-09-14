@@ -219,6 +219,18 @@ MessageDialog.show("這裡是標題", "此對話框示範的是自訂對話框�
         });
 ```
 
+使用 ViewBinding 的話也可以更換為 OnBindingView 來實現直接通過 binding 獲取佈局實例：
+
+```java
+MessageDialog.show("這裡是標題", "此對話框示範的是自訂對話框內部布局的效果", "確定", "取消")
+        .setCustomView(new OnBindingView<MessageDialog, LayoutCustomViewBinding>() {
+            @Override
+            public void onBind(MessageDialog dialog, View view, LayoutCustomViewBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 回調參數中，`v` 為您給定的布局文件的實例化組件，您可以通過 `v.findViewById(resId)`來實例化其他子布局組件，並在 `onBind` 方法中設置其功能和事件回調。
 
 ## 自訂進入和關閉動畫
