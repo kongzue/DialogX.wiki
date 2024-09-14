@@ -23,6 +23,17 @@ FullScreenDialog.show(new OnBindView<FullScreenDialog>(R.layout.layout_full_scre
 
 全屏对话框默认支持下滑关闭手势，当对话框的 `cancelable` 被设置为 false 时下滑无法关闭。
 
+使用 ViewBinding 的话也可以更换为 OnBindingView 来实现直接通过 binding 获取布局实例：
+
+```java
+FullScreenDialog.show(new OnBindingView<FullScreenDialog, DialogSetPlanInfoBinding>() {
+            @Override
+            public void onBind(FullScreenDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## 生命周期回调
 
 想要监控对话框的生命周期，可以实现其 `.setDialogLifecycleCallback(...)` 接口，建议使用`build()`方法构建对话框：
