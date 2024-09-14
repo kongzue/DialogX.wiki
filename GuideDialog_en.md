@@ -42,6 +42,17 @@ GuideDialog.build()
         .show();
 ```
 
+If you are using ViewBinding, you can also replace it with OnBindingView to get the layout instance directly through binding:
+
+```java
+GuideDialog.show(new OnBindingView<CustomDialog, DialogSetPlanInfoBinding>() {
+            @Override
+            public void onBind(CustomDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## Specifying GuideDialog Based on a Layout
 
 To guide users based on an existing layout on the interface, bind the layout when displaying GuideDialog:
