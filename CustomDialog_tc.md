@@ -48,6 +48,17 @@ CustomDialog.build()
     .show();
 ```
 
+使用 ViewBinding 的話也可以更換為 OnBindingView 來實現直接通過 binding 獲取佈局實例：
+
+```java
+FullScreenDialog.show(new OnBindingView<FullScreenDialog, DialogSetPlanInfoBinding>() {
+            @Override
+            public void onBind(FullScreenDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## CustomDialog 的自訂選項
 
 CustomDialog 默認支持對話框從螢幕頂部/底部/中央進行顯示的設置 Align，且不同的 Align設置附帶有不同的默認啟動動畫，例如從螢幕中央啟動的對話框是採用默認消息對話框的動畫顯示的，而從螢幕頂部/底部顯示和關閉的對話框，則默認採用下滑/上滑的平移+漸變動畫顯示效果，當然，如果有需要也可以自訂動畫效果。
