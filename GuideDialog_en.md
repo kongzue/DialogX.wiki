@@ -45,9 +45,9 @@ GuideDialog.build()
 If you are using ViewBinding, you can also replace it with OnBindingView to get the layout instance directly through binding:
 
 ```java
-GuideDialog.show(new OnBindingView<CustomDialog, DialogSetPlanInfoBinding>() {
+GuideDialog.show(new OnBindingView<CustomDialog, LayoutCustomViewBinding>() {
             @Override
-            public void onBind(CustomDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+            public void onBind(CustomDialog dialog, View view, LayoutCustomViewBinding binding) {
                 //View childView = binding.childView
             }
         });
