@@ -48,6 +48,17 @@ CustomDialog.build()
     .show();
 ```
 
+使用 ViewBinding 的话也可以更换为 OnBindingView 来实现直接通过 binding 获取布局实例：
+
+```java
+CustomDialog.show(new OnBindingView<CustomDialog, DialogSetPlanInfoBinding>() {
+            @Override
+            public void onBind(CustomDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## CustomDialog 的自定义选项
 
 CustomDialog 默认支持对话框从屏幕顶部/底部/中央进行显示的设置 Align，且不同的 Align设置附带有不同的默认启动动画，例如从屏幕中央启动的对话框是采用默认消息对话框的动画显示的，而从屏幕顶部/底部显示和关闭的对话框，则默认采用下滑/上滑的平移+渐变动画显示效果，当然，如果有需要也可以自定义动画效果。
