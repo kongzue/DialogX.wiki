@@ -42,6 +42,17 @@ GuideDialog.build()
         .show();
 ```
 
+使用 ViewBinding 的话也可以更换为 OnBindingView 来实现直接通过 binding 获取布局实例：
+
+```java
+GuideDialog.show(new OnBindingView<GuideDialog, DialogSetPlanInfoBinding>() {
+            @Override
+            public void onBind(GuideDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## 指定 GuideDialog 基于一个布局显示
 
 要基于界面上已经存在的布局对用户进行引导，请在显示 GuideDialog 时绑定布局：
