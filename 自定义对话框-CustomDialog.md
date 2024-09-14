@@ -51,9 +51,9 @@ CustomDialog.build()
 使用 ViewBinding 的话也可以更换为 OnBindingView 来实现直接通过 binding 获取布局实例：
 
 ```java
-CustomDialog.show(new OnBindingView<CustomDialog, DialogSetPlanInfoBinding>() {
+CustomDialog.show(new OnBindingView<CustomDialog, LayoutCustomViewBinding>() {
             @Override
-            public void onBind(CustomDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+            public void onBind(CustomDialog dialog, View view, LayoutCustomViewBinding binding) {
                 //View childView = binding.childView
             }
         });
