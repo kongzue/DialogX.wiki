@@ -355,6 +355,18 @@ BottomMenu.show("新标签页中打开", "稍后阅读", "复制链接网址")
 
 回调参数中，`v` 为您给定的布局文件的实例化组件，您可以通过 `v.findViewById(resId)`来实例化其他子布局组件，并在 `onBind` 方法中设置其功能和事件回调。
 
+使用 ViewBinding 的話也可以更換為 OnBindingView 來實現直接通過 binding 獲取佈局實例：
+
+```java
+BottomDialog.show("标题", "这里是对话框内容。\n底部对话框也支持自定义布局扩展使用方式。",
+        new OnBindingView<BottomDialog, LayoutCustomViewBinding>() {
+            @Override
+            public void onBind(BottomDialog dialog, View view, LayoutCustomViewBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## 其他额外方法
 
 ```java
