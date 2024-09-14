@@ -26,9 +26,9 @@ FullScreenDialog.show(new OnBindView<FullScreenDialog>(R.layout.layout_full_scre
 使用 ViewBinding 的话也可以更换为 OnBindingView 来实现直接通过 binding 获取布局实例：
 
 ```java
-FullScreenDialog.show(new OnBindingView<FullScreenDialog, DialogSetPlanInfoBinding>() {
+FullScreenDialog.show(new OnBindingView<FullScreenDialog, LayoutCustomViewBinding>() {
             @Override
-            public void onBind(FullScreenDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+            public void onBind(FullScreenDialog dialog, View view, LayoutCustomViewBinding binding) {
                 //View childView = binding.childView
             }
         });
