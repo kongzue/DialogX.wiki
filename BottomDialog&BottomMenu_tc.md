@@ -355,6 +355,18 @@ BottomMenu.show("新標籤頁中打開", "稍後閱讀", "複製鏈接網址")
 
 回調參數中，`v` 為您給定的佈局文件的實例化組件，您可以通過 `v.findViewById(resId)`來實例化其他子佈局組件，並在 `onBind` 方法中設置其功能和事件回調。
 
+使用 ViewBinding 的話也可以更換為 OnBindingView 來實現直接通過 binding 獲取佈局實例：
+
+```java
+BottomDialog.show("標題", "這裏是對話框內容。\n底部對話框也支持自定義佈局擴展使用方式。",
+        new OnBindingView<BottomDialog, LayoutCustomViewBinding>() {
+            @Override
+            public void onBind(BottomDialog dialog, View view, LayoutCustomViewBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## 其他額外方法
 
 ```java
