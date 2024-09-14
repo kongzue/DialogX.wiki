@@ -51,9 +51,9 @@ CustomDialog.build()
 If you are using ViewBinding, you can also replace it with OnBindingView to get the layout instance directly through binding:
 
 ```java
-FullScreenDialog.show(new OnBindingView<FullScreenDialog, DialogSetPlanInfoBinding>() {
+FullScreenDialog.show(new OnBindingView<FullScreenDialog, LayoutCustomViewBinding>() {
             @Override
-            public void onBind(FullScreenDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+            public void onBind(FullScreenDialog dialog, View view, LayoutCustomViewBinding binding) {
                 //View childView = binding.childView
             }
         });
