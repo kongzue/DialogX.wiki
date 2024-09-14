@@ -120,14 +120,23 @@ DialogX defaults to using the View implementation mode, self-adapting to the lif
 DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW;
 ```
 
-Currently known issues in this mode:
+WindowUtil provides interfaces for additional customization of WindowManager.LayoutParams:
 
-```
-- CustomDialog cannot use TOP or BOTTOM mode, leading to non-display of dialog;
-- Some memory leak issues;
-```
+```java
+WindowUtil.windowSettings = new WindowUtil.WindowSettings() {
+    @Override
+    public WindowManager.LayoutParams overrideWindowLayoutParamsInterface(Context context, View dialogView, WindowManager.LayoutParams originWindowLayoutParams) {
+        // Handle originWindowLayoutParams...
+        return originWindowLayoutParams;
+    }
 
-Solutions for these issues have not been found yet. If you have suggestions, please submit code modifications.
+    @Override
+    public ViewGroup overrideRootView(Context context) {
+        // Customize the root layout, the dialog layout will be added to the root layout, return null means use the default FrameLayout
+        return null;
+    }
+};
+```
 
 ### DialogFragment Implementation Method
 
