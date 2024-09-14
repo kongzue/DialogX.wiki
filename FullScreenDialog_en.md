@@ -23,6 +23,17 @@ Please note, DialogX's full-screen dialog does not come with title, body content
 
 The full-screen dialog supports slide down to close by default, and cannot be closed by sliding down when `cancelable` is set to false.
 
+If you are using ViewBinding, you can also replace it with OnBindingView to get the layout instance directly through binding:
+
+```java
+FullScreenDialog.show(new OnBindingView<FullScreenDialog, DialogSetPlanInfoBinding>() {
+            @Override
+            public void onBind(FullScreenDialog dialog, View view, DialogSetPlanInfoBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## Lifecycle Callbacks
 
 To monitor the lifecycle of a dialog, you can implement the `.setDialogLifecycleCallback(...)` interface. It's recommended to use the `build()` method to construct the dialog:
