@@ -359,6 +359,18 @@ BottomMenu.show(new String[]{"Open in new tab", "Read later", "Copy link address
 
 In the callback parameters, `v` is the instantiated component of your given layout file. You can instantiate other sub-layout components through `v.findViewById(resId)` and set their functionality and event callbacks in the `onBind` method.
 
+If you are using ViewBinding, you can also replace it with OnBindingView to get the layout instance directly through binding:
+
+```java
+BottomDialog.show("Title", "Here are the contents of the dialog box. The \n bottom dialog also supports custom layout extension usage.",
+        new OnBindingView<BottomDialog, LayoutCustomViewBinding>() {
+            @Override
+            public void onBind(BottomDialog dialog, View view, LayoutCustomViewBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 ## Additional Methods
 
 ```java
