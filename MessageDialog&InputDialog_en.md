@@ -223,6 +223,20 @@ MessageDialog.show("This is the Title", "This dialog demonstrates the effect of 
 
 In the callback parameters, `v` is the instantiated component of your given layout file. You can instantiate other child layout components through `v.findViewById(resId)` and set their functionality and event callbacks in the `onBind` method.
 
+If you are using ViewBinding, you can also replace it with OnBindingView to get the layout instance directly through binding:
+
+```java
+MessageDialog.show("This is the Title", "This dialog demonstrates the effect of a custom dialog inner layout", "Confirm", "Cancel")
+        .setCustomView(new OnBindingView<MessageDialog, LayoutCustomViewBinding>() {
+            @Override
+            public void onBind(MessageDialog dialog, View view, LayoutCustomViewBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
+
+
 ## Custom Enter and Exit Animations
 
 #### To customize the animation for a single display of a dialog, use the following method:
