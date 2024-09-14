@@ -174,14 +174,23 @@ DialogX 預設使用 View 實現模式，自適應生命週期，你也可以選
 DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW;
 ```
 
-此模式下，目前已知存在如下問題：
+WindowUtil 提供了額外自訂WindowManager.LayoutParams的介面：
 
-```
-- CustomDialog無法使用TOP、BOTTOM模式，會出現對話框不顯示問題；
-- 部分引發記憶體洩漏問題；
-```
+```java
+WindowUtil.windowSettings = new WindowUtil.WindowSettings() {
+    @Override
+    public WindowManager.LayoutParams overrideWindowLayoutParamsInterface(Context context, View dialogView, WindowManager.LayoutParams originWindowLayoutParams) {
+        //處理 originWindowLayoutParams...
+        return originWindowLayoutParams;
+    }
 
-這些問題暫未找到解決辦法，如有建議可提交修改代碼。
+    @Override
+    public ViewGroup overrideRootView(Context context) {
+        //自訂根布局，對話框布局會被添加到根布局中，返回 null 代表使用默認的 FrameLayout
+        return null;
+    }
+};
+```
 
 ### DialogFragment 實現方式
 
