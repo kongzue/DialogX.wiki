@@ -219,6 +219,18 @@ MessageDialog.show("这里是标题", "此对话框演示的是自定义对话�
         });
 ```
 
+使用 ViewBinding 的话也可以更换为 OnBindingView 来实现直接通过 binding 获取布局实例：
+
+```java
+MessageDialog.show("这里是标题", "此对话框演示的是自定义对话框内部布局的效果", "确定", "取消")
+        .setCustomView(new OnBindingView<MessageDialog, LayoutCustomViewBinding>() {
+            @Override
+            public void onBind(MessageDialog dialog, View view, LayoutCustomViewBinding binding) {
+                //View childView = binding.childView
+            }
+        });
+```
+
 回调参数中，`v` 为您给定的布局文件的实例化组件，您可以通过 `v.findViewById(resId)`来实例化其他子布局组件，并在 `onBind` 方法中设置其功能和事件回调。
 
 ## 自定义进入和关闭动画
