@@ -166,6 +166,23 @@ DialogX.showDialogList(
 
 ## 實現模式（實驗性）
 
+調整 DialogX 的實現模式有兩種方法，其一是全局調整，即直接修改 DialogX 的全局配置，例如：
+
+```java
+DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW;
+```
+
+另一個方式為單次修改，僅在一個跳出視窗中生效，例如：
+
+```java
+MessageDialog.build()    //必須使用 build() 方法構建時指定 DialogImplMode 才會生效。
+        .setDialogImplMode(DialogX.IMPL_MODE.WINDOW)
+        .setTitle("Title text")
+        .setMessage("Message content")
+        .setOkButton("OK")
+        .show();
+```
+
 ### Window 實現模式
 
 DialogX 預設使用 View 實現模式，自適應生命週期，你也可以選擇 Window 的實現方案（與 AlertDialog 類似），請注意，使用 Window 實現模式是實驗性質的，且存在一定的風險和已知 bug，你可以使用以下方法啟用 Window 實現模式：
@@ -190,6 +207,12 @@ WindowUtil.windowSettings = new WindowUtil.WindowSettings() {
         return null;
     }
 };
+```
+
+此外，如果 app 具有懸浮窗權限，在 Window 模式下還可以實現全局跳出視窗，請在初始化時使用以下代碼開啟：
+
+```java
+DialogX.globalHoverWindow = true;
 ```
 
 ### DialogFragment 實現方式
