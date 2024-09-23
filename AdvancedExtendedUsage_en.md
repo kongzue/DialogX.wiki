@@ -157,7 +157,7 @@ WindowUtil.windowSettings = new WindowUtil.WindowSettings() {
 
 In addition, if the app has the hover window permission, a global popup window is also possible in Window mode, please use the following code to turn it on during initialization:
 
-``java
+```java
 DialogX.globalHoverWindow = true;
 ```
 
