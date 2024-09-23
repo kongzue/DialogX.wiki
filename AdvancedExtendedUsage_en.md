@@ -115,7 +115,7 @@ During use, you can stop the display of the subsequent queue dialogs at any time
 There are two ways to adjust the implementation mode of DialogX, one of them is global adjustment, i.e., directly modify the global configuration of DialogX, for example:
 
 ```java
-DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW; ``java.implIMPLMode= DialogX.IMPL_MODE.
+DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW;
 ```
 
 The other way is a single modification that takes effect in only one popup, e.g.:
