@@ -112,6 +112,23 @@ During use, you can stop the display of the subsequent queue dialogs at any time
 
 ## Implementation Mode (Experimental)
 
+There are two ways to adjust the implementation mode of DialogX, one of them is global adjustment, i.e., directly modify the global configuration of DialogX, for example:
+
+```java
+DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW; ``java.implIMPLMode= DialogX.IMPL_MODE.
+```
+
+The other way is a single modification that takes effect in only one popup, e.g.:
+
+```java
+MessageDialog.build() // DialogImplMode must be specified when building with the build() method for it to take effect.
+        .setDialogImplMode(DialogX.IMPL_MODE.WINDOW)
+        .setTitle(“Title text”)
+        .setMessage(“Message content”)
+        .setOkButton(“OK”)
+        .show();
+```
+
 ### Window Implementation Mode
 
 DialogX defaults to using the View implementation mode, self-adapting to the lifecycle. You can also choose the Window implementation solution (similar to AlertDialog). Note that using the Window implementation mode is experimental and has certain risks and known bugs. You can enable the Window implementation mode using:
@@ -136,6 +153,12 @@ WindowUtil.windowSettings = new WindowUtil.WindowSettings() {
         return null;
     }
 };
+```
+
+In addition, if the app has the hover window permission, a global popup window is also possible in Window mode, please use the following code to turn it on during initialization:
+
+``java
+DialogX.globalHoverWindow = true;
 ```
 
 ### DialogFragment Implementation Method
