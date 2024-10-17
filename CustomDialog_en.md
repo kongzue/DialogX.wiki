@@ -160,11 +160,11 @@ CustomDialog by default enables immersive non-safe area isolation mode, meaning 
 ```java
 CustomDialog.build()
     .setCustomView(...)
-    .setAutoUnsafePlacePadding(false)
+    . setEnableImmersiveMode(false)
     .show();
 ```
 
-Please note, `setAutoUnsafePlacePadding(Boolean)` must be set before the dialog starts, that is, using the `build()` method to construct the dialog.
+Please note, `setEnableImmersiveMode(Boolean)` must be set before the dialog starts, that is, using the `build()` method to construct the dialog.
 
 ## Lifecycle Callbacks
 
