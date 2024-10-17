@@ -158,11 +158,11 @@ CustomDialog 預設會開啟沉浸式非安全區隔離模式，也就是說，�
 ```java
 CustomDialog.build()
     .setCustomView(...)
-    .setAutoUnsafePlacePadding(false)
+    . setEnableImmersiveMode(false)
     .show();
 ```
 
-請注意，`setAutoUnsafePlacePadding(Boolean)` 必須在對話框啟動前設置，即使用`build()`方法構建對話框進行設置。
+請注意，`setEnableImmersiveMode(Boolean)` 必須在對話框啟動前設置，即使用`build()`方法構建對話框進行設置。
 
 ## 生命週期回調
 
