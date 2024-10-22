@@ -54,6 +54,12 @@ Use the following code to display a completed wait dialog:
 TipDialog.show("Success!", WaitDialog.TYPE.SUCCESS);
 ```
 
+It can even be launched directly if the global default prompt box text is set:
+
+```java
+TipDialog.showTipWithDefaultText(WaitDialog.TYPE.SUCCESS);
+```
+
 There are also warning and error states to choose from:
 
 ```java
