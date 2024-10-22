@@ -53,6 +53,12 @@ TipDialog 实际上是 WaitDialog 的代理类，WaitDialog 在启动后至关�
 TipDialog.show("Success!", WaitDialog.TYPE.SUCCESS);
 ```
 
+如果设置了全局的默认提示框文本，甚至可以直接启动：
+
+```java
+TipDialog.showTipWithDefaultText(WaitDialog.TYPE.SUCCESS);
+```
+
 另有警告框和错误框状态可选：
 
 ```java
