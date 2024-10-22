@@ -187,13 +187,13 @@ DialogX.useHaptic = true;
 DialogX.defaultMessageDialogTitleText = (CharSequence);
 
 // Default WaitDialog text
-DialogX.defaultWaitDialogWaitingText = (CharSequence); // Waiting dialog default text.
+DialogX.defaultWaitDialogWaitingText = (CharSequence); 
 
 // Default text for success TipDialog
-DialogX.defaultTipDialogSuccessText = (CharSequence);; // Error Tip dialog default text.
+DialogX.defaultTipDialogSuccessText = (CharSequence);
 
 // Default text of the error TipDialog
-DialogX.defaultTipDialogErrorText = (CharSequence); // default text of the error dialog; // default text of the warning dialog
+DialogX.defaultTipDialogErrorText = (CharSequence); 
 
 // Default text of the warning TipDialog
 DialogX.defaultTipDialogWarningText = (CharSequence);
