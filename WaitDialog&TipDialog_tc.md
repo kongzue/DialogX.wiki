@@ -15,6 +15,12 @@
 WaitDialog.show("Please Wait!");
 ```
 
+如果設置了全局的默認等待提示框文本，甚至可以直接啟動：
+
+```java
+WaitDialog.showWaitWithDefaultText();
+```
+
 WaitDialog 在顯示後會持續運行，直到彈出一個提示框 TipDialog 或者使用`.dismiss()`方法關閉它。
 
 以下是一個最簡單的例子，程序會在運行 2 秒後自動關閉 WaitDialog：
