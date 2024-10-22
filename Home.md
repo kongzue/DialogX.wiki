@@ -144,7 +144,7 @@ DialogX.cancelable = true;
 DialogX.cancelableTipDialog = false;
 
 //设置默认取消按钮文本文字，影响 BottomDialog
-DialogX.cancelButtonText = (String);
+DialogX.cancelButtonText = (CharSequence);
 
 //设置默认 PopTip 文本样式
 DialogX.popTextInfo = (TextInfo);
@@ -181,6 +181,21 @@ DialogX.enableImmersiveMode = true;
 
 //忽略左右两侧的非安全区（以处理对于部分 activity 在存在刘海屏的设备上横屏显示时，对话框左侧出现边距的问题）
 DialogX.ignoreUnsafeInsetsHorizontal = false;
+
+// 默认消息对话框标题文本
+DialogX.defaultMessageDialogTitleText = (CharSequence);
+
+// 等待提示框默认文本
+DialogX.defaultWaitDialogWaitingText = (CharSequence);
+
+// 成功提示框默认文本
+DialogX.defaultTipDialogSuccessText = (CharSequence);
+
+// 错误提示框默认文本
+DialogX.defaultTipDialogErrorText = (CharSequence);
+
+// 警告提示框默认文本
+DialogX.defaultTipDialogWarningText = (CharSequence);
 ```
 
 主题样式（DialogX.globalStyle）默认只自带 Material.style() 一种，你也可以引入其他主题，DialogX 采用模块化设计，因此你需要额外引入主题包才可以使用。
