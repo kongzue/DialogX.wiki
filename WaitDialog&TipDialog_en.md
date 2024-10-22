@@ -16,6 +16,12 @@ Use the following code to display a wait dialog:
 WaitDialog.show("Please Wait!");
 ```
 
+It can even be launched directly if the global default wait prompt box text is set:
+
+```java
+WaitDialog.showWaitWithDefaultText();
+```
+
 WaitDialog will continue to run after display until a TipDialog pops up or it is closed using the `.dismiss()` method.
 
 Here's a simple example where the program automatically closes the WaitDialog after 2 seconds:
