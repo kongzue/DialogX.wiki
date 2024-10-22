@@ -145,7 +145,7 @@ DialogX.cancelable = true;
 DialogX.cancelableTipDialog = false;
 
 // Set the default text for the cancel button, affecting BottomDialog
-DialogX.cancelButtonText = (String);
+DialogX.cancelButtonText = (CharSequence);
 
 // Set the default text style for PopTip
 DialogX.popTextInfo = (TextInfo);
@@ -182,6 +182,21 @@ DialogX.autoRunOnUIThread = true;
 
 // Use haptic feedback (affects WaitDialog, TipDialog)
 DialogX.useHaptic = true;
+
+// Default message dialog title text
+DialogX.defaultMessageDialogTitleText = (CharSequence);
+
+// Default WaitDialog text
+DialogX.defaultWaitDialogWaitingText = (CharSequence); // Waiting dialog default text.
+
+// Default text for success TipDialog
+DialogX.defaultTipDialogSuccessText = (CharSequence);; // Error Tip dialog default text.
+
+// Default text of the error TipDialog
+DialogX.defaultTipDialogErrorText = (CharSequence); // default text of the error dialog; // default text of the warning dialog
+
+// Default text of the warning TipDialog
+DialogX.defaultTipDialogWarningText = (CharSequence);
 ```
 
 The theme style (DialogX.globalStyle) by default only comes with Material.style(). You can also import other themes. DialogX adopts a modular design, so you need to additionally import the theme package to use it.
