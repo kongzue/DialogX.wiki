@@ -1,6 +1,6 @@
 🌐 View [简体中文文档](https://github.com/kongzue/DialogX/wiki/%E5%9F%BA%E7%A1%80%E5%AF%B9%E8%AF%9D%E6%A1%86-MessageDialog-%E5%92%8C-%E8%BE%93%E5%85%A5%E5%AF%B9%E8%AF%9D%E6%A1%86-InputDialog) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/MessageDialog&InputDialog_tc)
 
-# 💬 Basic Dialogs: MessageDialog and InputDialog
+# 💬 Basic Dialogs: MessageDialog InputDialog and MessageMenu
 
 ![Basic Dialogs: MessageDialog and InputDialog](https://github.com/kongzue/DialogX/raw/master/readme/messagedialog.png)
 
@@ -293,6 +293,84 @@ MessageDialog.overrideExitDuration = 1000;
 You can also completely customize the default animation effects of the global dialog boxes by referring to the custom theme interface. For details, please consult [《Custom DialogX Themes》](https://github.com/kongzue/DialogX/wiki/%E8%87%AA%E5%AE%9A%E4%B9%89-DialogX-%E4%B8%BB%E9%A2%98)
 
 Please note that these three settings have different priorities: The priority of modifications to animations for a single dialog display ＞ Global modifications for MessageDialog, InputDialog animations ＞ Custom theme modifications.
+
+## Menu Dialog (MessageMenu)
+
+`MessageMenu` is a subclass of `MessageDialog`, and its methods are consistent with those of `MessageDialog`. Similar to `BottomMenu`, it adds vertical menu functionality.
+
+To create a simple menu dialog:
+
+```java
+private String[] singleSelectMenuText = new String[]{"Deny", "Ask", "Always Allow", "Allow Only While Using"};
+
+MessageMenu.show(singleSelectMenuText)
+  .setMessage("This is the text description for permission confirmation, it's a demo menu.")
+  .setTitle("Permission Title")
+  .setCancelButton("Confirm");
+```
+
+You can also set up the menu items using the following methods:
+
+```java
+// Set menu items (flat)
+.setMenus("Add", "Edit", "Delete", "Share"...)
+
+.setMenuList(new String[]{"Add", "Edit", "Delete", "Share"})
+
+.setMenuList(List<CharSequence>)
+```
+
+Setting a menu callback:
+
+```java
+.setOnMenuItemClickListener(new OnMenuItemSelectListener<MessageMenu>() {
+    @Override
+    public void onOneItemSelect(MessageMenu dialog, CharSequence text, int index, boolean select) {
+        selectMenuIndex = index;
+    }
+})
+```
+
+### Setting Icons for the Menu
+
+```java
+// Directly specify icons through resources
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_delete, R.mipmap.img_dialogx_demo_edit)
+
+// Set icons through a callback
+.setOnIconChangeCallBack(new OnIconChangeCallBack<MessageMenu>(true) { // The parameter indicates whether to tint icons based on light/dark mode
+    @Override
+    public int getIcon(MessageMenu messageMenu, int index, String menuText) {
+        switch (menuText) {
+            case "Add":
+                return R.mipmap.img_dialogx_demo_add;
+            case "View":
+                return R.mipmap.img_dialogx_demo_view;
+            case "Edit":
+                return R.mipmap.img_dialogx_demo_edit;
+            case "Delete":
+                return R.mipmap.img_dialogx_demo_delete;
+        }
+        return 0; // Return 0 means no icon will be shown
+    }
+})
+
+// Asynchronously load icon resources from the network
+.setOnIconChangeCallBack(new MenuIconAdapter<MessageMenu>(false) { // The parameter indicates whether to tint icons based on light/dark mode
+    String[] urls = {
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_add.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_read_later.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_link.png"
+    };
+    @Override
+    public boolean applyIcon(MessageMenu dialog, int index, String menuText, ImageView iconImageView) {
+        Glide.with(MainActivity.this).load(urls[index]).into(iconImageView); // Example of loading network resources into menu icons using Glide
+        return true; // Return value `true` indicates that the icon for this menu item should be displayed, while `false` will hide the icon for that menu item.
+    }
+});
+```
+
+In the asynchronous icon loading example, the `applyIcon` method exposes the `ImageView iconImageView` of the menu icon, allowing you to use any asynchronous framework to load the icon resource. The return value of `applyIcon` determines whether the icon is displayed (`true`) or hidden (`false`).
 
 ## Additional Methods
 
