@@ -91,7 +91,7 @@ BottomMenu.show("拒绝", "询问", "始终允许", "仅在使用中允许")
 
 ```java
 BottomMenu.show("添加", "查看", "编辑", "删除")
-        .setOnIconChangeCallBack(new OnIconChangeCallBack(true) {
+        .setOnIconChangeCallBack(new OnIconChangeCallBack(true) {	//参数代表是否根据亮色/暗色模式对图标染色
             @Override
             public int getIcon(BottomMenu bottomMenu, int index, String menuText) {
                 switch (menuText) {
@@ -104,7 +104,7 @@ BottomMenu.show("添加", "查看", "编辑", "删除")
                     case "删除":
                         return R.mipmap.img_dialogx_demo_delete;
                 }
-                return 0;
+                return 0;		//返回0代表不显示图标
             }
         })
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
