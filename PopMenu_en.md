@@ -38,7 +38,7 @@ Whether the icon is colored according to the light/dark color theme can be adjus
 
 ```java
 PopMenu.show("Add", "Edit", "Delete", "Share")
-        .setOnIconChangeCallBack(new OnIconChangeCallBack<PopMenu>(true) {
+        .setOnIconChangeCallBack(new OnIconChangeCallBack<PopMenu>(true) {  //Parameter represents whether to color the icon according to the light/dark mode.
     @Override
     public int getIcon(PopMenu dialog, int index, String menuText) {
         switch (index) {
@@ -51,11 +51,32 @@ PopMenu.show("Add", "Edit", "Delete", "Share")
             case 3:
                 return R.mipmap.img_dialogx_demo_share;
             default:
-                return 0;
+                return 0;    //Return 0 for no icon
         }
     }
 });
 ```
+
+##### Asynchronously Loading Menu Icons
+
+Since version 0.0.50.beta27, you can also asynchronously load menu icons from the network. This feature requires the use of the new `MenuIconAdapter`. Here's how you can implement it:
+
+```java
+.setOnIconChangeCallBack(new MenuIconAdapter<PopMenu>(false) {
+    String[] urls = {
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_add.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_read_later.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_link.png"
+    };
+    @Override
+    public boolean applyIcon(PopMenu dialog, int index, String menuText, ImageView iconImageView) {
+        Glide.with(MainActivity.this).load(urls[index]).into(iconImageView); // Example of loading network resources into menu icons using Glide
+        return true;
+    }
+});
+```
+
+In the `applyIcon` callback method, the `ImageView iconImageView` for the menu icon is exposed, allowing you to use any asynchronous framework to load the icon resource. The return value of `true` indicates that the icon for this menu item should be displayed, while returning `false` will hide the icon for that menu item.
 
 #### Displaying a PopMenu and Making it Attach to a View to Expand
 
