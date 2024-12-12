@@ -1,6 +1,6 @@
 🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/MessageDialog&InputDialog_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/MessageDialog&InputDialog_tc)
 
-# 💬基础对话框 MessageDialog 和 输入对话框 InputDialog
+# 💬基础对话框 MessageDialog 、输入对话框 InputDialog 和 菜单对话框 MessageMenu
 
 ![基础对话框 MessageDialog 和 输入对话框 InputDialog](https://github.com/kongzue/DialogX/raw/master/readme/messagedialog.png)
 
@@ -119,12 +119,14 @@ BUTTON_SELECT_RESULT result = dialog.getButtonSelectResult();
 ```
 
 BUTTON_SELECT_RESULT 是一个枚举，它包含以下类型：
+
 ```
 NONE,           //未做出选择
 BUTTON_OK,      //选择了确定按钮
 BUTTON_CANCEL,  //选择了取消按钮
 BUTTON_OTHER    //选择了其他按钮
 ```
+
 你可以根据它的状态判断用户点击了哪个按钮。
 
 基于这个特性，如果业务流程中针对用户的选择，无论选择哪个选项都有相同部分的代码需要执行，那么开发者也可以在用户选择后，例如在 `DialogLifecycle#onDismiss` 对话框的关闭事件中对用户的选择进行统一处理，减少重复代码量；
@@ -170,6 +172,7 @@ MessageDialog.build()
 MessageDialog/InputDialog 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
 你也可以通过使用 new 构建实例时，override 的生命周期事件的方式来处理生命周期事务，例如：
+
 ```java
 //复写事件演示
 new MessageDialog() {
@@ -231,6 +234,82 @@ MessageDialog.show("这里是标题", "此对话框演示的是自定义对话�
                 //View childView = binding.childView
             }
         });
+```
+
+## 菜单对话框（MessageMenu）
+
+MessageMenu 也是 MessageDialog 的字类，其相关方法与 MessageDialog 一致，类似于 BottomMenu 额外增加了纵向的菜单功能。
+
+直接创建一个简单的菜单弹窗：
+
+```java
+private String[] singleSelectMenuText = new String[]{"拒绝", "询问", "始终允许", "仅在使用中允许"};
+
+MessageMenu.show(singleSelectMenuText)
+  .setMessage("这里是权限确认的文本说明，这是一个演示菜单")
+  .setTitle("获得权限标题")
+  .setCancelButton("确定")
+```
+
+你也可以通过以下方法设置菜单：
+
+```java
+//设置菜单项目（无级）
+.setMenus("添加", "编辑", "删除", "分享"...)
+  
+.setMenuList(new String[]{"添加", "编辑", "删除", "分享"})
+  
+.setMenuList(List<CharSequence>)
+```
+
+设置菜单回调：
+
+```java
+.setOnMenuItemClickListener(new OnMenuItemSelectListener<MessageMenu>() {
+    @Override
+    public void onOneItemSelect(MessageMenu dialog, CharSequence text, int index, boolean select) {
+        selectMenuIndex = index;
+    }
+})
+```
+
+### 为菜单设置图标
+
+```java
+//通过资源直接指定图标
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_delete, R.mipmap.img_dialogx_demo_edit)
+  
+//通过回调设置图标
+.setOnIconChangeCallBack(new OnIconChangeCallBack<MessageMenu>(true) {	//参数代表是否根据亮色/暗色模式对图标染色
+    @Override
+    public int getIcon(MessageMenu messageMenu, int index, String menuText) {
+        switch (menuText) {
+            case "添加":
+                return R.mipmap.img_dialogx_demo_add;
+            case "查看":
+                return R.mipmap.img_dialogx_demo_view;
+            case "编辑":
+                return R.mipmap.img_dialogx_demo_edit;
+            case "删除":
+                return R.mipmap.img_dialogx_demo_delete;
+        }
+        return 0;
+    }
+})
+  
+//通过网络异步加载图标资源
+.setOnIconChangeCallBack(new MenuIconAdapter<MessageMenu>(false) {	//参数代表是否根据亮色/暗色模式对图标染色
+    String[] urls = {
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_add.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_read_later.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_link.png"
+    };
+    @Override
+    public boolean applyIcon(MessageMenu dialog, int index, String menuText, ImageView iconImageView) {
+        Glide.with(MainActivity.this).load(urls[index]).into(iconImageView);	//演示通过 Glide 加载网络资源到菜单图标中
+        return true; //返回值 true 表示该菜单项的图标需要显示，返回 false 该菜单项的图标将隐藏
+    }
+});
 ```
 
 ## 自定义进入和关闭动画
