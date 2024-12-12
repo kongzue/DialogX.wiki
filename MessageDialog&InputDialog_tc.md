@@ -275,6 +275,82 @@ MessageDialog.overrideExitDuration = 1000;
 
 請注意這三種設置是由優先度區別的，針對單次顯示的對話框動畫修改優先度 ＞ 對 MessageDialog、InputDialog 全局生效的的動畫修改 ＞ 自訂主題修改。
 
+## 菜單對話框（MessageMenu）
+
+MessageMenu 也是 MessageDialog 的字類，其相關方法與 MessageDialog 一致，類似於 BottomMenu 額外增加了縱向的菜單功能。
+
+直接創建一個簡單的菜單彈窗：
+
+```java
+private String[] singleSelectMenuText = new String[]{"拒絕", "詢問", "始終允許", "僅在使用中允許"};
+
+MessageMenu.show(singleSelectMenuText)
+  .setMessage("這裏是權限確認的文本說明，這是一個演示菜單")
+  .setTitle("獲得權限標題")
+  .setCancelButton("確定")
+```
+
+你也可以通過以下方法設置菜單：
+
+```java
+//設置菜單項目（無級）
+.setMenus("添加", "編輯", "刪除", "分享"...)
+  
+.setMenuList(new String[]{"添加", "編輯", "刪除", "分享"})
+  
+.setMenuList(List<CharSequence>)
+```
+
+設置菜單回調：
+
+```java
+.setOnMenuItemClickListener(new OnMenuItemSelectListener<MessageMenu>() {
+    @Override
+    public void onOneItemSelect(MessageMenu dialog, CharSequence text, int index, boolean select) {
+        selectMenuIndex = index;
+    }
+})
+```
+
+### 為菜單設置圖標
+
+```java
+//通過資源直接指定圖標
+.setIconResIds(R.mipmap.img_dialogx_demo_add, R.mipmap.img_dialogx_demo_delete, R.mipmap.img_dialogx_demo_edit)
+  
+//通過回調設置圖標
+.setOnIconChangeCallBack(new OnIconChangeCallBack<MessageMenu>(true) {	//參數代表是否根據亮色/暗色模式對圖標染色
+    @Override
+    public int getIcon(MessageMenu messageMenu, int index, String menuText) {
+        switch (menuText) {
+            case "添加":
+                return R.mipmap.img_dialogx_demo_add;
+            case "查看":
+                return R.mipmap.img_dialogx_demo_view;
+            case "編輯":
+                return R.mipmap.img_dialogx_demo_edit;
+            case "刪除":
+                return R.mipmap.img_dialogx_demo_delete;
+        }
+        return 0;
+    }
+})
+  
+//通過網絡異步加載圖標資源
+.setOnIconChangeCallBack(new MenuIconAdapter<MessageMenu>(false) {	//參數代表是否根據亮色/暗色模式對圖標染色
+    String[] urls = {
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_add.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_read_later.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_link.png"
+    };
+    @Override
+    public boolean applyIcon(MessageMenu dialog, int index, String menuText, ImageView iconImageView) {
+        Glide.with(MainActivity.this).load(urls[index]).into(iconImageView);	//演示通過 Glide 加載網絡資源到菜單圖標中
+        return true; //返回值 true 表示該菜單項的圖標需要顯示，返回 false 該菜單項的圖標將隱藏
+    }
+});
+```
+
 ## 其他額外方法
 
 ```java
