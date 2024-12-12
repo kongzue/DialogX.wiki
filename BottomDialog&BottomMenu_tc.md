@@ -61,40 +61,9 @@ BottomMenu.show("新標籤頁中打開", "稍後閱讀", "複製鏈接網址")
 .setAutoTintIconInLightOrDarkMode(boolean)
 ```
 
-#### （可選）使用回調方式設置圖標：
+#### 預設選中效果
 
-或者使用實現一個回調`setOnIconChangeCallBack(...)`的方式：
-
-```java
-BottomMenu.show("添加", "查看", "編輯", "刪除")
-        .setOnIconChangeCallBack(new OnIconChangeCallBack(true) {
-            @Override
-            public int getIcon(BottomMenu bottomMenu, int index, String menuText) {
-                switch (menuText) {
-                    case "添加":
-                        return R.mipmap.img_dialogx_demo_add;
-                    case "查看":
-                        return R.mipmap.img_dialogx_demo_view;
-                    case "編輯":
-                        return R.mipmap.img_dialogx_demo_edit;
-                    case "刪除":
-                        return R.mipmap.img_dialogx_demo_delete;
-                }
-                return 0;
-            }
-        })
-        .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
-            @Override
-            public boolean onClick(BottomMenu dialog, CharSequence text, int index) {
-                toast(text);
-                return false;
-            }
-        });
-```
-
-上述代碼中，OnIconChangeCallBack 存在一個參數`(boolean)autoTintIconInLightOrDarkMode` 用於識別是否需要將圖標進行相應的染色，以適應亮色和暗色模式的變化，設置為 true 時代表，處於亮暗色模式下，菜單圖標會自動根據文字顏色進行染色，當使用非多彩圖標的線性/面性圖標時，建議開啟此功能。
-
-另外，底部菜單也提供單選功能，你可以設置一個已選擇的 index 索引，那麼在 BottomMenu 顯示時，相應位置的菜單會被選中，不同主題的選擇效果略有不同。
+底部菜單也提供“已選擇”功能，你可以設置一個已選擇的 index 索引，那麼在 BottomMenu 顯示時，相應位置的菜單會被選中，不同主題的選擇效果略有不同。
 
 ```java
 private int selectMenuIndex;
@@ -115,6 +84,60 @@ BottomMenu.show("拒絕", "詢問", "始終允許", "僅在使用中允許")
 ```
 
 同樣的，當您在`OnMenuItemClickListener`中返回值設置`return true`時，點擊菜單後不會自動關閉。
+
+#### （可選）使用回調方式設置圖標：
+
+或者使用實現一個回調`setOnIconChangeCallBack(...)`的方式：
+
+```java
+BottomMenu.show("添加", "查看", "編輯", "刪除")
+        .setOnIconChangeCallBack(new OnIconChangeCallBack(true) {	//參數代表是否根據亮色/暗色模式對圖標染色
+            @Override
+            public int getIcon(BottomMenu bottomMenu, int index, String menuText) {
+                switch (menuText) {
+                    case "添加":
+                        return R.mipmap.img_dialogx_demo_add;
+                    case "查看":
+                        return R.mipmap.img_dialogx_demo_view;
+                    case "編輯":
+                        return R.mipmap.img_dialogx_demo_edit;
+                    case "刪除":
+                        return R.mipmap.img_dialogx_demo_delete;
+                }
+                return 0;		//返回0代表不顯示圖標
+            }
+        })
+        .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
+            @Override
+            public boolean onClick(BottomMenu dialog, CharSequence text, int index) {
+                toast(text);
+                return false;
+            }
+        });
+```
+
+上述代碼中，OnIconChangeCallBack 存在一個參數`(boolean)autoTintIconInLightOrDarkMode` 用於識別是否需要將圖標進行相應的染色，以適應亮色和暗色模式的變化，設置為 true 時代表，處於亮暗色模式下，菜單圖標會自動根據文字顏色進行染色，當使用非多彩圖標的線性/面性圖標時，建議開啟此功能。
+
+##### 異步加載菜單圖標
+
+在 0.0.50.beta27 版本更新後，你還可以通過網絡異步加載菜單圖標，此功能需要使用全新的 MenuIconAdapter 來實現，具體方法如下：
+
+```java
+.setOnIconChangeCallBack(new MenuIconAdapter<BottomMenu>(false) {
+    String[] urls = {
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_add.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_read_later.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_link.png"
+    };
+    @Override
+    public boolean applyIcon(BottomMenu dialog, int index, String menuText, ImageView iconImageView) {
+        Glide.with(MainActivity.this).load(urls[index]).into(iconImageView);	//演示通過 Glide 加載網絡資源到菜單圖標中
+        return true;
+    }
+});
+```
+
+回調方法 applyIcon 中會暴露菜單圖標的 ImageView iconImageView，你可以通過任意異步框架完成圖標資源的加載，返回值 true 表示該菜單項的圖標需要顯示，返回 false 該菜單項的圖標將隱藏。
 
 ## 單選菜單
 
