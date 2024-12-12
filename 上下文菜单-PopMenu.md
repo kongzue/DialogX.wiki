@@ -38,7 +38,7 @@ PopMenu.show("添加", "编辑", "删除", "分享");
 
 ```java
 PopMenu.show("添加", "编辑", "删除", "分享")
-        .setOnIconChangeCallBack(new OnIconChangeCallBack<PopMenu>(true) {
+        .setOnIconChangeCallBack(new OnIconChangeCallBack<PopMenu>(true) {	//参数代表是否根据亮色/暗色模式对图标染色
     @Override
     public int getIcon(PopMenu dialog, int index, String menuText) {
         switch (index) {
@@ -51,11 +51,32 @@ PopMenu.show("添加", "编辑", "删除", "分享")
             case 3:
                 return R.mipmap.img_dialogx_demo_share;
             default:
-                return 0;
+                return 0;		//返回0代表不显示图标
         }
     }
 });
 ```
+
+##### 异步加载菜单图标
+
+在 0.0.50.beta27 版本更新后，你还可以通过网络异步加载菜单图标，此功能需要使用全新的 MenuIconAdapter 来实现，具体方法如下：
+
+```java
+.setOnIconChangeCallBack(new MenuIconAdapter<PopMenu>(false) {
+    String[] urls = {
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_add.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_read_later.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_link.png"
+    };
+    @Override
+    public boolean applyIcon(PopMenu dialog, int index, String menuText, ImageView iconImageView) {
+        Glide.with(MainActivity.this).load(urls[index]).into(iconImageView);	//演示通过 Glide 加载网络资源到菜单图标中
+        return true;
+    }
+});
+```
+
+回调方法 applyIcon 中会暴露菜单图标的 ImageView iconImageView，你可以通过任意异步框架完成图标资源的加载，返回值 true 表示该菜单项的图标需要显示，返回 false 该菜单项的图标将隐藏。
 
 #### 显示一个 PopMenu，并使它依附于一个 View 展开
 
