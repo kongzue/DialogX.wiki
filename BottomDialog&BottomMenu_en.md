@@ -61,13 +61,37 @@ Whether the icon is colored according to the light/dark color theme can be adjus
 .setAutoTintIconInLightOrDarkMode(boolean)
 ```
 
-#### (optional) Set the icon using a callback:
+### Pre-selection Effect
 
-Or use implement a callback `setOnIconChangeCallBack(...) ` way:
+The bottom menu also provides a "selected" feature, allowing you to set a selected index. When the BottomMenu is displayed, the menu item at the corresponding position will be highlighted as selected. The selection effect may vary slightly depending on the theme.
+
+```java
+private int selectMenuIndex;
+
+BottomMenu.show("Deny", "Ask", "Always Allow", "Allow Only While Using")
+        .setMessage("This is the text description for permission confirmation, it's a demo of a single-choice menu.")
+        .setTitle("Permission Title")
+        .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
+            @Override
+            public boolean onClick(BottomMenu dialog, CharSequence text, int index) {
+                // Record the selected value
+                selectMenuIndex = index;
+                toast(text);
+                return false;
+            }
+        })
+        .setSelection(selectMenuIndex);  // Specify the selected position
+```
+
+Similarly, when you set the return value to `return true` in the `OnMenuItemClickListener`, the menu will not automatically close after an item is clicked.
+
+#### (Optional) Setting Icons Using Callbacks:
+
+Alternatively, you can use a callback by implementing `setOnIconChangeCallBack(...)`:
 
 ```java
 BottomMenu.show("Add", "View", "Edit", "Delete")
-        .setOnIconChangeCallBack(new OnIconChangeCallBack(true) {
+        .setOnIconChangeCallBack(new OnIconChangeCallBack(true) { // The parameter indicates whether to tint icons based on light/dark mode
             @Override
             public int getIcon(BottomMenu bottomMenu, int index, String menuText) {
                 switch (menuText) {
@@ -80,7 +104,7 @@ BottomMenu.show("Add", "View", "Edit", "Delete")
                     case "Delete":
                         return R.mipmap.img_dialogx_demo_delete;
                 }
-                return 0;
+                return 0;  // Return 0 means no icon will be shown
             }
         })
         .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
@@ -92,31 +116,28 @@ BottomMenu.show("Add", "View", "Edit", "Delete")
         });
 ```
 
-In the code above, OnIconChangeCallBack has a parameter `(boolean)autoTintIconInLightOrDarkMode` for identifying whether to tint icons to adapt to light and dark mode changes. Set to true means, under light/dark mode, menu icons will automatically tint according to text color. It's recommended to enable this feature when using non-colorful linear/flat icons.
+In the above code, `OnIconChangeCallBack` has a parameter `(boolean)autoTintIconInLightOrDarkMode` that determines whether the icons should be tinted to match the light or dark mode. When set to true, menu icons will automatically adjust their color according to the text color in light or dark mode. It's recommended to enable this feature when using linear or outline icons that are not multi-colored.
 
-Additionally, BottomMenu also provides a single-selection feature. You can set a selected index, and the corresponding menu item will be selected when BottomMenu is displayed. The selection effect differs slightly across themes.
+##### Asynchronously Loading Menu Icons
+
+Since version 0.0.50.beta27, you can also asynchronously load menu icons from the network. This feature requires the use of the new `MenuIconAdapter`. Here's how you can do it:
 
 ```java
-private int selectMenuIndex;
-
-BottomMenu.show("Reject", "Ask", "Always Allow", "Allow While Using")
-        .setMessage("This is a text explanation for permission confirmation, a demonstration of a single-choice menu")
-        .setTitle("Permission Title")
-        .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
-            @Override
-            public boolean onClick(BottomMenu dialog, CharSequence text, int index) {
-                // Record the selected value
-                selectMenuIndex = index;
-               
-
- toast(text);
-                return false;
-            }
-        })
-        .setSelection(selectMenuIndex);		// Specify the selected position
+.setOnIconChangeCallBack(new MenuIconAdapter<BottomMenu>(false) {
+    String[] urls = {
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_add.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_read_later.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_link.png"
+    };
+    @Override
+    public boolean applyIcon(BottomMenu dialog, int index, String menuText, ImageView iconImageView) {
+        Glide.with(MainActivity.this).load(urls[index]).into(iconImageView); // Example of loading network resources into menu icons using Glide
+        return true;
+    }
+});
 ```
 
-Similarly, when you set `return true` in the `OnMenuItemClickListener`, the menu will not close automatically after a click.
+In the `applyIcon` callback method, the `ImageView iconImageView` of the menu icon is exposed, and you can use any asynchronous framework to load the icon resource. Returning `true` indicates that the icon for this menu item should be displayed, while returning `false` will hide the icon for that menu item.
 
 ## Single-Choice Menu
 
