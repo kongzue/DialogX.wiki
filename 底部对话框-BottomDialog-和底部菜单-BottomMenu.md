@@ -61,6 +61,30 @@ BottomMenu.show("新标签页中打开", "稍后阅读", "复制链接网址")
 .setAutoTintIconInLightOrDarkMode(boolean)
 ```
 
+#### 预设选中效果
+
+底部菜单也提供“已选择”功能，你可以设置一个已选择的 index 索引，那么在 BottomMenu 显示时，相应位置的菜单会被选中，不同主题的选择效果略有不同。
+
+```java
+private int selectMenuIndex;
+
+BottomMenu.show("拒绝", "询问", "始终允许", "仅在使用中允许")
+        .setMessage("这里是权限确认的文本说明，这是一个单选的演示菜单")
+        .setTitle("获得权限标题")
+        .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
+            @Override
+            public boolean onClick(BottomMenu dialog, CharSequence text, int index) {
+            	//记录已选择值
+                selectMenuIndex = index;
+                toast(text);
+                return false;
+            }
+        })
+        .setSelection(selectMenuIndex);		//指定已选择的位置
+```
+
+同样的，当您在`OnMenuItemClickListener`中返回值设置`return true`时，点击菜单后不会自动关闭。
+
 #### （可选）使用回调方式设置图标：
 
 或者使用实现一个回调`setOnIconChangeCallBack(...)`的方式：
@@ -94,27 +118,26 @@ BottomMenu.show("添加", "查看", "编辑", "删除")
 
 上述代码中，OnIconChangeCallBack 存在一个参数`(boolean)autoTintIconInLightOrDarkMode` 用于识别是否需要将图标进行相应的染色，以适应亮色和暗色模式的变化，设置为 true 时代表，处于亮暗色模式下，菜单图标会自动根据文字颜色进行染色，当使用非多彩图标的线性/面性图标时，建议开启此功能。
 
-另外，底部菜单也提供单选功能，你可以设置一个已选择的 index 索引，那么在 BottomMenu 显示时，相应位置的菜单会被选中，不同主题的选择效果略有不同。
+##### 异步加载菜单图标
+
+在 0.0.50.beta27 版本更新后，你还可以通过网络异步加载菜单图标，此功能需要使用全新的 MenuIconAdapter 来实现，具体方法如下：
 
 ```java
-private int selectMenuIndex;
-
-BottomMenu.show("拒绝", "询问", "始终允许", "仅在使用中允许")
-        .setMessage("这里是权限确认的文本说明，这是一个单选的演示菜单")
-        .setTitle("获得权限标题")
-        .setOnMenuItemClickListener(new OnMenuItemClickListener<BottomMenu>() {
-            @Override
-            public boolean onClick(BottomMenu dialog, CharSequence text, int index) {
-            	//记录已选择值
-                selectMenuIndex = index;
-                toast(text);
-                return false;
-            }
-        })
-        .setSelection(selectMenuIndex);		//指定已选择的位置
+.setOnIconChangeCallBack(new MenuIconAdapter<BottomMenu>(false) {
+    String[] urls = {
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_add.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_read_later.png",
+            "http://www.kongzue.com/test/res/dialogx/ic_menu_link.png"
+    };
+    @Override
+    public boolean applyIcon(BottomMenu dialog, int index, String menuText, ImageView iconImageView) {
+        Glide.with(MainActivity.this).load(urls[index]).into(iconImageView);	//演示通过 Glide 加载网络资源到菜单图标中
+        return true;
+    }
+});
 ```
 
-同样的，当您在`OnMenuItemClickListener`中返回值设置`return true`时，点击菜单后不会自动关闭。
+回调方法 applyIcon 中会暴露菜单图标的 ImageView iconImageView，你可以通过任意异步框架完成图标资源的加载，返回值 true 表示该菜单项的图标需要显示，返回 false 该菜单项的图标将隐藏。
 
 ## 单选菜单
 
@@ -519,4 +542,3 @@ BottomDialog.build()
         .setOkButton("OK")
         .show();
 ```
-
