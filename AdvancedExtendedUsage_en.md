@@ -178,3 +178,65 @@ Similar to Window, a transparent-bottom Activity is used as the underlying beare
 ```java
 DialogX.implIMPLMode= DialogX.IMPL_MODE.FLOATING_ACTIVITY;
 ```
+
+## Background Mask Blur (Android 12+)
+
+On devices running Android 12 and above, you can achieve a background blur effect using `RenderEffect`.
+
+[Background Blur (Android 12+)](https://github.com/user-attachments/assets/f88b5b6c-65d8-4fc8-bcb4-8d5516f1f18c)
+
+To apply this effect within a single dialog, you can utilize the lifecycle events of the activity to add a blur to its elements, thereby achieving a blurred background effect. Here is an example code snippet:
+
+```java
+.setDialogLifecycleCallback(new DialogLifecycleCallback<CustomDialog>() {
+    @Override
+    public void onShow(CustomDialog dialog) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            RenderEffect blurEffect = RenderEffect.createBlurEffect(20f, 20f, Shader.TileMode.CLAMP);
+            ((ViewGroup) dialog.getWindow().getDecorView()).getChildAt(0).setRenderEffect(blurEffect);
+        }
+    }
+
+    @Override
+    public void onDismiss(CustomDialog dialog) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            ((ViewGroup) dialog.getWindow().getDecorView()).getChildAt(0).setRenderEffect(null);
+        }
+    }
+})
+```
+
+To implement a global background blur effect for all dialogs, you can use a global lifecycle listener. Note that the following code filters out `PopTip` and `PopNotification`. If you need to filter other types of dialogs, please handle them accordingly:
+
+```java
+DialogX.dialogLifeCycleListener = new DialogLifecycleCallback<BaseDialog>() {
+    @Override
+    public void onShow(BaseDialog dialog) {
+        super.onShow(dialog);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S && !(dialog instanceof NoTouchInterface)) {
+            RenderEffect blurEffect = RenderEffect.createBlurEffect(20f, 20f, Shader.TileMode.CLAMP);
+            ((ViewGroup) dialog.getOwnActivity().getWindow().getDecorView()).getChildAt(0).setRenderEffect(blurEffect);
+        }
+    }
+
+    @Override
+    public void onDismiss(BaseDialog dialog) {
+        super.onDismiss(dialog);
+        List<BaseDialog> sameActivityRunningDialog = BaseDialog.getRunningDialogList(dialog.getOwnActivity());
+        Iterator<BaseDialog> iterator = sameActivityRunningDialog.iterator();
+        while (iterator.hasNext()) {
+            if (iterator.next() instanceof NoTouchInterface) {
+                iterator.remove();
+            }
+        }
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S 
+            && !(dialog instanceof PopTip) 
+            && !(dialog instanceof PopNotification) 
+            && (sameActivityRunningDialog.isEmpty() || sameActivityRunningDialog.get(0) == dialog)) {
+            ((ViewGroup) dialog.getOwnActivity().getWindow().getDecorView()).getChildAt(0).setRenderEffect(null);
+        }
+    }
+};
+```
+
+Please note that the above methods are only effective on Android 12+. If you cannot call `RenderEffect`, consider updating your app's `targetSdkVersion` to 31 or higher. The availability of `RenderEffect` depends on system support; even on compatible versions, there may be instances where it is not supported and thus ineffective.
