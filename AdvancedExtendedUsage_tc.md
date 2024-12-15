@@ -1,4 +1,4 @@
-🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/AdvancedExtendedUsage_en) | [简体中文文档](https://github.com/kongzue/DialogX/wiki/%E9%AB%98%E9%98%B6%E6%89%A9%E5%B1%95%E7%94%A8%E6%B3%95)
+🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/AdvancedExtendedUsage_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/AdvancedExtendedUsage_tc)
 
 # 🆙高階擴展用法
 
@@ -27,7 +27,7 @@ BottomDialog.overrideExitAnimRes = R.anim.anim_dialogx_top_exit;    //出場動�
 
 這樣的方法單獨對某一個組件進行進出場動畫的重寫設置。注意這些方法不會影響全局其他組件，只是單獨設置單一組件的動畫效果。
 
-**優先度為：實例使用方法設置 > 組件override設置 > 全局設置。**
+**優先級為：實例使用方法設置 > 組件override設置 > 全局設置。**
 
 另外 FullScreenDialog 只提供動畫時長設置，不提供動畫資源設置（此組件只允許上下進出場動畫）；
 
@@ -46,7 +46,7 @@ BottomDialog.build()
 
 ### 重寫部分主題
 
-例如想要將 PopTip 吐司提示不按照主題的設定（例如螢幕底部）顯示，而是以自己的要求顯示（例如螢幕中央），但對於 PopTip 的 align 屬性屬於主題控制的，此時可以透過重寫主題來調整對話框的部分行為，例如：
+例如想要將 PopTip 多士提示不按照主題的設定（例如螢幕底部）顯示，而是以自己的要求顯示（例如螢幕中央），但對於 PopTip 的 align 屬性屬於主題控制的，此時可以通過重寫主題來調整對話框的部分行為，例如：
 
 ```java
 DialogX.globalStyle = new MaterialStyle(){
@@ -62,11 +62,11 @@ DialogX.globalStyle = new MaterialStyle(){
 };
 ```
 
-## 完全自訂開啟、關閉動畫
+## 完全自定義開啟、關閉動畫
 
-請注意此方法針對的是需要對**對話框內容組件和細節完全自行控制**的情況，如果你只是想改變整體動畫而不需要控制細節那麼請參閱某種對話框的自訂進入和關閉動畫章節，例如 [《基礎對話框 MessageDialog 和 輸入對話框 InputDialog - 自訂進入和關閉動畫》](https://github.com/kongzue/DialogX/wiki/%E5%9F%BA%E7%A1%80%E5%AF%B9%E8%AF%9D%E6%A1%86-MessageDialog-%E5%92%8C-%E8%BE%93%E5%85%A5%E5%AF%B9%E8%AF%9D%E6%A1%86-InputDialog#%E8%87%AA%E5%AE%9A%E4%B9%89%E8%BF%9B%E5%85%A5%E5%92%8C%E5%85%B3%E9%97%AD%E5%8A%A8%E7%94%BB)
+請注意此方法針對的是需要對**對話框內容組件和細節完全自行控制**的情況，如果你只是想改變整體動畫而不需要控制細節那麼請參閱某種對話框的自定義進入和關閉動畫章節，例如 [《基礎對話框 MessageDialog 和 輸入對話框 InputDialog - 自定義進入和關閉動畫》](https://github.com/kongzue/DialogX/wiki/%E5%9F%BA%E7%A1%80%E5%AF%B9%E8%AF%9D%E6%A1%86-MessageDialog-%E5%92%8C-%E8%BE%93%E5%85%A5%E5%AF%B9%E8%AF%9D%E6%A1%86-InputDialog#%E8%87%AA%E5%AE%9A%E4%B9%89%E8%BF%9B%E5%85%A5%E5%92%8C%E5%85%B3%E9%97%AD%E5%8A%A8%E7%94%BB)
 
-使用 `DialogXAnimInterface` 介面可以完全自訂開啟、關閉動畫。
+使用 `DialogXAnimInterface` 接口可以完全自定義開啟、關閉動畫。
 
 由於 DialogX 對話框組件的內部元素都是暴露的，你可以輕鬆獲取並訪問內部實例，利用這一點，再加上 `DialogXAnimInterface` 會負責對話框啟動和關閉的動畫行為，你可以充分利用它實現你想要的效果。
 
@@ -79,7 +79,7 @@ CustomDialog.show(new OnBindView<CustomDialog>(R.layout.layout_custom_dialog) {
                 //...
             }
         })
-        //實現完全自訂動畫效果
+        //實現完全自定義動畫效果
         .setDialogXAnimImpl(new DialogXAnimInterface<CustomDialog>() {
             @Override
             public void doShowAnim(CustomDialog customDialog, ViewGroup dialogBodyView) {
@@ -130,7 +130,7 @@ CustomDialog.show(new OnBindView<CustomDialog>(R.layout.layout_custom_dialog) {
 
 某些場景下需要有“模態”對話框的需要，即，一次性創建多個對話框，組成隊列，逐一顯示，當上一個對話框關閉時自動啟動下一個對話框，此時可以使用隊列對話框來完成。
 
-範例代碼如下，在 `DialogX.showDialogList(...)` 中構建多個對話框，請注意這些對話框必須是沒有啟動的狀態，使用 `.build()` 方法完成構建，以 “,” 分隔組成隊列，即可自動啟動。
+示例代碼如下，在 `DialogX.showDialogList(...)` 中構建多個對話框，請注意這些對話框必須是沒有啟動的狀態，使用 `.build()` 方法完成構建，以 “,” 分隔組成隊列，即可自動啟動。
 
 ```java
 DialogX.showDialogList(
@@ -172,7 +172,7 @@ DialogX.showDialogList(
 DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW;
 ```
 
-另一個方式為單次修改，僅在一個跳出視窗中生效，例如：
+另一個方式為單次修改，僅在一個彈窗中生效，例如：
 
 ```java
 MessageDialog.build()    //必須使用 build() 方法構建時指定 DialogImplMode 才會生效。
@@ -185,13 +185,13 @@ MessageDialog.build()    //必須使用 build() 方法構建時指定 DialogImpl
 
 ### Window 實現模式
 
-DialogX 預設使用 View 實現模式，自適應生命週期，你也可以選擇 Window 的實現方案（與 AlertDialog 類似），請注意，使用 Window 實現模式是實驗性質的，且存在一定的風險和已知 bug，你可以使用以下方法啟用 Window 實現模式：
+DialogX 默認使用 View 實現模式，自適應生命週期，你也可以選擇 Window 的實現方案（與 AlertDialog 類似），請注意，使用 Window 實現模式是實驗性質的，且存在一定的風險和已知 bug，你可以使用以下方法啟用 Window 實現模式：
 
 ```java
 DialogX.implIMPLMode= DialogX.IMPL_MODE.WINDOW;
 ```
 
-WindowUtil 提供了額外自訂WindowManager.LayoutParams的介面：
+WindowUtil 提供了額外自定義WindowManager.LayoutParams的接口：
 
 ```java
 WindowUtil.windowSettings = new WindowUtil.WindowSettings() {
@@ -203,13 +203,13 @@ WindowUtil.windowSettings = new WindowUtil.WindowSettings() {
 
     @Override
     public ViewGroup overrideRootView(Context context) {
-        //自訂根布局，對話框布局會被添加到根布局中，返回 null 代表使用默認的 FrameLayout
+        //自定義根佈局，對話框佈局會被添加到根佈局中，返回 null 代表使用默認的 FrameLayout
         return null;
     }
 };
 ```
 
-此外，如果 app 具有懸浮窗權限，在 Window 模式下還可以實現全局跳出視窗，請在初始化時使用以下代碼開啟：
+此外，如果 app 具有懸浮窗權限，在 Window 模式下還可以實現全局彈窗，請在初始化時使用以下代碼開啟：
 
 ```java
 DialogX.globalHoverWindow = true;
@@ -232,3 +232,60 @@ DialogX.implIMPLMode= DialogX.IMPL_MODE.DIALOG_FRAGMENT;
 ```java
 DialogX.implIMPLMode= DialogX.IMPL_MODE.FLOATING_ACTIVITY;
 ```
+
+## 背景模糊（Android 12+）
+
+在 Android 12 以上的設備可以借助 RenderEffect 實現背景模糊效果。
+
+![背景模糊（Android 12+）](https://github.com/user-attachments/assets/f88b5b6c-65d8-4fc8-bcb4-8d5516f1f18c)
+
+要在單一的對話框中實現此效果，可以利用生命週期事件對 activity 的元素添加模糊，從而達到背景模糊的效果，範例代碼如下：
+
+```java
+.setDialogLifecycleCallback(new DialogLifecycleCallback<CustomDialog>() {
+    @Override
+    public void onShow(CustomDialog dialog) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            RenderEffect blurEffect = RenderEffect.createBlurEffect(20f, 20f, Shader.TileMode.CLAMP);
+            ((ViewGroup) getWindow().getDecorView()).getChildAt(0).setRenderEffect(blurEffect);
+        }
+    }
+    @Override
+    public void onDismiss(CustomDialog dialog) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+            ((ViewGroup) getWindow().getDecorView()).getChildAt(0).setRenderEffect(null);
+        }
+    }
+})
+```
+
+如果要實現全局的對話框背景模糊效果，可以利用全局生命週期實現，注意以下代碼會過濾掉 PopTip 和 PopNotification，需要過濾其他的對話框請自行判斷處理：
+
+```java
+DialogX.dialogLifeCycleListener = new DialogLifecycleCallback<BaseDialog>() {
+    @Override
+    public void onShow(BaseDialog dialog) {
+        super.onShow(dialog);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S && !(dialog instanceof NoTouchInterface) ) {
+            RenderEffect blurEffect = RenderEffect.createBlurEffect(20f, 20f, Shader.TileMode.CLAMP);
+            ((ViewGroup) dialog.getOwnActivity().getWindow().getDecorView()).getChildAt(0).setRenderEffect(blurEffect);
+        }
+    }
+    @Override
+    public void onDismiss(BaseDialog dialog) {
+        super.onDismiss(dialog);
+        List<BaseDialog> sameActivityRunningDialog = BaseDialog.getRunningDialogList(dialog.getOwnActivity());
+        Iterator<BaseDialog> iterator = sameActivityRunningDialog.iterator();
+        while (iterator.hasNext()) {
+            if (iterator.next() instanceof NoTouchInterface) {
+                iterator.remove();
+            }
+        }
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S && !(dialog instanceof PopTip) && !(dialog instanceof PopNotification) && (sameActivityRunningDialog.isEmpty() || sameActivityRunningDialog.get(0) == dialog)) {
+            ((ViewGroup) dialog.getOwnActivity().getWindow().getDecorView()).getChildAt(0).setRenderEffect(null);
+        }
+    }
+};
+```
+
+請注意上述方法僅針對 Android 12+ 有效，如果無法調用 RenderEffect 請調整 app 的 targetSdkVersion 至 31，RenderEffect 是否可用取決於系統支持，在符合版本的系統下也可能存在不支持導致無效的情況。
