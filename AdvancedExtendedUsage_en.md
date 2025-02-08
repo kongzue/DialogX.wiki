@@ -240,3 +240,87 @@ DialogX.dialogLifeCycleListener = new DialogLifecycleCallback<BaseDialog>() {
 ```
 
 Please note that the above methods are only effective on Android 12+. If you cannot call `RenderEffect`, consider updating your app's `targetSdkVersion` to 31 or higher. The availability of `RenderEffect` depends on system support; even on compatible versions, there may be instances where it is not supported and thus ineffective.
+
+## Transaction Penetration
+
+### Data Penetration (Temporary Storage Locker for Dialogs)
+
+When you need to temporarily store data (such as network request results) during the lifecycle of a dialog or preload initialization data when constructing a dialog, you can use the data penetration feature.
+
+#### Use Cases
+
+- Sharing data between different components of a dialog
+- Preloading initialization parameters for the dialog
+- Temporarily caching user operation records
+
+```java
+// Store data (supports any object type)
+dialog.setData("userInfo", userObject);
+
+// Retrieve data (automatic type adaptation)
+User user = dialog.getData("userInfo");
+```
+
+### Action Penetration (Shortcut Keys for Dialogs)
+
+When you need to reuse the same business logic at different interaction points (e.g., when the dialog is displayed or a button is clicked) while avoiding exposing the internal UI components of the dialog, you can use the predefined action feature.
+
+#### Use Cases
+
+- Triggering the same business logic from multiple locations (e.g., data refresh)
+- Encapsulating sensitive operations to prevent external calls
+- Decoupling complex business logic
+
+#### Core Methods
+
+```java
+// Predefine an action (example: action 1)
+dialog.setActionRunnable(1, () -> {
+    // Write common business logic here
+    refreshData();
+    updateUI();
+});
+
+// Execute the predefined action (can be called from anywhere)
+dialog.runAction(1);
+```
+
+For example, suppose you have a scenario where a network request needs to be made to load data after the dialog is launched, and the result should refresh the content UI inside the dialog. Additionally, when the dialog's button is clicked to submit data, the data may change, requiring the dialog content to be refreshed again. Since the button callback interface and the logic for displaying content after the dialog is launched are not at the same level (they belong to different inner classes) and cannot call each other directly, you can use action penetration to solve this problem, as shown below:
+
+```java
+MessageDialog.show("Title", "This is the content.", "OK")
+    // Execute after the dialog is displayed...
+    .onShow(new DialogXRunnable<MessageDialog>() {
+        @Override
+        public void run(MessageDialog dialog) {
+            // Predefine action: action 1
+            dialog.setActionRunnable(1, new DialogXRunnable<MessageDialog>() {
+                @Override
+                public void run(MessageDialog dialog) {
+                    tip("action 1 run!");
+                    // Example: Load data via network and display it in the dialog
+                }
+            });
+            // Execute action 1
+            dialog.runAction(1);
+        }
+    })
+    // Execute after the button is clicked
+    .setOkButton(new OnDialogButtonClickListener<MessageDialog>() {
+        @Override
+        public boolean onClick(MessageDialog dialog, View v) {
+            PopTip.show("OK button clicked");
+            // Example: After clicking the OK button, perform some operations but need to reload action 1 without closing the dialog
+            // Penetrate and execute action 1
+            dialog.runAction(1);
+            return true;
+        }
+    });
+```
+
+#### Design Advantages
+
+1. **Secure Isolation**: Business logic is encapsulated within the dialog, avoiding exposure of UI components.
+2. **Logic Reusability**: The same operation can be triggered in different scenarios (e.g., when displayed or after a button click).
+3. **Flexible Control**: Manage multiple independent business processes through action IDs.
+4. **Lifecycle Safety**: Automatically releases resources when the dialog is destroyed.
