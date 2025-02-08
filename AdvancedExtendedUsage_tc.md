@@ -1,6 +1,6 @@
 🌐 View [English Document](https://github.com/kongzue/DialogX/wiki/AdvancedExtendedUsage_en) | [繁體中文文檔](https://github.com/kongzue/DialogX/wiki/AdvancedExtendedUsage_tc)
 
-# 🆙高階擴展用法
+# 🆙 高階擴展用法
 
 ## DialogX 結構圖
 
@@ -289,3 +289,87 @@ DialogX.dialogLifeCycleListener = new DialogLifecycleCallback<BaseDialog>() {
 ```
 
 請注意上述方法僅針對 Android 12+ 有效，如果無法調用 RenderEffect 請調整 app 的 targetSdkVersion 至 31，RenderEffect 是否可用取決於系統支持，在符合版本的系統下也可能存在不支持導致無效的情況。
+
+## 事務穿透
+
+### 數據穿透（對話框的臨時儲物櫃）
+
+當需要在對話框生命週期內臨時存儲數據（如網絡請求結果），或在對話框構建時預置初始化數據時，可以使用數據穿透功能。
+
+#### 使用場景
+
+- 對話框不同組件間共享數據
+- 預存初始化參數供對話框使用
+- 臨時緩存用戶操作記錄
+
+```java
+// 存儲數據（支持任意對象類型）
+dialog.setData("userInfo", userObject)
+
+// 獲取數據（自動類型適配）
+User user = dialog.getData("userInfo"); 
+```
+
+### 動作穿透（對話框的快捷功能鍵）
+
+當需要在對話框不同交互節點（顯示時/按鈕點擊時）復用相同業務邏輯，同時避免暴露對話框內部UI組件時，可使用預置動作功能。
+
+#### 使用場景
+
+- 多位置觸發相同業務邏輯（如數據刷新）
+- 封裝敏感操作防止外部調用
+- 解耦複雜業務邏輯
+
+#### 核心方法
+
+```java
+// 預定義動作（示例為1號動作）
+dialog.setActionRunnable(1, () -> {
+    // 這裏編寫通用業務邏輯
+    refreshData(); 
+    updateUI();
+});
+
+// 執行預置動作（可在任意位置調用）
+dialog.runAction(1);
+```
+
+舉例，我們有一個在對話框啟動後需要調用網絡請求加載數據，將結果刷新顯示對話框內的內容 UI 的業務，同時我們點擊對話框的按鈕執行提交後數據可能有所變化需要重新刷新對話框內容，此時因為按鈕回調接口和對話框啟動後顯示內容的邏輯不在同一層級（分屬於不同的內部類）無法互相調用，要解決此問題就可以使用動作穿透來實現，例如：
+
+```java
+MessageDialog.show("標題", "這裏是正文內容。", "確定")
+  	//在對話框顯示後執行...
+        .onShow(new DialogXRunnable<MessageDialog>() {
+            @Override
+            public void run(MessageDialog dialog) {
+                //預置操作：動作1
+                dialog.setActionRunnable(1, new DialogXRunnable<MessageDialog>() {
+                    @Override
+                    public void run(MessageDialog dialog) {
+                        tip("action 1 run!");
+                        //舉例：需要通過網絡加載數據到 dialog 中顯示
+                    }
+                });
+                //執行動作1
+                dialog.runAction(1);
+            }
+        })
+  	//點擊按鈕後執行
+        .setOkButton(new OnDialogButtonClickListener<MessageDialog>() {
+            @Override
+            public boolean onClick(MessageDialog dialog, View v) {
+                PopTip.show("點擊確定按鈕");
+                //舉例：點擊ok按鈕後執行了一些操作但需要在不關掉對話框情況下重新加載執行動作1
+                //穿透執行動作1
+                dialog.runAction(1);
+                return true;
+            }
+        });
+```
+
+#### 設計優勢
+
+1. **安全隔離**：業務邏輯封裝在對話框內部，不暴露UI組件
+2. **邏輯復用**：同一操作可在不同場景觸發（顯示時/按鈕點擊後）
+3. **靈活控制**：通過動作編號管理多個獨立業務流程
+4. **生命週期安全**：自動跟隨對話框銷毀釋放資源
