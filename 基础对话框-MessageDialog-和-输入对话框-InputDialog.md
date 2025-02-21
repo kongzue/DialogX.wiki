@@ -453,7 +453,7 @@ InputInfo 用于提供输入内容的自定义设置，其包含一系列属性�
 | MAX_LENGTH      | 最大长度,-1不生效                                        | -1         |
 | inputType       | 自定义输入类型，类型详见 android.text.InputType          |            |
 | textInfo        | 默认字体样式                                             | (TextInfo) |
-| multipleLines   | 是否支持多行。请注意，要使多行设置生效，必须同时为inputType设置TYPE_CLASS_TEXT                                             | false      |
+| multipleLines   | 是否支持多行。请注意，要使多行设置生效，必须同时为 inputType 设置 `TYPE_CLASS_TEXT` | false      |
 | selectAllText   | 默认选中所有文字（便于修改）                             | false      |
 | cursorColor     | 输入框的光标颜色                                         |            |
 | bottomLineColor | 输入框底线颜色（请注意部分主题下该属性可能影响背景颜色） |            |
