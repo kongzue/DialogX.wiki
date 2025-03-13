@@ -467,6 +467,17 @@ bottomDialog.setMaskColor(colorInt);
 
 请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。 
 
+#### 设置点击背景遮罩（半透明黑色区域）时触发
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<BottomDialog>() {
+    @Override
+    public boolean onClick(BottomDialog dialog, View v) {
+        return false;    //回调 return true 时拦截操作
+    }
+});
+```
+
 ## 额外组件
 
 ### TextInfo
