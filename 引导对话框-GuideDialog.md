@@ -136,7 +136,7 @@ GuideDialog.show(...)
     .setAlign(ALIGN.TOP);
 ```
 
-ALIGN 是一个枚举，其值定义如下：
+### ALIGN 是一个枚举，其值定义如下：
 
 ```
 CENTER			中央显示（默认）
