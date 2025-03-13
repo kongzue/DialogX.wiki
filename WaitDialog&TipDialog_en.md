@@ -230,9 +230,6 @@ Please note that these three settings have different priorities: The priority of
 
 // Specify the level of dialog display
 .setThisOrderIndex(int)
-
-// Sets a listener that triggers when the background mask (semi-transparent black area) is clicked. If the callback returns true, the operation is intercepted.
-.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
 ```
 
 TipDialog provides haptic feedback when showing tips, controlled by the following property:
@@ -250,6 +247,18 @@ WaitDialog.show(...).setMaskColor(colorInt);
 ```
 
 Please note, the parameter is a ColorInt value. You can use `Color.parseColor("#4D000000")` to set a HEX color value, or `getResources().getColor(R.color.black30)` to set a color resource value.
+
+
+#### Set to trigger on clicking the background mask (translucent black area)
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<WaitDialog>() {
+    @Override
+    public boolean onClick(WaitDialog dialog, View v) {
+        return false;    //If the callback returns true, the operation is intercepted.
+    }
+});
+```
 
 ## Animation Transition
 
