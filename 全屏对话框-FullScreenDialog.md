@@ -144,6 +144,17 @@ fullScreenDialog.setMaskColor(colorInt);
 ```
 请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。
 
+#### 设置点击背景遮罩（半透明黑色区域）时触发
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<FullScreenDialog>() {
+    @Override
+    public boolean onClick(FullScreenDialog dialog, View v) {
+        return false;    //回调 return true 时拦截操作
+    }
+});
+```
+
 ## 背景圆角
 全屏对话框的背景缩放将默认从设备圆角（若无法获取则依照当前默认值0，即直角）向内缩小的同时，圆角渐变为 `activityContentRadius` 值，`activityContentRadius` 默认取对话框圆角值 radius，若对话框圆角未设置默认 15dp。
 
