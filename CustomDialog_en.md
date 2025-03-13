@@ -153,6 +153,17 @@ customDialog.setMaskColor(colorInt);
 
 Please note, the input parameter is a ColorInt value, you can set a HEX color with `Color.parseColor("#4D000000")`, or set a color resource with `getResources().getColor(R.color.black30)`.
 
+#### Set to trigger on clicking the background mask (translucent black area)
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<CustomDialog>() {
+    @Override
+    public boolean onClick(CustomDialog dialog, View v) {
+        return false;    //If the callback returns true, the operation is intercepted.
+    }
+});
+```
+
 ## Immersive Mode
 
 CustomDialog by default enables immersive non-safe area isolation mode, meaning it sets a padding in the root layout, separating the top status bar and bottom navigation bar's untouchable non-safe area, ensuring the custom layout is always within the safe area. However, this may conflict with your immersive framework, or if no immersive mode is configured (i.e., both the top navigation bar and bottom status bar are non-immersive), leading to extra space in the top/bottom display of CustomDialog. In such cases, you can use the following setting to disable immersive padding:
