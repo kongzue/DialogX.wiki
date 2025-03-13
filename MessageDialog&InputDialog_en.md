@@ -401,6 +401,9 @@ In the asynchronous icon loading example, the `applyIcon` method exposes the `Im
 // Set the back button callback
 .setOnBackPressedListener(OnBackPressedListener);
 
+// Sets a listener that triggers when the background mask (semi-transparent black area) is clicked. If the callback returns true, the operation is intercepted.
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+
 // Get the dialog instance object, you can customize the Dialog features more deeply through this method
 .getDialogImpl()
 
