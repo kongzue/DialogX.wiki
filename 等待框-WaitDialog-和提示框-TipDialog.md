@@ -227,6 +227,9 @@ WaitDialog.overrideExitDuration = 1000;
 
 //指定对话框显示层级
 .setThisOrderIndex(int)
+
+//设置点击背景遮罩（半透明黑色区域）时触发，回调 return true 时拦截操作
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
 ```
 
 TipDialog 在展示提示时会有振动反馈，受以下属性控制影响：
