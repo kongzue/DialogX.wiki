@@ -430,6 +430,17 @@ messageDialog.setMaskColor(colorInt);
 
 請注意，傳入參數為 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 設置一個 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 設置一個顏色的資源值。 
 
+#### 設置點擊背景遮罩（半透明黑色區域）時觸發
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<MessageDialog>() {
+    @Override
+    public boolean onClick(MessageDialog dialog, View v) {
+        return false;    //回調 return true 時攔截操作
+    }
+});
+```
+
 ## 額外組件
 
 ### TextInfo
