@@ -151,6 +151,17 @@ customDialog.setMaskColor(colorInt);
 
 請注意，傳入參數為 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 設置一個 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 設置一個顏色的資源值。 
 
+#### 設置點擊背景遮罩（半透明黑色區域）時觸發
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<CustomDialog>() {
+    @Override
+    public boolean onClick(CustomDialog dialog, View v) {
+        return false;    //回調 return true 時攔截操作
+    }
+});
+```
+
 ## 沉浸式
 
 CustomDialog 預設會開啟沉浸式非安全區隔離模式，也就是說，會在根布局設置一個 padding，將頂部狀態欄和底部導航欄的無法觸控的非安全區位置分離開，保證自訂布局位置一定處於安全區內，但這可能與您使用的沉浸式框架，或者未配置任何沉浸式（即頂部導航欄和底部狀態欄都不沉浸式）時產生衝突，導致 CustomDialog 在使用頂部顯示/底部顯示時額外空出一部分區域，此時您可以使用以下設置關閉沉浸式 padding：
