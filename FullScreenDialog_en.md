@@ -144,6 +144,17 @@ fullScreenDialog.setMaskColor(colorInt);
 ```
 Please note, the input parameter is a ColorInt value, you can set a HEX color with `Color.parseColor("#4D000000")`, or set a color resource with `getResources().getColor(R.color.black30)`.
 
+#### Set to trigger on clicking the background mask (translucent black area)
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<FullScreenDialog>() {
+    @Override
+    public boolean onClick(FullScreenDialog dialog, View v) {
+        return false;    //If the callback returns true, the operation is intercepted.
+    }
+});
+```
+
 ## Background Corner Radius
 The background scaling of the full-screen dialog will default from the device's corners (if unable to retrieve, it defaults to the current value of 0, i.e., right angle) and will gradually transition to the `activityContentRadius` value while shrinking inwards. `activityContentRadius` defaults to the dialog's corner radius value, radius, which defaults to 15dp if not set.
 
