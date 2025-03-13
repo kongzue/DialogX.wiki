@@ -471,6 +471,17 @@ bottomDialog.setMaskColor(colorInt);
 
 Please note, the parameter is a ColorInt value. You can use `Color.parseColor("#4D000000")` to set a HEX color value, or `getResources().getColor(R.color.black30)` to set a color resource value.
 
+#### Set to trigger on clicking the background mask (translucent black area)
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<BottomDialog>() {
+    @Override
+    public boolean onClick(BottomDialog dialog, View v) {
+        return false;    //If the callback returns true, the operation is intercepted.
+    }
+});
+```
+
 ## Additional Components
 
 ### TextInfo
