@@ -379,8 +379,11 @@ MessageMenu.show(singleSelectMenuText)
 //设置按钮排列方式，buttonOrientation 可选 LinearLayout.VERTICAL 或 LinearLayout.HORIZONTAL
 .setButtonOrientation(buttonOrientation); 
     
-//设置返回按键回调
+//设置返回按键回调，回调 return true 时拦截操作
 .setOnBackPressedListener(OnBackPressedListener);
+
+//设置点击背景遮罩（半透明黑色区域）时触发，回调 return true 时拦截操作
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
 
 //获取对话框实例化对象，您可以通过此方法更深度的定制Dialog的功能
 .getDialogImpl()
