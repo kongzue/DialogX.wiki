@@ -247,6 +247,17 @@ WaitDialog.show(...).setMaskColor(colorInt);
 
 請注意，傳入參數為 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 設置一個 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 設置一個顏色的資源值。 
 
+### 設置點擊背景遮罩（半透明黑色區域）時觸發
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<WaitDialog>() {
+    @Override
+    public boolean onClick(WaitDialog dialog, View v) {
+        return false;    //回調 return true 時攔截操作
+    }
+});
+```
+
 ## 動畫銜接
 
 默認情況下，使用 Material 動畫的主題時，從 **等待狀態** 到 **提示狀態（完成、警告、錯誤）** 是需要等待一段時間以完成動畫的銜接，最大時長取決於當前等待動畫轉到的進度，如果需要去掉動畫銜接效果，以達到快速響應，您可以使用 `NoArticulatedProgressView` 來實現對默認等待提示動畫的替換：
