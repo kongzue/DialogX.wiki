@@ -230,6 +230,9 @@ Please note that these three settings have different priorities: The priority of
 
 // Specify the level of dialog display
 .setThisOrderIndex(int)
+
+// Sets a listener that triggers when the background mask (semi-transparent black area) is clicked. If the callback returns true, the operation is intercepted.
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
 ```
 
 TipDialog provides haptic feedback when showing tips, controlled by the following property:
