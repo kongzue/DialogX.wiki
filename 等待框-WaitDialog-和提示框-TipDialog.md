@@ -227,9 +227,6 @@ WaitDialog.overrideExitDuration = 1000;
 
 //指定对话框显示层级
 .setThisOrderIndex(int)
-
-//设置点击背景遮罩（半透明黑色区域）时触发，回调 return true 时拦截操作
-.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
 ```
 
 TipDialog 在展示提示时会有振动反馈，受以下属性控制影响：
@@ -247,6 +244,17 @@ WaitDialog.show(...).setMaskColor(colorInt);
 ```
 
 请注意，传入参数为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值。 
+
+#### 设置点击背景遮罩（半透明黑色区域）时触发
+.setOnBackgroundMaskClickListener(OnBackgroundMaskClickListener);
+```java
+.setOnBackgroundMaskClickListener(new OnBackgroundMaskClickListener<WaitDialog>() {
+    @Override
+    public boolean onClick(WaitDialog dialog, View v) {
+        return false;    //回调 return true 时拦截操作
+    }
+});
+```
 
 ## 动画衔接
 
