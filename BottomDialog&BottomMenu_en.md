@@ -459,6 +459,9 @@ BottomDialog.show("Title", "Here are the contents of the dialog box. The \n bott
 
 // Specify the level of dialog display
 .setThisOrderIndex(int)
+
+//Specify the menu separator
+.setItemDivider(ItemDivider)
 ```
 
 ## Background Mask
@@ -496,6 +499,22 @@ TextInfo is used to store basic text style settings, including a series of prope
 | bold      | Whether it's bold                                            | false         |
 
 Note that fontColor is a ColorInt value. You can use `Color.parseColor("#4D000000")` to set a HEX color value, or a resource `getResources().getColor(R.color.black30)` to set a color resource value. Do not directly pass in a resource ID as it might not work.
+
+### ItemDivider  
+
+The `ItemDivider` is used to define the style of menu dividers. It includes a set of properties and corresponding get/set methods. The properties are explained below:  
+
+| Property | Description                                                                                  | Default Value   |  
+|----------|----------------------------------------------------------------------------------------------|-----------------|  
+| left     | Left margin of the divider, in dp.                                                          | 0               |  
+| right    | Right margin of the divider, in dp.                                                         | 0               |  
+| width    | Thickness of the divider, in px.                                                            | 1               |  
+| color    | Color of the divider (`ColorInt`). When specified, the `light(boolean)` parameter can separately define colors for light and dark modes. | `#DFE1E5,#3A3A3A` |  
+
+Note:  
+• The `color` property expects a `ColorInt` value. You can use `Color.parseColor("#4D000000")` to set a HEX color value or `getResources().getColor(R.color.black30)` to assign a color resource.  
+
+• Do not directly pass a resource ID, as it may be invalid.
 
 ## About "Slide Indicator"
 
