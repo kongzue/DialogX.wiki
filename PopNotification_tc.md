@@ -230,11 +230,65 @@ PopNotification.overrideExitDuration = 1000;
 
 請注意這三種設置是由優先度區別的，針對單次顯示的對話框動畫修改優先度 ＞ 對 PopNotification 全局生效的的動畫修改 ＞ 自訂主題修改。
 
+## 避讓動畫
+
+當允許 PopNotification 對話框同時彈出多個實例（DialogX.onlyOnePopNotification = false）時，新的 PopNotification 彈出會自動讓正在顯示的其他 PopNotification 執行避讓動畫，要對避讓動畫進行修改，可以通過 `PopMoveDisplacementInterceptor` 接口來完成。
+
+`PopMoveDisplacementInterceptor` 提供了兩個可覆寫的方法，具體含義如下：
+
+```java
+/**
+ * 重置提示對話框新增時，舊的對話框讓位位移的動畫具體參數
+ *
+ * @param index        對話框索引
+ * @param dialog       對話框
+ * @param fromY        從哪來
+ * @param toY          往哪去
+ * @param dialogHeight 對話框本身的高度
+ * @param allTipSize   提示框總數
+ * @param moveBack     是否向後位移
+ * @return 你要改為往哪去
+ */
+public float resetAnimY(int index, D dialog, float fromY, float toY, int dialogHeight, int allTipSize, boolean moveBack) {
+    return toY;
+}
+/**
+ * 動畫更新器
+ *
+ * @param index         對話框索引
+ * @param dialog        對話框
+ * @param dialogBody    對話框內容佈局
+ * @param fromY         從哪來
+ * @param toY           往哪去
+ * @param progress      動畫進度（0f~1f）
+ * @param animation     動畫執行器
+ * @param allTipSize    提示框總數
+ * @param moveBack      是否向後位移
+ * @return 返回true表示攔截處理，否則依然會執行原本的動畫
+ */
+public boolean animUpdater(int index, D dialog, View dialogBody, float fromY, float toY, float progress, ValueAnimator animation, int allTipSize, boolean moveBack) {
+    return false;
+}
+```
+
+其中 `resetAnimY` 方法會在執行動畫前進行，目的是預算避讓動畫的目標位置，`animUpdater` 方法則會在動畫執行過程中不斷執行，目的是動態調整動畫效果，請勿在此方法中執行過於耗時的操作。
+
+通過以下方法進行設置：
+
+```java
+PopNotification.moveDisplacementInterceptor = new PopMoveDisplacementInterceptor<PopNotification>() {
+    //在此處覆寫方法...
+}
+```
+
 ## 其他額外方法
 
 ```java
 //允許同時彈出多個 PopNotification
 DialogX.onlyOnePopNotification = false;
+
+//設置最大允許顯示的 PopNotification 數量
+PopNotification.maxShowCount = 3;
 
 //設置標題
 .setTitle(resId/String)
