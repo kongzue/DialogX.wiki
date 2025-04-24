@@ -232,11 +232,69 @@ You can also completely customize the default animation effects of the global di
 
 Note that these three settings have different priorities: Customization for a single dialog display > Global PopNotification animation modification > Custom theme modification.
 
+## Avoidance Animation  
+
+When multiple instances of `PopNotification` dialogs are allowed to appear simultaneously (`DialogX.onlyOnePopNotification = false`), a newly displayed `PopNotification` will automatically trigger an avoidance animation for other currently visible `PopNotification` instances. To customize this avoidance animation, you can use the `PopMoveDisplacementInterceptor` interface.  
+
+The `PopMoveDisplacementInterceptor` provides two overridable methods with the following meanings:  
+
+```java
+/**
+ * Adjusts the displacement parameters of the avoidance animation when a new dialog appears, causing older dialogs to move aside.
+ *
+ * @param index        Dialog index
+ * @param dialog       The dialog instance
+ * @param fromY        Starting Y position
+ * @param toY          Target Y position
+ * @param dialogHeight Height of the dialog
+ * @param allTipSize   Total number of displayed tips
+ * @param moveBack     Whether the displacement is backward
+ * @return The modified target Y position
+ */
+public float resetAnimY(int index, D dialog, float fromY, float toY, int dialogHeight, int allTipSize, boolean moveBack) {
+    return toY;
+}
+
+/**
+ * Animation updater, called continuously during the animation execution.
+ *
+ * @param index        Dialog index
+ * @param dialog       The dialog instance
+ * @param dialogBody   Content layout of the dialog
+ * @param fromY        Starting Y position
+ * @param toY          Target Y position
+ * @param progress     Animation progress (0f~1f)
+ * @param animation    The animator instance
+ * @param allTipSize   Total number of displayed tips
+ * @param moveBack     Whether the displacement is backward
+ * @return Return `true` to intercept and handle the animation; otherwise, the default animation will proceed.
+ */
+public boolean animUpdater(int index, D dialog, View dialogBody, float fromY, float toY, float progress, ValueAnimator animation, int allTipSize, boolean moveBack) {
+    return false;
+}
+```  
+
+• The `resetAnimY` method is called before the animation starts to calculate the target position for avoidance.  
+
+• The `animUpdater` method is called continuously during animation execution to dynamically adjust the animation effect. Avoid performing time-consuming operations in this method.  
+
+
+You can configure it as follows:  
+
+```java
+PopNotification.moveDisplacementInterceptor = new PopMoveDisplacementInterceptor<PopNotification>() {
+    // Override methods here...
+};
+```
+
 ## Additional Methods
 
 ```java
 // Allow multiple PopNotifications to be popped up simultaneously
 DialogX.onlyOnePopNotification = false;
+
+//Set the maximum number of PopNotifications allowed to be displayed
+PopNotification.maxShowCount = 3;
 
 // Set title
 .setTitle(resId/String)
