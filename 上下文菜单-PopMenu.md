@@ -269,13 +269,16 @@ PopMenu.overrideExitDuration = 1000;
 
 //指定对话框显示层级
 .setThisOrderIndex(int)
+  
+//指定菜单分隔线
+.setItemDivider(ItemDivider)
 ```
 
 ## 额外组件
 
 ### TextInfo
 
-TextInfo 用于存储基础文本样式设置，其包含一系列属性和响应的 get/set 方法，例如方法解释如下：
+TextInfo 用于存储基础文本样式设置，其包含一系列属性和响应的 get/set 方法，各属性解释如下：
 
 | 属性      | 解释                                                         | 默认值 |
 | --------- | ------------------------------------------------------------ | ------ |
@@ -285,6 +288,19 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 | bold      | 是否粗体                                                     | false  |
 
 请注意，fontColor 为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用资源 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值，请勿直接传入资源 ID，它可能会无效。 
+
+### ItemDivider
+
+ItemDivider 用于定义菜单分隔线样式，其包含一系列属性和响应的 get/set 方法，各属性解释如下：
+
+| 属性  | 解释                                                         | 默认值          |
+| ----- | ------------------------------------------------------------ | --------------- |
+| left  | 分隔线左侧边距，单位：dp                                     | 0               |
+| right | 分隔线右侧边距，单位：dp                                     | 0               |
+| width | 分隔线粗细，单位：px                                         | 1               |
+| color | 分隔线颜色，ColorInt，指定时可通过参数 light(boolean) 单独为亮色和暗色模式指定颜色 | #DFE1E5,#3A3A3A |
+
+请注意，color 为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用资源 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值，请勿直接传入资源 ID，它可能会无效。 
 
 ## 单独指定样式
 
