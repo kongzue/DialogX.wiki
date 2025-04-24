@@ -178,6 +178,7 @@ PopTip.build()
 PopTip 也支持 Lifecycle，你可以使用 `.getLifecycle()` 获取 Lifecycle 对象。
 
 你也可以通过使用 new 构建实例时，override 的生命周期事件的方式来处理生命周期事务，例如：
+
 ```java
 //复写事件演示
 new PopTip() {
@@ -238,6 +239,7 @@ PopTip.show("这里是正文内容。")
         //设置入场动画资源和出场动画资源
         .setAnimResId(R.anim.anim_dialogx_bottom_enter, R.anim.anim_dialogx_bottom_exit);
 ```
+
 要自定义动画文件，可以参考：[默认对话框启动动画文件](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/anim/anim_dialogx_default_enter.xml)和[默认对话框关闭动画文件](https://github.com/kongzue/DialogX/blob/master/DialogX/src/main/res/anim/anim_dialogx_default_exit.xml)
 
 额外说明，除了 `.setAnimResId(enterAnimResId, exitAnimResId)` 外，还有 `.setEnterAnimResId(enterAnimResId)` 和 `.setExitAnimResId(enterAnimResId)` 单独方法可选，此方法仅针对单次显示的对话框有效。
@@ -265,11 +267,65 @@ PopTip.overrideExitDuration = 1000;
 
 请注意这三种设置是由优先级区别的，针对单次显示的对话框动画修改优先级 ＞ 对 PopTip 全局生效的的动画修改 ＞ 自定义主题修改。
 
+## 避让动画
+
+当允许 PopTip 对话框同时弹出多个实例（DialogX.onlyOnePopTip = false）时，新的 PopTip 弹出会自动让正在显示的其他 PopTip 执行避让动画，要对避让动画进行修改，可以通过 `PopMoveDisplacementInterceptor` 接口来完成。
+
+`PopMoveDisplacementInterceptor` 提供了两个可覆写的方法，具体含义如下：
+
+```java
+/**
+ * 重置提示对话框新增时，旧的对话框让位位移的动画具体参数
+ *
+ * @param index        对话框索引
+ * @param dialog       对话框
+ * @param fromY        从哪来
+ * @param toY          往哪去
+ * @param dialogHeight 对话框本身的高度
+ * @param allTipSize   提示框总数
+ * @param moveBack     是否向后位移
+ * @return 你要改为往哪去
+ */
+public float resetAnimY(int index, D dialog, float fromY, float toY, int dialogHeight, int allTipSize, boolean moveBack) {
+    return toY;
+}
+/**
+ * 动画更新器
+ *
+ * @param index         对话框索引
+ * @param dialog        对话框
+ * @param dialogBody    对话框内容布局
+ * @param fromY         从哪来
+ * @param toY           往哪去
+ * @param progress      动画进度（0f~1f）
+ * @param animation     动画执行器
+ * @param allTipSize    提示框总数
+ * @param moveBack      是否向后位移
+ * @return 返回true表示拦截处理，否则依然会执行原本的动画
+ */
+public boolean animUpdater(int index, D dialog, View dialogBody, float fromY, float toY, float progress, ValueAnimator animation, int allTipSize, boolean moveBack) {
+    return false;
+}
+```
+
+其中 `resetAnimY` 方法会在执行动画前进行，目的是预算避让动画的目标位置，`animUpdater` 方法则会在动画执行过程中不断执行，目的是动态调整动画效果，请勿在此方法中执行过于耗时的操作。
+
+通过以下方法进行设置：
+
+```java
+PopTip.moveDisplacementInterceptor = new PopMoveDisplacementInterceptor<PopTip>() {
+    //在此处覆写方法...
+}
+```
+
 ## 其他额外方法
 
 ```java
 //允许同时弹出多个 PopTip
 DialogX.onlyOnePopTip = false;
+
+//设置最大允许显示的 PopTip 数量
+PopTip.maxShowCount = 3;
 
 //强制重新刷新界面
 .refreshUI();
@@ -312,7 +368,7 @@ DialogX.onlyOnePopTip = false;
 ```
 
 当 `DialogX.onlyOnePopTip` 设置为 `false` 时，可以允许 PopTip 同时弹出多个实例，已弹出的实例会位移一段距离避开新弹出的 PopTip 的方式显示，如下图所示。
- 
+
 ![onlyOnePopTip = false](https://github.com/kongzue/DialogX/raw/master/readme/poptip_multi_show.jpg)
 
 开启此开关后，PopTip 将一次只能显示一个实例，新弹出实例时会自动关闭旧的实例。
@@ -333,7 +389,9 @@ TextInfo 用于存储基础文本样式设置，其包含一系列属性和响�
 请注意，fontColor 为 ColorInt 值，您可以使用 `Color.parseColor("#4D000000")` 设置一个 HEX 色值，或使用资源 `getResources().getColor(R.color.black30)` 设置一个颜色的资源值，请勿直接传入资源 ID，它可能会无效。 
 
 ## 单独指定样式
+
 若你的 App 引入了多种主题，在特定场景下需要使对话框显示为某种非全局的主体样式，可使用 `.build()` 构建对话框，然后使用 `.setStyle(style)` 来指定主题样式，在最后执行 `.show()` 命令显示对话框，例如：
+
 ```java
 PopTip.build()
         //或直接使用 .build(IOSStyle.style())
