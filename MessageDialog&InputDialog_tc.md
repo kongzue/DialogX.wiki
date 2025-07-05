@@ -398,6 +398,9 @@ MessageMenu.show(singleSelectMenuText)
 //InputDialog 設置默認輸入文本樣式
 .setInputInfo(InputInfo)
 
+//InputDialog 設置默認輸入的文字
+.setInputText(String)
+
 //設置對話框圓角（會裁切內容顯示）
 .setRadius(float px)
 
