@@ -419,6 +419,9 @@ In the asynchronous icon loading example, the `applyIcon` method exposes the `Im
 // InputDialog set default input text style
 .setInputInfo(InputInfo)
 
+// InputDialog Sets the default input text.
+.setInputText(String)
+
 // Set dialog corner radius (will crop content display)
 .setRadius(float px)
 
