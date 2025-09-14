@@ -197,6 +197,9 @@ DialogX.defaultTipDialogErrorText = (CharSequence);
 
 // Default text of the warning TipDialog
 DialogX.defaultTipDialogWarningText = (CharSequence);
+
+// Automatically reclaim memory when destroying dialogs
+DialogX.autoGC = (boolean);
 ```
 
 The theme style (DialogX.globalStyle) by default only comes with Material.style(). You can also import other themes. DialogX adopts a modular design, so you need to additionally import the theme package to use it.
