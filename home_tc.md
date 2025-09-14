@@ -196,6 +196,9 @@ DialogX.defaultTipDialogErrorText = (CharSequence);
 
 // 警告提示框默認文本
 DialogX.defaultTipDialogWarningText = (CharSequence);
+
+// 销毁对话框时自动回收内存
+DialogX.autoGC = (boolean);
 ```
 
 主題樣式（DialogX.globalStyle）默認只自帶 Material.style() 一種，你也可以引入其他主題，DialogX 採用模組化設計，因此你需要額外引入主題包才可以使用。
