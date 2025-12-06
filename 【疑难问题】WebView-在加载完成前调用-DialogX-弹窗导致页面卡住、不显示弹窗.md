@@ -142,6 +142,28 @@ if (!pageFinished) {
 
 使用 JS 控制变量同样有效：
 
+# 建议
+
+**1. 不推荐在 WebView 加载前使用 JS 同步 alert**
+
+同步 alert 会阻塞主线程，影响框架生命周期。
+
+**2. 建议在加载前的提示改为 Toast / Tip，而不是 alert**
+
+例如：
+
+```
+DialogX.toast("Loading...");
+```
+
+**3. WebChromeClient 必须有“加载完成”变量作为条件**
+
+无论是否使用 Cordova，都应该避免过早弹出 JS 对话框。
+
+**4. 若使用 Cordova，建议使用“自定义插件 + 自定义 WebViewEngine”方案**
+
+这是最稳定、可控、可扩展的方式。
+
 ```js
 if(!window.isReady) {
     console.warn("Alert ignored before page loaded");
