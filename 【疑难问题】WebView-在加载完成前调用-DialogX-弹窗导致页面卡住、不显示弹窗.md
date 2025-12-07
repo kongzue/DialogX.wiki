@@ -35,7 +35,7 @@ cordovaInterface.pluginManager.postMessage("setupSplashScreen", splashScreen);
 
 **方案二（推荐）：自定义 WebViewEngine + 自定义插件监控 PageFinished 状态**
 
-让 WebChromeClient 能判断 WebView 是否加载完成：
+让 WebChromeClient 的 onJsAlert ， onJsConfirm ， onJsPrompt 能判断 WebView 是否加载完成：
 
 ```java
 if (!CustomPlugin.pageFinished) {
@@ -46,7 +46,7 @@ if (!CustomPlugin.pageFinished) {
 
 复制 CordovaLib 的 SystemWebViewEngine 到自定义模块
 
-1. 将 `org.apache.cordova.engine` 拷贝到自己的 module 修改包名。
+1. 将 `org.apache.cordova.engine` 拷贝到自己的 module 修改包名以及修改为合适的类名，比如 CustomWebViewEngine ， CustomWebChromeClient 等。
 
 2. 在 `config.xml` 设置使用自定义 webview engine:
 
@@ -100,36 +100,20 @@ if (!CustomPlugin.pageFinished) {
 在 HTML 中：
 
 ```js
+// 在window.pageReady为true之前禁止JS调用alert
 window.pageReady = false
 document.addEventListener("DOMContentLoaded", () => {
     setTimeout(() => { window.pageReady = true }, 2000)
 })
 ```
 
-WebChromeClient 判断：
-
-```java
-if (!pageReady) {
-    result.confirm();
-    return true;
-}
-```
-
 ## 项目未使用 Cordova 
 
-虽然没有 Cordova，但任何 **遮罩 / loading view / 启动屏动画**也可能在 WebView 加载前阻塞弹窗。可通过以下方式解决：
+虽然没有使用 Cordova，但任何 **遮罩 / loading view / 启动屏动画**也可能在 WebView 加载前阻塞弹窗。可通过以下方式解决：
 
-**方案 A：确保 splash 或 loading 与 `onPageFinished()` 同步**
+**方案 A：加载未完成时统一拦截 JS 弹窗**
 
-遮罩关闭逻辑必须写在：
-
-```java
-webViewClient.onPageFinished()
-```
-
-避免 alert 提前阻塞。
-
-**方案 B：加载未完成时统一拦截 JS 弹窗**
+在SplashScreen API或其他启动动画结束时设置变量储存以及 WebChromeClient 的 onJsAlert ， onJsConfirm ， onJsPrompt 读取变量，并拦截 JS 弹窗：
 
 ```java
 if (!pageFinished) {
@@ -138,9 +122,21 @@ if (!pageFinished) {
 }
 ```
 
-**方案 C：不要允许页面过早执行 alert**
+**方案 B：不要允许页面过早执行 alert**
 
 使用 JS 控制变量同样有效：
+
+```js
+// 在 window.pageReady 为 true 之前禁止JS调用alert
+window.pageReady = false
+document.addEventListener("DOMContentLoaded", () => {
+    setTimeout(() => { window.pageReady = true }, 2000)
+})
+```
+
+# 备注
+
+就算当前Activity不是 Main Activity 而是跳转过来的，但如果使用了 SplashScreen API 以及修改 WebView 使 JS 用 DialogX 做弹窗，也可能会出现这个情况
 
 # 建议
 
@@ -152,11 +148,11 @@ if (!pageFinished) {
 
 例如：
 
-```
+```java
 DialogX.toast("Loading...");
 ```
 
-**3. WebChromeClient 必须有“加载完成”变量作为条件**
+**3. WebChromeClient 必须有使用“加载完成”变量作为条件**
 
 无论是否使用 Cordova，都应该避免过早弹出 JS 对话框。
 
@@ -165,7 +161,7 @@ DialogX.toast("Loading...");
 这是最稳定、可控、可扩展的方式。
 
 ```js
-if(!window.isReady) {
+if(!window.pageReady) {
     console.warn("Alert ignored before page loaded");
     return;
 }
