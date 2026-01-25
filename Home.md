@@ -248,6 +248,10 @@ InputInfo 用于提供输入内容的自定义设置，其包含一系列属性�
 # 若启用模糊效果，请增加如下配置：
 -dontwarn androidx.renderscript.**
 -keep public class androidx.renderscript.** { *; }
+
+# 防止 OnBindingView 错误混淆
+-keep class com.kongzue.dialogx.interfaces.OnBindingView
+-keep class * extends com.kongzue.dialogx.interfaces.OnBindingView
 ```
 
 ### 依赖
