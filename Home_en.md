@@ -249,6 +249,10 @@ InputInfo is used to provide custom settings for input content, including a seri
 # If using blur effects, add the following configuration:
 -dontwarn androidx.renderscript.**
 -keep public class androidx.renderscript.** { *; }
+
+# Preventing OnBindingView Bug Confusion
+-keep class com.kongzue.dialogx.interfaces.OnBindingView
+-keep class * extends com.kongzue.dialogx.interfaces.OnBindingView
 ```
 
 ### Dependencies
