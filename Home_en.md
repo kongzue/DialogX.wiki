@@ -250,7 +250,7 @@ InputInfo is used to provide custom settings for input content, including a seri
 -dontwarn androidx.renderscript.**
 -keep public class androidx.renderscript.** { *; }
 
-# Preventing OnBindingView Bug Confusion
+# Prevent OnBindingView error confusion
 -keep class com.kongzue.dialogx.interfaces.OnBindingView
 -keep class * extends com.kongzue.dialogx.interfaces.OnBindingView
 ```
